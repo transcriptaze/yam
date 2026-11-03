@@ -2,20 +2,11 @@
 
 ## In Progress
 
-- [x] sparklines (cf. https://github.com/transcriptaze/yam/issues/57)
-    - [x] widget
-    - [x] update on played
-    - [x] dark mode text
-    - [x] scale barlines geometrically
-    - [x] horizontal gridlines
-    - [x] lighter text
-    - [x] landscape
-    - [x] text is weird on Android
+- [ ] Set pads from track/script (cf. https://github.com/transcriptaze/yam/issues/64)
 
 
 - [ ] Rework clock as VM (cf. https://github.com/transcriptaze/yam/issues/46)
     - [ ] node/worklet
-        - [x] use subarray copy for sample
         - [ ] rework FSM
             - restart: STOPPING doesn't seem to ever transition to STOPPED
         - [ ] remove old worklet

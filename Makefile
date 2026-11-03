@@ -1,6 +1,6 @@
 BUILD := $(shell git rev-parse --short HEAD)
 UNAME := $(shell uname)
-VERSION ?= v0.3.3
+VERSION ?= v0.3.5
 
 ifeq ($(UNAME),Darwin)
    SED := sed -i ''

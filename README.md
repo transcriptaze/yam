@@ -1,4 +1,4 @@
-![build](https://github.com/twystd/yam/workflows/build/badge.svg)
+![build](https://github.com/transcriptaze/yam/workflows/build/badge.svg)
 
 # Yet Another Metronome
 
@@ -64,10 +64,12 @@ It's also in _alpha_ i.e. expect the code, design, architecture, everything to c
 
 ### Current Release
 
-**[v0.3.2](https://github.com/transcriptaze/yam/releases/tag/v0.3.2) - 2026-07-23**
-1. Added user defined tags for tracks.
-2. Added filtering by tags to random tracks in playlists.
-3. Fixed _reset_ bug that was not clearing the _WebAudio_ track.
+## [0.3.4](https://github.com/transcriptaze/yam/releases/tag/v0.3.4) - 2026-11-03
+
+1. Added sparklines to metronome UI.
+2. Added explicit position-anchors for popovers (browser behaviour change).
+3. Fixed NaN bug in audio fadeIn/fadeOut on start/stop.
+4. Optimised audio render.
 
 
 ## Installation

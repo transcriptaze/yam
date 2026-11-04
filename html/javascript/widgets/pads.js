@@ -6,7 +6,11 @@ export class Pads extends HTMLElement {
     return []
   }
 
-  #timeSignature = '4:4'
+  #timeSignature = {
+    beats: 4,
+    divisions: 4,
+  }
+
   #pulse = 'quarter'
   #track = null
   #last = {
@@ -39,17 +43,15 @@ export class Pads extends HTMLElement {
 
   attributeChangedCallback(_name, _from, _to) {}
 
-  set timeSignature(v) {
-    const { beats, divisions } = parseTimeSignature(`${v}`)
-
-    if (!Number.isNaN(beats) && !Number.isNaN(divisions) && `${beats}:${divisions}` !== this.#timeSignature) {
-      this.#timeSignature = `${beats}:${divisions}`
+  set timeSignature({ beats, divisions }) {
+    if (beats !== this.#timeSignature.beats || divisions !== this.#timeSignature.divisions) {
+      this.#timeSignature = { beats, divisions }
       this.#layout(beats, divisions, this.#pulse)
     }
   }
 
   set pulse(v) {
-    const { beats, divisions } = parseTimeSignature(this.#timeSignature)
+    const { beats, divisions } = this.#timeSignature
     const pulse = `${v}`
 
     if (this.#pulse !== pulse) {
@@ -65,8 +67,10 @@ export class Pads extends HTMLElement {
     this.#track = track
 
     if (track != null) {
+      const { beats, divisions } = parseTimeSignature(track.timeSignature)
+
+      this.timeSignature = { beats, divisions }
       this.pulse = track.pulse
-      this.timeSignature = track.timeSignature
     }
   }
 
@@ -91,21 +95,22 @@ export class Pads extends HTMLElement {
       const _beat = Number.parseFloat(beat, 10)
 
       if (subsection != null) {
-        this.#redraw(beat, subsection.timeSignature, subsection.pulse)
+        const { beats, divisions } = parseTimeSignature(subsection.timeSignature)
+        this.#redraw(beat, { beats, divisions }, subsection.pulse)
       } else if (section != null) {
-        this.#redraw(beat, section.timeSignature, section.pulse)
+        const { beats, divisions } = parseTimeSignature(section.timeSignature)
+        this.#redraw(beat, { beats, divisions }, section.pulse)
       } else {
         // NTS: use this.#timeSignature - tracks without sections/subsections allow the
         //      time signature to be set from the UI
         this.#redraw(beat, this.#timeSignature, track.pulse)
-        // this.#redraw(beat, track.timeSignature, track.pulse)
       }
+
       return
     }
   }
 
-  #redraw(beat, timeSignature, pulse) {
-    const { beats, divisions } = parseTimeSignature(timeSignature)
+  #redraw(beat, { beats, divisions }, pulse) {
     let invalidate = false
 
     if (!Number.isNaN(beats) && beats !== this.#last.beats && beats > 0 && beats <= 32) {

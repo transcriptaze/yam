@@ -3,7 +3,9 @@
 ## In Progress
 
 - [ ] Set pads from track/script (cf. https://github.com/transcriptaze/yam/issues/64)
-
+    - [ ] rework as MVC
+    - [ ] compile+link track
+    - [ ] VM.exec
 
 - [ ] Rework clock as VM (cf. https://github.com/transcriptaze/yam/issues/46)
     - [ ] node/worklet

@@ -17,8 +17,8 @@
     {
       "UUID": "fd7f480b-6e51-46cb-ab5e-5726ab383944",
       "version": 0,
-      "index": 1,
-      "title": "Klock",
+      "index": 2,
+      "title": "klock",
       "tracks": [
         "6eac8ad7-d251-4031-ad62-13d52cf479b3",
         "60d16e10-3ee5-409a-ad63-1665ae8054fc",
@@ -47,7 +47,7 @@
     {
       "UUID": "aaf295c4-d50a-4e3c-8a8e-80b26e62805b",
       "version": 0,
-      "index": 2,
+      "index": 3,
       "title": "Playlist #X11Y",
       "tracks": [
         "6eac8ad7-d251-4031-ad62-13d52cf479b3",
@@ -103,7 +103,7 @@
     {
       "UUID": "cf05ac9f-8f85-4afc-b48f-5eb980afd46b",
       "version": 0,
-      "index": 3,
+      "index": 4,
       "title": "Playlist #15",
       "tracks": [
         "e7ff88da-a9ad-4c2c-a5f7-0459eab10f02",
@@ -115,7 +115,7 @@
     {
       "UUID": "26d78140-3bf4-4885-abf1-eee40de793b2",
       "version": 0,
-      "index": 4,
+      "index": 5,
       "title": "Playlist #16",
       "tracks": [],
       "random": [],
@@ -130,6 +130,7 @@
         "5304dd6e-32ac-4e53-8a3b-7f246cb77820",
         "d76f150d-8461-4fd9-a934-da7bf2699132",
         "f9534f96-0893-4d7a-ac2a-bbd774734d1b",
+        "4bdbf20a-744c-43f2-b54c-bd05f785a61c",
         "4b6d4905-e18b-4568-b48d-367c79674381",
         "c9b989e1-b13b-4beb-96c1-0b19adfaf9c7",
         "a141f3ac-6e8e-47ac-b9c8-c9c27d521305",
@@ -165,7 +166,8 @@
         "9cd51404-c39b-4518-8a30-1f569fafd2f0",
         "d81b43d5-7ea5-45c1-a3d5-5f93f7dc7048",
         "e9271b0b-8295-44e6-9961-b0c08d28d396",
-        "e7ff88da-a9ad-4c2c-a5f7-0459eab10f02"
+        "e7ff88da-a9ad-4c2c-a5f7-0459eab10f02",
+        "eeb0cd6e-8cdd-41ae-990b-aab142bcc268"
       ],
       "random": [],
       "muted": []
@@ -173,9 +175,20 @@
     {
       "UUID": "1b63a078-dcd2-4c13-b364-2ebe2a869447",
       "version": 0,
-      "index": 9007199254740991,
+      "index": 6,
       "title": "Playlist #8",
       "tracks": [],
+      "random": [],
+      "muted": []
+    },
+    {
+      "UUID": "b3457efb-c978-4137-9998-9560c0ec4205",
+      "version": 0,
+      "index": 1,
+      "title": "pads",
+      "tracks": [
+        "eeb0cd6e-8cdd-41ae-990b-aab142bcc268"
+      ],
       "random": [],
       "muted": []
     }
@@ -516,6 +529,147 @@
       "metronome": {
         "BPM": 66,
         "loop": false,
+        "ding": false
+      }
+    },
+    {
+      "UUID": "4bdbf20a-744c-43f2-b54c-bd05f785a61c",
+      "version": 0,
+      "title": "Floating",
+      "tempo": 96,
+      "timeSignature": "4:4",
+      "pulse": "quarter",
+      "sections": [
+        {
+          "role": "count-in",
+          "delay": "500ms",
+          "subsections": [
+            {
+              "measures": 1,
+              "clicks": [
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Intro",
+          "role": "intro",
+          "measures": 2,
+          "subsections": [
+            {
+              "measures": 2
+            }
+          ]
+        },
+        {
+          "name": "Verse 1A",
+          "role": "verse",
+          "measures": 8,
+          "subsections": [
+            {
+              "measures": 8
+            }
+          ]
+        },
+        {
+          "role": "anacrusis",
+          "measures": 1,
+          "clicks": [
+            3,
+            4
+          ],
+          "subsections": [
+            {
+              "measures": 1
+            }
+          ]
+        },
+        {
+          "name": "Verse 1B",
+          "role": "verse",
+          "measures": 10,
+          "subsections": [
+            {
+              "measures": 10
+            }
+          ]
+        },
+        {
+          "name": "Verse 1C",
+          "role": "verse",
+          "measures": 6,
+          "subsections": [
+            {
+              "measures": 6
+            }
+          ]
+        },
+        {
+          "name": "Verse 2A",
+          "role": "verse",
+          "measures": 8,
+          "subsections": [
+            {
+              "measures": 8
+            }
+          ]
+        },
+        {
+          "role": "anacrusis",
+          "measures": 1,
+          "clicks": [
+            3,
+            4
+          ],
+          "subsections": [
+            {
+              "measures": 1
+            }
+          ]
+        },
+        {
+          "name": "Verse 2B",
+          "role": "verse",
+          "measures": 10,
+          "subsections": [
+            {
+              "measures": 10
+            }
+          ]
+        },
+        {
+          "name": "Verse 2C",
+          "role": "verse",
+          "measures": 6,
+          "subsections": [
+            {
+              "measures": 6
+            }
+          ]
+        },
+        {
+          "name": "Outro",
+          "role": "outro",
+          "measures": 2,
+          "subsections": [
+            {
+              "measures": 2
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "ok",
+        "drop D"
+      ],
+      "metronome": {
+        "BPM": 96,
+        "loop": false,
+        "loops": 2,
         "ding": false
       }
     },
@@ -2102,145 +2256,19 @@
       }
     },
     {
-      "UUID": "4bdbf20a-744c-43f2-b54c-bd05f785a61c",
+      "UUID": "eeb0cd6e-8cdd-41ae-990b-aab142bcc268",
       "version": 0,
-      "title": "Floating",
-      "tempo": 96,
+      "title": "pads - default",
+      "tempo": 120,
       "timeSignature": "4:4",
       "pulse": "quarter",
-      "sections": [
-        {
-          "role": "count-in",
-          "delay": "500ms",
-          "subsections": [
-            {
-              "measures": 1,
-              "clicks": [
-                1,
-                2,
-                3,
-                4
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Intro",
-          "role": "intro",
-          "measures": 2,
-          "subsections": [
-            {
-              "measures": 2
-            }
-          ]
-        },
-        {
-          "name": "Verse 1A",
-          "role": "verse",
-          "measures": 8,
-          "subsections": [
-            {
-              "measures": 8
-            }
-          ]
-        },
-        {
-          "role": "anacrusis",
-          "measures": 1,
-          "clicks": [
-            3,
-            4
-          ],
-          "subsections": [
-            {
-              "measures": 1
-            }
-          ]
-        },
-        {
-          "name": "Verse 1B",
-          "role": "verse",
-          "measures": 10,
-          "subsections": [
-            {
-              "measures": 10
-            }
-          ]
-        },
-        {
-          "name": "Verse 1C",
-          "role": "verse",
-          "measures": 6,
-          "subsections": [
-            {
-              "measures": 6
-            }
-          ]
-        },
-        {
-          "name": "Verse 2A",
-          "role": "verse",
-          "measures": 8,
-          "subsections": [
-            {
-              "measures": 8
-            }
-          ]
-        },
-        {
-          "role": "anacrusis",
-          "measures": 1,
-          "clicks": [
-            3,
-            4
-          ],
-          "subsections": [
-            {
-              "measures": 1
-            }
-          ]
-        },
-        {
-          "name": "Verse 2B",
-          "role": "verse",
-          "measures": 10,
-          "subsections": [
-            {
-              "measures": 10
-            }
-          ]
-        },
-        {
-          "name": "Verse 2C",
-          "role": "verse",
-          "measures": 6,
-          "subsections": [
-            {
-              "measures": 6
-            }
-          ]
-        },
-        {
-          "name": "Outro",
-          "role": "outro",
-          "measures": 2,
-          "subsections": [
-            {
-              "measures": 2
-            }
-          ]
-        }
-      ],
-      "tags": [
-        "ok",
-        "drop D"
-      ],
+      "sections": [],
+      "tags": [],
       "metronome": {
-        "BPM": 96,
+        "BPM": 120,
         "loop": false,
-        "loops": 2,
         "ding": false
       }
-    }    
+    }
   ]
 }

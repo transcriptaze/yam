@@ -1,4 +1,3 @@
-import * as datastore from '../datastore/datastore.js'
 import { parseTimeSignature } from '../util.js'
 
 export class Pads extends HTMLElement {
@@ -62,51 +61,30 @@ export class Pads extends HTMLElement {
   }
 
   set track(v) {
-    const track = datastore.tracks.get(v)
-
-    this.#track = track
-
-    if (track != null) {
-      const { beats, divisions } = parseTimeSignature(track.timeSignature)
-
-      this.timeSignature = { beats, divisions }
-      this.pulse = track.pulse
-    }
+    this.#track = v
   }
 
-  redraw({ playing, stopped, bar, beat }) {
-    const track = this.#track
+  click(beat) {
+    this.#redraw(beat, this.#timeSignature, this.#pulse)
+  }
 
-    if (track == null) {
-      this.#redraw(beat, this.#timeSignature, this.#pulse)
-      return
-    }
+  redraw({ _playing, _stopped, bar, beat }) {
+    const sections = this.#track.sections ?? []
+    const section = sections.findLast((v) => v.start <= bar)
+    const subsections = section?.subsections ?? []
+    const subsection = subsections.findLast((v) => v.start <= bar)
+    const _beat = Number.parseFloat(beat, 10)
 
-    if (!playing && stopped) {
-      this.#redraw(0, this.#timeSignature, this.#pulse)
-      return
-    }
-
-    if (playing && !stopped) {
-      const sections = track.sections ?? []
-      const section = sections.findLast((v) => v.start <= bar)
-      const subsections = section?.subsections ?? []
-      const subsection = subsections.findLast((v) => v.start <= bar)
-      const _beat = Number.parseFloat(beat, 10)
-
-      if (subsection != null) {
-        const { beats, divisions } = parseTimeSignature(subsection.timeSignature)
-        this.#redraw(beat, { beats, divisions }, subsection.pulse)
-      } else if (section != null) {
-        const { beats, divisions } = parseTimeSignature(section.timeSignature)
-        this.#redraw(beat, { beats, divisions }, section.pulse)
-      } else {
-        // NTS: use this.#timeSignature - tracks without sections/subsections allow the
-        //      time signature to be set from the UI
-        this.#redraw(beat, this.#timeSignature, track.pulse)
-      }
-
-      return
+    if (subsection != null) {
+      const { beats, divisions } = parseTimeSignature(subsection.timeSignature)
+      this.#redraw(beat, { beats, divisions }, subsection.pulse)
+    } else if (section != null) {
+      const { beats, divisions } = parseTimeSignature(section.timeSignature)
+      this.#redraw(beat, { beats, divisions }, section.pulse)
+    } else {
+      // NTS: use this.#timeSignature - tracks without sections/subsections allow the
+      //      time signature to be set from the UI
+      this.#redraw(beat, this.#timeSignature, this.#track.pulse)
     }
   }
 

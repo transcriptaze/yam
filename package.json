@@ -22,7 +22,7 @@
         "watch": "sass --watch sass:httpd/css --no-source-map --style=expanded",
         "test": "mocha --require test/setup.js 'test/**/*_spec.js'",
         "vm": "mocha --require test/setup.js 'test/audio/*_spec.js'",
-        "debug": "mocha --require test/setup.js 'test/misc/util_spec.js'"
+        "debug": "mocha --require test/setup.js 'test/audio/level_spec.js'"
     },
     "devDependencies": {
         "@eslint/js": "^9.20.0",

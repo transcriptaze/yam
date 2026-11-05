@@ -93,7 +93,8 @@ cloudflare: cloudflare-build
 
 debug:
 	find test -name "**.js" -exec npx prettier --write {} +
-	npm run vm
+	npm run debug
+# 	npm run vm
 
 sass: 
 	npx sass --watch sass:html/css --no-source-map  --style=expanded

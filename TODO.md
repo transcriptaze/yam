@@ -4,11 +4,13 @@
 
 - [ ] Fix fullscreen on Android (again)
 - [ ] Fade out on stop **much** more gently
+- [ ] Fix default 6:8 time
 
 - [ ] Set pads from track/script (cf. https://github.com/transcriptaze/yam/issues/64)
     - [ ] rework as MVC
     - [ ] compile+link track
     - [ ] VM.exec
+    - [ ] fix flicker on 'start'
 
 - [ ] Rework clock as VM (cf. https://github.com/transcriptaze/yam/issues/46)
     - [ ] node/worklet

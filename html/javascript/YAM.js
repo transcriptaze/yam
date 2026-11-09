@@ -950,7 +950,7 @@ function onEdited(_event) {
         state.commit()
 
         // ... update widgets
-        models.spads.track = track
+        pads.track = track
         widgets.info.track = track
         widgets.timeSignature.track = track
         widgets.mm.track = track

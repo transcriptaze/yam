@@ -1,9 +1,17 @@
 import * as datastore from '../datastore/datastore.js'
+import * as constants from '../constants.js'
 import { parseTimeSignature } from '../util.js'
 
 class Pads {
   #widget = document.querySelector('yam-pads')
   #track = null
+  #timeSignature = { beats: 4, divisions: 4 }
+  #pulse = 'quarter'
+
+  #last = {
+    beats: -1,
+    divisions: -1,
+  }
 
   initialise({ timeSignature, pulse, track }) {
     console.log('>>> initialise')
@@ -36,25 +44,49 @@ class Pads {
     }
 
     if (playing && !stopped) {
-      // const sections = track.sections ?? []
-      // const section = sections.findLast((v) => v.start <= bar)
-      // const subsections = section?.subsections ?? []
-      // const subsection = subsections.findLast((v) => v.start <= bar)
-      // const _beat = Number.parseFloat(beat, 10)
-      //
-      // if (subsection != null) {
-      //   const { beats, divisions } = parseTimeSignature(subsection.timeSignature)
-      //   this.#redraw(beat, { beats, divisions }, subsection.pulse)
-      // } else if (section != null) {
-      //   const { beats, divisions } = parseTimeSignature(section.timeSignature)
-      //   this.#redraw(beat, { beats, divisions }, section.pulse)
-      // } else {
-      //   // NTS: use this.#timeSignature - tracks without sections/subsections allow the
-      //   //      time signature to be set from the UI
-      //   this.#redraw(beat, this.#timeSignature, track.pulse)
-      // }
+      const sections = track.sections ?? []
+      const section = sections.findLast((v) => v.start <= bar)
+      const subsections = section?.subsections ?? []
+      const subsection = subsections.findLast((v) => v.start <= bar)
 
-      this.#widget.redraw({ playing, stopped, bar, beat })
+      let timeSignature = this.#timeSignature
+      let pulse = this.#pulse
+
+      if (subsection != null) {
+        timeSignature = parseTimeSignature(subsection.timeSignature)
+        pulse = subsection.pulse
+      } else if (section != null) {
+        timeSignature = parseTimeSignature(section.timeSignature)
+        pulse = section.pulse
+      } else {
+        // NTS: use #timeSignature and #pulse - tracks without sections/subsections allow the
+        //      time signature and pulse to be set from the UI
+      }
+
+      const { beats, divisions } = timeSignature
+
+      let invalidate = false
+
+      if (!Number.isNaN(beats) && beats !== this.#last.beats && beats > 0 && beats <= 32) {
+        this.#last.beats = beats
+        invalidate = true
+      }
+
+      if (!Number.isNaN(divisions) && divisions !== this.#last.divisions && divisions > 0 && divisions <= 32) {
+        this.#last.divisions = divisions
+        invalidate = true
+      }
+
+      if (pulse != null && pulse !== this.#last.pulse) {
+        this.#last.pulse = pulse
+        invalidate = true
+      }
+
+      if (invalidate) {
+        this.#layout(beats, divisions, pulse)
+      }
+
+      this.#widget.click(beat)
     }
   }
 
@@ -64,13 +96,27 @@ class Pads {
     const { beats, divisions } = parseTimeSignature(`${v}`)
 
     if (!Number.isNaN(beats) && !Number.isNaN(divisions)) {
+      this.#timeSignature = { beats, divisions }
       this.#widget.timeSignature = { beats, divisions }
+
+      this.#layout(beats, divisions, this.#pulse)
+    } else {
+      console.error(`invalid time signature pulse ${v}`)
     }
   }
 
   set pulse(v) {
     console.log('>>> set::pulse')
-    this.#widget.pulse = v
+
+    if (constants.PULSES.includes(v)) {
+      const { beats, divisions } = this.#timeSignature
+
+      this.#pulse = v
+      this.#widget.pulse = v
+      this.#layout(beats, divisions, v)
+    } else {
+      console.error(`invalid pulse ${v}`)
+    }
   }
 
   set track(v) {
@@ -79,15 +125,69 @@ class Pads {
     const track = datastore.tracks.get(v)
 
     this.#track = track
-    this.#widget.track = track
 
     if (track != null) {
-      const { beats, divisions } = parseTimeSignature(track.timeSignature)
-      const pulse = track.pulse
-
-      this.#widget.timeSignature = { beats, divisions }
-      this.#widget.pulse = pulse
+      this.#timeSignature = parseTimeSignature(track.timeSignature)
+      this.#pulse = track
     }
+  }
+
+  #layout(beats, divisions, pulse) {
+    if (divisions === 4 && pulse === 'eighth-doublet') {
+      this.#eightDoublets(beats)
+    } else if ([3, 6, 9, 12].includes(beats) && divisions === 8 && pulse === 'dotted-quarter') {
+      this.#dottedQuarter(beats)
+    } else if (beats === 5 && divisions === 4 && pulse === 'quarter') {
+      this.#fiveFour(beats)
+    } else {
+      const pads = [...Array(beats).keys()].map((v) => {
+        return {
+          pad: 'block',
+          beat: `${v + 1}`,
+        }
+      })
+
+      this.#widget.layout(pads)
+    }
+  }
+
+  #eightDoublets(beats) {
+    const pads = []
+
+    for (let i = 0; i < beats; i++) {
+      pads.push({ pad: 'block', beat: `${i + 1}` })
+      pads.push({ pad: 'diamond', beat: `${i + 1}.5` })
+    }
+
+    this.#widget.layout(pads)
+  }
+
+  #dottedQuarter(beats) {
+    const pads = []
+
+    for (let i = 0; i < beats; i++) {
+      if ([2, 3, 5, 6, 8, 9, 11, 12].includes(i + 1)) {
+        pads.push({ pad: 'diamond', beat: `${i + 1}` })
+      } else {
+        pads.push({ pad: 'block', beat: `${i + 1}` })
+      }
+    }
+
+    this.#widget.layout(pads)
+  }
+
+  #fiveFour() {
+    const pads = []
+
+    for (let i = 0; i < 5; i++) {
+      if ([2, 4, 5].includes(i + 1)) {
+        pads.push({ pad: 'small-block', beat: `${i + 1}` })
+      } else {
+        pads.push({ pad: 'block', beat: `${i + 1}` })
+      }
+    }
+
+    this.#widget.layout(pads)
   }
 }
 

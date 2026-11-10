@@ -83,7 +83,7 @@ class Pads {
       }
 
       if (invalidate) {
-        this.#layout(beats, divisions, pulse)
+        this.#layout({ beats, divisions }, pulse)
       }
 
       this.#widget.click(beat)
@@ -99,7 +99,7 @@ class Pads {
       this.#timeSignature = { beats, divisions }
       this.#widget.timeSignature = { beats, divisions }
 
-      this.#layout(beats, divisions, this.#pulse)
+      this.#layout(this.#timeSignature, this.#pulse)
     } else {
       console.error(`invalid time signature pulse ${v}`)
     }
@@ -109,11 +109,10 @@ class Pads {
     console.log('>>> set::pulse')
 
     if (constants.PULSES.includes(v)) {
-      const { beats, divisions } = this.#timeSignature
-
       this.#pulse = v
       this.#widget.pulse = v
-      this.#layout(beats, divisions, v)
+
+      this.#layout(this.#timeSignature, this.#pulse)
     } else {
       console.error(`invalid pulse ${v}`)
     }
@@ -127,12 +126,23 @@ class Pads {
     this.#track = track
 
     if (track != null) {
-      this.#timeSignature = parseTimeSignature(track.timeSignature)
-      this.#pulse = track
+      const { beats, divisions } = parseTimeSignature(`${v}`)
+
+      if (!Number.isNaN(beats) && !Number.isNaN(divisions)) {
+        this.#timeSignature = { beats, divisions }
+        this.#widget.timeSignature = { beats, divisions }
+      }
+
+      if (constants.PULSES.includes(track.pulse)) {
+        this.#pulse = track.pulse
+        this.#widget.pulse = track.pulse
+      }
+
+      this.#layout(this.#timeSignature, this.#pulse)
     }
   }
 
-  #layout(beats, divisions, pulse) {
+  #layout({ beats, divisions }, pulse) {
     if (divisions === 4 && pulse === 'eighth-doublet') {
       this.#eightDoublets(beats)
     } else if ([3, 6, 9, 12].includes(beats) && divisions === 8 && pulse === 'dotted-quarter') {

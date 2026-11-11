@@ -1,19 +1,18 @@
 const 𝜏 = 0.5
-const EPS = 0.001
+const FADE = 0.064 // 64ms
 
 export class Level {
-  #fs = 44100
+  #fs = 48000
   #𝛅g = (𝜏 * this.#fs) / 10000
   #𝛵 = 0.6321205588 / this.#𝛅g
   #gain = 0.0
-  #gainʼ = 1.0
-  #grow = 1.40189
+  #eh = 1.03059554475
 
   constructor(fs) {
     this.#fs = fs
     this.#𝛅g = (𝜏 * fs) / 10000
     this.#𝛵 = 0.6321205588 / this.#𝛅g
-    this.#grow = 1 / (1 - this.#𝛵)
+    this.#eh = Math.exp((Math.LN2 * 128) / (FADE * fs))
   }
 
   get level() {
@@ -23,32 +22,20 @@ export class Level {
   fadeIn() {
     if (this.#gain < 0.999) {
       this.#gain += this.#𝛵 * (1 - this.#gain)
-      this.#gainʼ = 1 - this.#gain
     } else {
       this.#gain = 1
-      this.#gainʼ = 0
     }
 
     return this.#gain
   }
 
-  // fadeOut() {
-  //   if (this.#gain > 0.001) {
-  //     this.#gain -= this.#𝛵 * this.#gain
-  //   } else {
-  //     this.#gain = 0.0
-  //   }
-  //
-  //   return this.#gain
-  // }
-
-  // 'reverse exponential'
+  // 1-eˣ
   fadeOut() {
-    if (this.#gainʼ < 0.999) {
-      this.#gainʼ = Math.min(Math.max(this.#gainʼ, EPS) * this.#grow, 1)
-      this.#gain = 1 - this.#gainʼ
+    if (this.#gain > 0.001) {
+      const eˣ = Math.min((2 - this.#gain) * this.#eh, 2)
+
+      this.#gain = 2 - eˣ
     } else {
-      this.#gainʼ = 1
       this.#gain = 0
     }
 

@@ -3,8 +3,12 @@
 ## In Progress
 
 - [ ] Fix fullscreen on Android (again)
-- [ ] Fade out on stop **much** more gently
 - [ ] Fix default 6:8 time
+
+- [ ] Fade out on stop **much** more gently
+    - [x] 1-e^x fade out
+    - [ ] fadeOut after end of sample
+    - [ ] make fadeIn match the reverse 1-e(-x)
 
 - [ ] Set pads from track/script (cf. https://github.com/transcriptaze/yam/issues/64)
     - [x] rework as MVC

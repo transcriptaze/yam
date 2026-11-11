@@ -13,7 +13,13 @@
 - [ ] Set pads from track/script (cf. https://github.com/transcriptaze/yam/issues/64)
     - [x] rework as MVC
     - [x] fix flicker on 'start'
-    - [ ] compile+link track
+    - [ ] compile track
+        - [ ] track pads
+        - [ ] section pads
+        - [ ] subsection pads
+        - (?) measure 0 for initialisation
+    - [ ] linker
+    - [ ] node::load
     - [ ] VM.exec
 
 - [ ] Rework clock as VM (cf. https://github.com/transcriptaze/yam/issues/46)

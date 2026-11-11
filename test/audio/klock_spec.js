@@ -211,6 +211,7 @@ describe('legacy tracks', function () {
       tempo: 160,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
+      pads: ['block','block','block','block'],
       script: [
         // ... count-in
         { at: { measure: 1,   beat: 1 }, op: OPCODES.STICKS },
@@ -445,6 +446,7 @@ describe('legacy tracks', function () {
       tempo: 123,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
+      pads: ['block','diamond','diamond','block','diamond','diamond'],
       script: [
         // ... count-in
         { at: { measure: 1, beat: 1   }, op: OPCODES.STICKS },
@@ -558,6 +560,7 @@ describe('legacy tracks', function () {
       tempo: 69,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
+      pads: ['block','diamond','block','diamond','block','diamond'],
       script: [
         // ... pickup
         { at: { measure: 1, beat: 3   }, op: OPCODES.TOCK },
@@ -713,6 +716,7 @@ describe('legacy tracks', function () {
       tempo: 96,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
+      pads: ['block','block','block','block'],
       script: [
         // ... count-in
         { at: { measure: 1, beat: 1   }, op: OPCODES.STICKS },
@@ -854,6 +858,7 @@ describe('legacy tracks', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
+      pads: ['block','diamond','block','diamond','block','diamond','block','diamond'],
       script: [
         // ... pickup
         { at: { measure: 1, beat: 4.5   }, op: OPCODES.TOCK },

@@ -34,6 +34,7 @@ export function compile(v) {
     tempo: track.tempo,
     delay: delay(track),
     loops: loops(track),
+    pads: pads(track),
     script: [],
   }
 
@@ -80,6 +81,8 @@ export function compile(v) {
     script.script.push({ at: { measure, beat }, op: click })
   })
 
+  // ... pads
+
   // ... default
 
   script.script.push({ at: { measure: '*', beat: 1 }, op: OPCODES.TICK })
@@ -111,6 +114,42 @@ function delay(track) {
 
 function loops(track) {
   return track?.loops ?? Number.POSITIVE_INFINITY
+}
+
+function pads(track) {
+  // ... override defaults?
+  if (track.pads != null) {
+    return track.pads
+  }
+
+  // ... default pads
+  const { beats, divisions } = parseTimeSignature(track.timeSignature)
+  const pulse = track.pulse || 'quarter'
+
+  // ... 6/8, dotted quarters
+  if ([3, 6, 9, 12].includes(beats) && divisions === 8 && pulse === 'dotted-quarter') {
+    return [...Array(beats).keys()].map((v) => {
+      if ([1, 4].includes(v + 1)) {
+        return 'block'
+      } else {
+        return 'diamond'
+      }
+    })
+  }
+
+  // ... eighth doublets
+  if (divisions === 4 && pulse === 'eighth-doublet') {
+    return [...Array(beats).keys()]
+      .map((_) => {
+        return ['block', 'diamond']
+      })
+      .flat()
+  }
+
+  // ... default to all blocks
+  return [...Array(beats).keys()].map((_) => {
+    return 'block'
+  })
 }
 
 function stop(track) {
@@ -578,6 +617,7 @@ function transmogrify(track) {
     clicks: track.clicks,
     loops: track.loops,
     dings: track.dings,
+    pads: track.pads,
     sections: [...unroll(track)].flatMap((v) => f(v)),
   }
 }

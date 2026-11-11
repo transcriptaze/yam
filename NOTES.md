@@ -2,7 +2,10 @@
 
 ## WebAudio
 1. Web audio cannot decode a header only WAV file (seems to absolutely require the data chunk).
-
+2. AudioWorklet block size
+    - https://github.com/WebAudio/web-audio-api/issues/1503
+    - https://github.com/emscripten-core/emscripten/pull/22681
+3. [Profiling real-time audio workloads in Firefox](https://blog.paul.cx/post/profiling-firefox-real-time-media-workloads)
 
 ## git
 1. https://24ways.org/2013/keeping-parts-of-your-codebase-private-on-github/

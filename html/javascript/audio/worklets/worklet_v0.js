@@ -25,7 +25,7 @@ export class Metronome extends AudioWorkletProcessor {
   #delay = 0
   #samples = 0
 
-  #level = new level.Level(sampleRate)
+  #level = new level.Level(sampleRate, 128)
 
   constructor() {
     super()

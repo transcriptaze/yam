@@ -36,7 +36,7 @@ export class Metronome2 extends AudioWorkletProcessor {
     ding: false,
   }
 
-  #level = new level.Level(sampleRate)
+  #level = new level.Level(sampleRate, 128)
   #clicks = new Map()
 
   constructor(options) {
@@ -112,6 +112,10 @@ export class Metronome2 extends AudioWorkletProcessor {
   }
 
   initialise(event) {
+    // ... get block size
+    this.#level = new level.Level(sampleRate, event.data.blockSize || 128)
+
+    // ... store samples
     const tick = event.data.tick
     const tock = event.data.tock
     const tack = event.data.tack

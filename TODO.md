@@ -7,8 +7,8 @@
 
 - [ ] Fade out on stop **much** more gently
     - [x] 1-e^x fade out
-    - [ ] fadeOut after end of sample
-    - [ ] make fadeIn match the reverse 1-e(-x)
+    - [x] 1-e(-x) fade in
+    - (?) fade out after end of sample
 
 - [ ] Set pads from track/script (cf. https://github.com/transcriptaze/yam/issues/64)
     - [x] rework as MVC

@@ -33,6 +33,8 @@ export class MetronomeV1 extends AudioWorkletNode {
     this.port.postMessage({
       message: 'initialise',
 
+      blockSize: ctx.renderQuantumSize || 128,
+
       tick: sample(tick),
       tock: sample(tock),
       tack: sample(tack),

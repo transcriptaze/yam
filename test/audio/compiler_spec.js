@@ -37,7 +37,7 @@ describe('basic track', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block'],
+      pads: { 1:'block', 2:'block' },
       script: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
@@ -63,7 +63,7 @@ describe('basic track', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block'],
+      pads: { 1:'block', 2:'block' },
       script: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
@@ -89,7 +89,7 @@ describe('basic track', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block' },
       script: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
@@ -115,7 +115,7 @@ describe('basic track', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
@@ -141,7 +141,7 @@ describe('basic track', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block', 5:'block' },
       script: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
@@ -167,7 +167,7 @@ describe('basic track', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','diamond','diamond','block', 'diamond','diamond'],
+      pads: { 1:'block', 2:'diamond', 3:'diamond', 4:'block', 5:'diamond', 6:'diamond' },
       script: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK }, // FIXME redundant ops
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
@@ -202,7 +202,7 @@ describe('track with delay', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
@@ -234,7 +234,7 @@ describe('track with delay', function () {
       tempo: 120,
       delay: 1250,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
@@ -254,7 +254,6 @@ describe('stop', function () {
       tempo: 120,
       timeSignature: '4:4',
       pulse: 'quarter',
-      pads: ['block', 'block', 'block', 'block'],
       sections: [
         {
           name: 'verse',
@@ -268,7 +267,7 @@ describe('stop', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
@@ -300,7 +299,7 @@ describe('stop', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure:   9, beat: 1   }, op: OPCODES.STOP },
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
@@ -319,7 +318,6 @@ describe('stop', function () {
       tempo: 120,
       timeSignature: '4:4',
       pulse: 'quarter',
-      pads: ['block', 'block', 'block', 'block'],
       sections: [
         {
           name: 'count-in',
@@ -334,7 +332,7 @@ describe('stop', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 2,   beat: 1   }, op: OPCODES.STOP },
         { at: { measure: 1,   beat: '*' }, op: OPCODES.STICKS },
@@ -368,7 +366,7 @@ describe('stop', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 2,   beat: 1   }, op: OPCODES.STOP },
         { at: { measure: 1,   beat: 4   }, op: OPCODES.TOCK },
@@ -400,7 +398,7 @@ describe('dings', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 2,   beat: 3.5 }, op: OPCODES.DING },
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
@@ -434,7 +432,7 @@ describe('dings', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 9,   beat: 1   }, op: OPCODES.STOP },
         { at: { measure: 4,   beat: 3.5 }, op: OPCODES.DING },
@@ -473,7 +471,7 @@ describe('dings', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 9,   beat: 1   }, op: OPCODES.STOP },
         { at: { measure: 4,   beat: 3.5 }, op: OPCODES.DING },
@@ -515,7 +513,7 @@ describe('dings', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 9,   beat: 1   }, op: OPCODES.STOP },
         { at: { measure: 5,   beat: 3.5 }, op: OPCODES.DING },
@@ -554,7 +552,7 @@ describe('dings', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 17,  beat: 1   }, op: OPCODES.STOP },
         { at: { measure: 13,  beat: 3.5 }, op: OPCODES.DING },
@@ -593,7 +591,7 @@ describe('dings', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 13,  beat: 1   }, op: OPCODES.STOP },
         { at: { measure: 12,  beat: 4   }, op: OPCODES.DING },
@@ -629,7 +627,7 @@ describe('dings', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 9,   beat: 1   }, op: OPCODES.STOP },
         { at: { measure: 4,   beat: 3.5 }, op: OPCODES.DING },
@@ -650,7 +648,6 @@ describe('dings', function () {
       timeSignature: '4:4',
       pulse: 'quarter',
       dings: ['5:4.5'],
-      pads: ['block', 'block', 'block', 'block'],
       sections: [
         {
           name: 'verse',
@@ -666,7 +663,7 @@ describe('dings', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 9,   beat: 1    }, op: OPCODES.STOP },
         { at: { measure: 2,   beat: 3.25 }, op: OPCODES.DING },
@@ -708,7 +705,7 @@ describe('count-in', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 1,   beat: '*' }, op: OPCODES.STICKS },
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
@@ -744,7 +741,7 @@ describe('count-in', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 1,   beat: '*' }, op: OPCODES.STICKS },
         { at: { measure: 2,   beat: '*' }, op: OPCODES.STICKS },
@@ -787,7 +784,7 @@ describe('count-in', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 1,   beat: 1   }, op: OPCODES.STICKS },
         { at: { measure: 1,   beat: 3   }, op: OPCODES.STICKS },
@@ -836,7 +833,7 @@ describe('anacrusis', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 1,   beat: 4   }, op: OPCODES.TOCK },
         { at: { measure: 1,   beat: '*' }, op: OPCODES.STICKS },
@@ -873,7 +870,7 @@ describe('anacrusis', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 2,   beat: 4   }, op: OPCODES.TOCK },
         { at: { measure: 1,   beat: '*' }, op: OPCODES.STICKS },
@@ -915,7 +912,7 @@ describe('anacrusis', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 5,   beat: 4   }, op: OPCODES.TOCK },
         { at: { measure: 5,   beat: '*' }, op: OPCODES.STICKS },
@@ -956,7 +953,7 @@ describe('anacrusis', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 6,   beat: 4   }, op: OPCODES.TOCK },
         { at: { measure: 5,   beat: '*' }, op: OPCODES.STICKS },
@@ -995,7 +992,7 @@ describe('anacrusis', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 1,   beat: 3   }, op: OPCODES.TOCK },
         { at: { measure: 1,   beat: 4   }, op: OPCODES.TOCK },
@@ -1034,7 +1031,7 @@ describe('anacrusis', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 1,   beat: 4.5 }, op: OPCODES.TOCK },
         { at: { measure: 1,   beat: '*' }, op: OPCODES.STICKS },
@@ -1073,7 +1070,7 @@ describe('tempo', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 9,   beat: 1   }, op: OPCODES.STOP },
         { at: { measure: 5,   beat: 1   }, op: OPCODES.TEMPO, tempo: 80 },
@@ -1112,10 +1109,11 @@ describe('time signature', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 9,   beat: 1   }, op: OPCODES.STOP },
-        { at: { measure: 5,   beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:3, divisions:4 } },
+        { at: { measure: 5,   beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:3, divisions:4 }},
+        { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS,           pads: { 1:'block', 2:'block', 3:'block' }},
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK  },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK  },
       ],
@@ -1151,10 +1149,11 @@ describe('subdivisions', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 9,   beat: 1   }, op: OPCODES.STOP },
         { at: { measure: 5,   beat: 1   }, op: OPCODES.SUBDIVISIONS, subdivisions: 'eighth-doublet' },
+        { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS,         pads: { 1:'block', 1.5:'diamond', 2:'block', 2.5:'diamond', 3:'block', 3.5:'diamond', 4:'block', 4.5:'diamond'}},
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK  },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK  },
       ],
@@ -1187,7 +1186,7 @@ describe('clicks', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 5, beat: 1   }, op: OPCODES.STOP },
 
@@ -1236,7 +1235,7 @@ describe('clicks', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK  },
         { at: { measure: '*', beat: 4   }, op: OPCODES.TOCK  },
@@ -1276,7 +1275,7 @@ describe('clicks', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 5, beat: 1   }, op: OPCODES.STOP },
 
@@ -1333,7 +1332,7 @@ describe('clicks', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.STICKS },
         { at: { measure: '*', beat: 3   }, op: OPCODES.TACK   },
@@ -1370,7 +1369,7 @@ describe('clicks', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 5,   beat: 1   }, op: OPCODES.STOP },
 
@@ -1411,7 +1410,7 @@ describe('clicks', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 5,   beat: 1   }, op: OPCODES.STOP },
 
@@ -1462,7 +1461,7 @@ describe('clicks', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 5, beat: 2   }, op: OPCODES.DING },
         { at: { measure: 5, beat: 3   }, op: OPCODES.TOCK },
@@ -1536,7 +1535,7 @@ describe('clicks', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         // ... count-in
         { at: { measure: 1, beat: '*' }, op: OPCODES.STICKS },
@@ -1601,7 +1600,7 @@ describe('subsections', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 13,  beat: 1   }, op: OPCODES.STOP },
         { at: { measure: 5,   beat: 1   }, op: OPCODES.TEMPO, tempo: 80 },
@@ -1645,10 +1644,11 @@ describe('subsections', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 13,  beat: 1   }, op: OPCODES.STOP },
-        { at: { measure: 5,   beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:5, divisions:4 } },
+        { at: { measure: 5,   beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:5, divisions:4 }},
+        { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS,           pads: { 1:'block', 2:'block', 3:'block', 4:'block', 5:'block' }},
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK  },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK  },
       ],
@@ -1689,10 +1689,11 @@ describe('subsections', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 13,  beat: 1   }, op: OPCODES.STOP },
         { at: { measure: 5,   beat: 1   }, op: OPCODES.SUBDIVISIONS, subdivisions: 'dotted-quarter' },
+        { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS,         pads: { 1:'block', 2:'block', 3:'block', 4:'block' }}, // FIXME 4:4, dotted-quarter ???
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK  },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK  },
       ],
@@ -1729,7 +1730,7 @@ describe('loops', function () {
       tempo: 120,
       delay: 0,
       loops: 5,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 6,   beat: 1   }, op: OPCODES.STOP },
         { at: { measure: 1,   beat: '*' }, op: OPCODES.STICKS },
@@ -1759,7 +1760,7 @@ describe('pads', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block'],
+      pads: { 1:'block',2:'block',3:'block',4:'block'},
       script: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
@@ -1785,7 +1786,7 @@ describe('pads', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block'],
+      pads: { 1:'block',2:'block',3:'block'},
       script: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
@@ -1811,7 +1812,7 @@ describe('pads', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','block','block','block','block'],
+      pads: {1:'block',2:'block',3:'block',4:'block',5:'block'},
       script: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
@@ -1837,7 +1838,7 @@ describe('pads', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','diamond','diamond','block', 'diamond', 'diamond'],
+      pads: {1:'block',2:'diamond',3:'diamond',4:'block', 5:'diamond', 6:'diamond'},
       script: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
@@ -1865,7 +1866,7 @@ describe('pads', function () {
       tempo: 120,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
-      pads: ['block','diamond','block', 'diamond', 'block', 'diamond', 'block','diamond'],
+      pads: {1:'block',1.5:'diamond',2:'block', 2.5:'diamond', 3:'block', 3.5:'diamond', 4:'block',4.5:'diamond'},
       script: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
@@ -1894,6 +1895,237 @@ describe('pads', function () {
       loops: Number.POSITIVE_INFINITY,
       pads: ['block','small-block','block', 'small-block', 'diamond'],
       script: [
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    }
+
+    const script = compiler.compile(track)
+
+    expect(script).to.deep.equal(expected)
+  })
+
+  it('section - time-signature', function () {
+    const track = {
+      UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
+      tempo: 120,
+      timeSignature: '4:4',
+      pulse: 'quarter',
+      sections: [
+        {
+          measures: 4,
+        },
+        {
+          measures: 4,
+          timeSignature: '5:4',
+        },
+      ],
+    }
+
+    // prettier-ignore
+    const expected = {
+      UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
+      tempo: 120,
+      delay: 0,
+      loops: Number.POSITIVE_INFINITY,
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
+      script: [
+        { at: { measure: 9,   beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 5,   beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:5, divisions:4 }},
+        { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS,           pads: { 1:'block', 2:'block', 3:'block', 4:'block', 5:'block' }},
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    }
+
+    const script = compiler.compile(track)
+
+    expect(script).to.deep.equal(expected)
+  })
+
+  it('section - pulse', function () {
+    const track = {
+      UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
+      tempo: 120,
+      timeSignature: '4:4',
+      pulse: 'quarter',
+      sections: [
+        {
+          measures: 4,
+        },
+        {
+          measures: 4,
+          pulse: 'eighth-doublet',
+        },
+      ],
+    }
+
+    // prettier-ignore
+    const expected = {
+      UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
+      tempo: 120,
+      delay: 0,
+      loops: Number.POSITIVE_INFINITY,
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
+      script: [
+        { at: { measure: 9,   beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 5,   beat: 1   }, op: OPCODES.SUBDIVISIONS, subdivisions: 'eighth-doublet' },
+        { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 1.5:'diamond', 2:'block', 2.5:'diamond', 3:'block', 3.5: 'diamond', 4:'block', 4.5:'diamond' }},
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    }
+
+    const script = compiler.compile(track)
+
+    expect(script).to.deep.equal(expected)
+  })
+
+  it('section - time-signature + pulse', function () {
+    const track = {
+      UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
+      tempo: 120,
+      timeSignature: '4:4',
+      pulse: 'quarter',
+      sections: [
+        {
+          measures: 4,
+        },
+        {
+          measures: 4,
+          timeSignature: '5:4',
+          pulse: 'eighth-doublet',
+        },
+      ],
+    }
+
+    // prettier-ignore
+    const expected = {
+      UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
+      tempo: 120,
+      delay: 0,
+      loops: Number.POSITIVE_INFINITY,
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
+      script: [
+        { at: { measure: 9,   beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 5,   beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:5, divisions:4 }},
+        { at: { measure: 5,   beat: 1   }, op: OPCODES.SUBDIVISIONS,   subdivisions: 'eighth-doublet' },
+        { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS,           pads: { 1:'block', 1.5:'diamond', 2:'block', 2.5:'diamond', 3:'block', 3.5:'diamond', 4:'block', 4.5:'diamond', 5:'block', 5.5:'diamond' }},
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    }
+
+    const script = compiler.compile(track)
+
+    expect(script).to.deep.equal(expected)
+  })
+
+  it('section - pads override', function () {
+    const track = {
+      UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
+      tempo: 120,
+      timeSignature: '4:4',
+      pulse: 'quarter',
+      sections: [
+        {
+          measures: 4,
+        },
+        {
+          measures: 4,
+          pads: { 1: 'block', 2: 'small-block', 3: 'block', 4: 'diamond' },
+        },
+      ],
+    }
+
+    // prettier-ignore
+    const expected = {
+      UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
+      tempo: 120,
+      delay: 0,
+      loops: Number.POSITIVE_INFINITY,
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
+      script: [
+        { at: { measure: 9, beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 5, beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'small-block', 3:'block', 4:'diamond' }},
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    }
+
+    const script = compiler.compile(track)
+
+    expect(script).to.deep.equal(expected)
+  })
+
+  it('section - time-signature + pads override', function () {
+    const track = {
+      UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
+      tempo: 120,
+      timeSignature: '4:4',
+      pulse: 'quarter',
+      sections: [
+        {
+          measures: 4,
+        },
+        {
+          measures: 4,
+          timeSignature: '5:4',
+          pads: { 1: 'block', 2: 'small-block', 3: 'block', 4: 'small-block', 5: 'diamond' },
+        },
+      ],
+    }
+
+    // prettier-ignore
+    const expected = {
+      UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
+      tempo: 120,
+      delay: 0,
+      loops: Number.POSITIVE_INFINITY,
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
+      script: [
+        { at: { measure: 9, beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 5, beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:5, divisions:4 }},
+        { at: { measure: 5, beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'small-block', 3:'block', 4:'small-block', 5:'diamond' }},
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    }
+
+    const script = compiler.compile(track)
+
+    expect(script).to.deep.equal(expected)
+  })
+
+  it('section - pulse + pads override', function () {
+    const track = {
+      UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
+      tempo: 120,
+      timeSignature: '4:4',
+      pulse: 'quarter',
+      sections: [
+        {
+          measures: 4,
+        },
+        {
+          measures: 4,
+          pulse: 'eighth-doublet',
+          pads: { 1: 'block', 2: 'small-block', 3: 'block', 4: 'diamond' },
+        },
+      ],
+    }
+
+    // prettier-ignore
+    const expected = {
+      UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
+      tempo: 120,
+      delay: 0,
+      loops: Number.POSITIVE_INFINITY,
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
+      script: [
+        { at: { measure: 9,   beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 5,   beat: 1   }, op: OPCODES.SUBDIVISIONS, subdivisions: 'eighth-doublet' },
+        { at: { measure: 5, beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'small-block', 3:'block', 4:'diamond' }},
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
       ],

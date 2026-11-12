@@ -14,11 +14,14 @@
     - [x] rework as MVC
     - [x] fix flicker on 'start'
     - [ ] compile track
-        - [ ] track pads
-        - [ ] section pads
+        - [x] track pads
+        - [x] section pads
         - [ ] subsection pads
+        - [ ] // FIXME 4:4, dotted-quarter ???
+        - (?) move defaultPads to track
         - (?) measure 0 for initialisation
     - [ ] linker
+        - [ ] prune spurious pads
     - [ ] node::load
     - [ ] VM.exec
 

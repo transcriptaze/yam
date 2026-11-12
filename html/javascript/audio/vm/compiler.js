@@ -34,7 +34,7 @@ export function compile(v) {
     tempo: track.tempo,
     delay: delay(track),
     loops: loops(track),
-    pads: pads(track),
+    pads: track.pads ?? defaultPads(track.timeSignature, track.pulse || 'quarter'),
     script: [],
   }
 
@@ -76,12 +76,15 @@ export function compile(v) {
     script.script.push({ at: { measure, beat }, op: OPCODES.SUBDIVISIONS, subdivisions: subdivisions })
   })
 
+  // ... pads
+  pads(track).forEach(({ measure, beat, pads }) => {
+    script.script.push({ at: { measure, beat }, op: OPCODES.PADS, pads: pads })
+  })
+
   // ... clicks
   clicks(track).forEach(({ measure, beat, click }) => {
     script.script.push({ at: { measure, beat }, op: click })
   })
-
-  // ... pads
 
   // ... default
 
@@ -114,42 +117,6 @@ function delay(track) {
 
 function loops(track) {
   return track?.loops ?? Number.POSITIVE_INFINITY
-}
-
-function pads(track) {
-  // ... override defaults?
-  if (track.pads != null) {
-    return track.pads
-  }
-
-  // ... default pads
-  const { beats, divisions } = parseTimeSignature(track.timeSignature)
-  const pulse = track.pulse || 'quarter'
-
-  // ... 6/8, dotted quarters
-  if ([3, 6, 9, 12].includes(beats) && divisions === 8 && pulse === 'dotted-quarter') {
-    return [...Array(beats).keys()].map((v) => {
-      if ([1, 4].includes(v + 1)) {
-        return 'block'
-      } else {
-        return 'diamond'
-      }
-    })
-  }
-
-  // ... eighth doublets
-  if (divisions === 4 && pulse === 'eighth-doublet') {
-    return [...Array(beats).keys()]
-      .map((_) => {
-        return ['block', 'diamond']
-      })
-      .flat()
-  }
-
-  // ... default to all blocks
-  return [...Array(beats).keys()].map((_) => {
-    return 'block'
-  })
 }
 
 function stop(track) {
@@ -466,6 +433,50 @@ function subdivisions(track) {
   return list
 }
 
+function pads(track) {
+  const sections = track?.sections ?? []
+  const list = []
+
+  let timeSignature = track.timeSignature ?? '4:4'
+  let pulse = track.pulse ?? 'quarter'
+  let bar = 1
+
+  for (const section of sections) {
+    if (section.pads) {
+      list.push({ measure: bar, beat: 1, pads: section.pads })
+    } else {
+      let regenerate = false
+
+      if (section.timeSignature && section.timeSignature != timeSignature) {
+        const { beats, divisions } = parseTimeSignature(section.timeSignature)
+
+        if (!isNaN(beats) && !isNaN(divisions)) {
+          timeSignature = section.timeSignature
+          regenerate = true
+        }
+      }
+
+      if (section.pulse && section.pulse != pulse) {
+        if (PULSE.has(section.pulse)) {
+          pulse = section.pulse
+          regenerate = true
+        }
+      }
+
+      if (regenerate) {
+        list.push({ measure: bar, beat: 1, pads: defaultPads(timeSignature, pulse) })
+      }
+    }
+
+    bar += section.measures ?? Number.POSITIVE_INFINITY
+    if (bar === Number.POSITIVE_INFINITY) {
+      break
+    }
+  }
+
+  return list
+}
+
 function clicks(track) {
   const list = []
 
@@ -581,6 +592,7 @@ function transmogrify(track) {
       pulse: section.pulse,
       clicks: section.clicks,
       dings: section.dings,
+      pads: section.pads,
       delay: section.delay,
     }
   }
@@ -620,4 +632,42 @@ function transmogrify(track) {
     pads: track.pads,
     sections: [...unroll(track)].flatMap((v) => f(v)),
   }
+}
+
+function defaultPads(timeSignature, pulse) {
+  const { beats, divisions } = parseTimeSignature(timeSignature)
+
+  // ... 6/8, dotted quarters
+  if ([3, 6, 9, 12].includes(beats) && divisions === 8 && pulse === 'dotted-quarter') {
+    const pads = [...Array(beats).keys()].map((v) => {
+      if ([1, 4].includes(v + 1)) {
+        return [v + 1, 'block']
+      } else {
+        return [v + 1, 'diamond']
+      }
+    })
+
+    return Object.fromEntries(pads)
+  }
+
+  // ... eighth doublets
+  if (divisions === 4 && pulse === 'eighth-doublet') {
+    const pads = [...Array(beats).keys()]
+      .map((v) => {
+        return [
+          [v + 1, 'block'],
+          [v + 1.5, 'diamond'],
+        ]
+      })
+      .flat()
+
+    return Object.fromEntries(pads)
+  }
+
+  // ... default to all blocks
+  const pads = [...Array(beats).keys()].map((v) => {
+    return [v + 1, 'block']
+  })
+
+  return Object.fromEntries(pads)
 }

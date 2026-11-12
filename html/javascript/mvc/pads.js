@@ -119,14 +119,12 @@ class Pads {
   }
 
   set track(v) {
-    console.log('>>> set::track')
-
     const track = datastore.tracks.get(v)
 
     this.#track = track
 
     if (track != null) {
-      const { beats, divisions } = parseTimeSignature(`${v}`)
+      const { beats, divisions } = parseTimeSignature(track.timeSignature)
 
       if (!Number.isNaN(beats) && !Number.isNaN(divisions)) {
         this.#timeSignature = { beats, divisions }

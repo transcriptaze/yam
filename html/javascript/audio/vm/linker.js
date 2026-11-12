@@ -53,6 +53,7 @@ function sort(script) {
       OPCODES.TEMPO,
       OPCODES.TIME_SIGNATURE,
       OPCODES.SUBDIVISIONS,
+      OPCODES.PADS,
       OPCODES.DELAY,
       OPCODES.STOP,
       OPCODES.SKIP,

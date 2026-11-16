@@ -8,10 +8,10 @@ class Pads {
   #timeSignature = { beats: 4, divisions: 4 }
   #pulse = 'quarter'
 
-  #last = {
-    beats: -1,
-    divisions: -1,
-  }
+  // #last = {
+  //   beats: -1,
+  //   divisions: -1,
+  // }
 
   initialise({ timeSignature, pulse, track }) {
     console.log('>>> initialise')
@@ -28,64 +28,16 @@ class Pads {
     this.pulse = pulse
   }
 
-  click({ playing, stopped, bar, beat }) {
+  click({ playing, stopped, _bar, beat }) {
     console.log('>>> click')
 
     const track = this.#track
 
     if (track == null) {
       this.#widget.click(beat)
-      return
-    }
-
-    if (!playing && stopped) {
+    } else if (!playing && stopped) {
       this.#widget.click(0)
-      return
-    }
-
-    if (playing && !stopped) {
-      const sections = track.sections ?? []
-      const section = sections.findLast((v) => v.start <= bar)
-      const subsections = section?.subsections ?? []
-      const subsection = subsections.findLast((v) => v.start <= bar)
-
-      let timeSignature = this.#timeSignature
-      let pulse = this.#pulse
-
-      if (subsection != null) {
-        timeSignature = parseTimeSignature(subsection.timeSignature)
-        pulse = subsection.pulse
-      } else if (section != null) {
-        timeSignature = parseTimeSignature(section.timeSignature)
-        pulse = section.pulse
-      } else {
-        // NTS: use #timeSignature and #pulse - tracks without sections/subsections allow the
-        //      time signature and pulse to be set from the UI
-      }
-
-      const { beats, divisions } = timeSignature
-
-      let invalidate = false
-
-      if (!Number.isNaN(beats) && beats !== this.#last.beats && beats > 0 && beats <= 32) {
-        this.#last.beats = beats
-        invalidate = true
-      }
-
-      if (!Number.isNaN(divisions) && divisions !== this.#last.divisions && divisions > 0 && divisions <= 32) {
-        this.#last.divisions = divisions
-        invalidate = true
-      }
-
-      if (pulse != null && pulse !== this.#last.pulse) {
-        this.#last.pulse = pulse
-        invalidate = true
-      }
-
-      if (invalidate) {
-        this.#layout({ beats, divisions }, pulse)
-      }
-
+    } else if (playing && !stopped) {
       this.#widget.click(beat)
     }
   }
@@ -119,6 +71,8 @@ class Pads {
   }
 
   set track(v) {
+    console.log('>>> set::track')
+
     const track = datastore.tracks.get(v)
 
     this.#track = track
@@ -140,9 +94,20 @@ class Pads {
     }
   }
 
+  set pads(v) {
+    console.log('>>> set::pads')
+    if (v != null) {
+      const pads = Object.entries(v).map(([beat, pad]) => {
+        return { beat, pad }
+      })
+
+      this.#widget.layout(pads)
+    }
+  }
+
   #layout({ beats, divisions }, pulse) {
     if (divisions === 4 && pulse === 'eighth-doublet') {
-      this.#eightDoublets(beats)
+      this.#eighthDoublets(beats)
     } else if ([3, 6, 9, 12].includes(beats) && divisions === 8 && pulse === 'dotted-quarter') {
       this.#dottedQuarter(beats)
     } else if (beats === 5 && divisions === 4 && pulse === 'quarter') {
@@ -159,7 +124,7 @@ class Pads {
     }
   }
 
-  #eightDoublets(beats) {
+  #eighthDoublets(beats) {
     const pads = []
 
     for (let i = 0; i < beats; i++) {

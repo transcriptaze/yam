@@ -40,8 +40,10 @@ export class Pads extends HTMLElement {
     }
   }
 
-  layout(pads) {
-    const div = this.shadowRoot.querySelector('div.pads')
+  layout(v) {
+    const pads = v.toSorted((p, q) => {
+      return parseFloat(p.beat) - parseFloat(q.beat)
+    })
 
     const children = pads.map((v) => {
       const pad = document.createElement('yam-beat')
@@ -65,7 +67,7 @@ export class Pads extends HTMLElement {
       return pad
     })
 
-    div.replaceChildren(...children)
+    this.shadowRoot.querySelector('div.pads').replaceChildren(...children)
   }
 
   click(beat) {

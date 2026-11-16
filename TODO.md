@@ -13,18 +13,23 @@
 - [ ] Set pads from track/script (cf. https://github.com/transcriptaze/yam/issues/64)
     - [x] rework as MVC
     - [x] fix flicker on 'start'
+    - [x] VM.exec
+    - [ ] set pads on select
+        - (?) move defaultPads to track
+        - (?) measure 0 for initialisation
+    - [ ] reset pads on 'stop'
+    - [ ] reset pads on 'done'
+    - [ ] pads override examples
+
     - [ ] compile track
         - [x] track pads
         - [x] section pads
         - [ ] subsection pads
             - [ ] 'pop' previous pads
         - [ ] // FIXME 4:4, dotted-quarter ???
-        - (?) move defaultPads to track
-        - (?) measure 0 for initialisation
+
     - [ ] linker
         - [ ] prune spurious pads
-    - [ ] node::load
-    - [ ] VM.exec
 
 - [ ] Rework clock as VM (cf. https://github.com/transcriptaze/yam/issues/46)
     - [ ] node/worklet

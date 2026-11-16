@@ -68,6 +68,7 @@ export const EVENTS = {
   RECORDING: 'recording',
   CLICK: 'click',
   DONE: 'done',
+  PADS: 'pads',
 
   SHUFFLE_PLAYLISTS: 'shuffle-playlists',
 

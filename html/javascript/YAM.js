@@ -123,6 +123,7 @@ export function initialise() {
   engine.addEventListener(EVENTS.STOPPED, (event) => onStopped(event), false)
   engine.addEventListener(EVENTS.CLICK, (event) => onClick(event.detail), false)
   engine.addEventListener(EVENTS.RECORDING, (event) => onRecording(event.detail), false)
+  engine.addEventListener(EVENTS.PADS, (event) => onPads(event.detail), false)
 
   widgets.metronome.enabled = true
 
@@ -552,6 +553,12 @@ function onRecording(e) {
     )
 
     dialog.showModal()
+  }
+}
+
+function onPads(e) {
+  if (e.track === state.track) {
+    pads.pads = e.pads
   }
 }
 

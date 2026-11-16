@@ -409,6 +409,14 @@ export class Metronome2 extends AudioWorkletProcessor {
       this.#subdivisions = opcode.subdivisions
     }
 
+    const pads = (pads) => {
+      this.port.postMessage({
+        message: 'pads',
+        track: this.#script?.UUID ?? '',
+        pads: pads,
+      })
+    }
+
     switch (opcode.opcode) {
       case OPCODES.STOP:
         stop()
@@ -428,6 +436,10 @@ export class Metronome2 extends AudioWorkletProcessor {
 
       case OPCODES.SUBDIVISIONS:
         subdivisions()
+        break
+
+      case OPCODES.PADS:
+        pads(opcode.pads)
         break
     }
   }

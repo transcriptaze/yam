@@ -99,6 +99,17 @@ export class MetronomeV1 extends AudioWorkletNode {
         )
         break
 
+      case 'pads':
+        this.subscribers.dispatchEvent(
+          new CustomEvent(EVENTS.PADS, {
+            detail: {
+              track: event.data.track,
+              pads: event.data.pads,
+            },
+          }),
+        )
+        break
+
       case 'done':
         this.subscribers.dispatchEvent(
           new CustomEvent(EVENTS.DONE, {

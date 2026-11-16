@@ -351,6 +351,13 @@ export class VM {
           this.#push(ops, { opcode: OPCODES.SUBDIVISIONS, subdivisions: op.subdivisions })
         }
         break
+
+      case OPCODES.PADS:
+        this.#push(ops, { opcode: OPCODES.PADS, pads: op.pads })
+        // if (!this.#state.stopped) {
+        //   this.#push(ops, { opcode: OPCODES.SUBDIVISIONS, subdivisions: op.subdivisions })
+        // }
+        break
     }
 
     return null

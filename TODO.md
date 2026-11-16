@@ -7,7 +7,7 @@
 
 - [ ] Fade out on stop **much** more gently
     - [x] 1-e^x fade out
-    - [x] 1-e(-x) fade in
+    - [x] 1-e^(-x) fade in
     - (?) fade out after end of sample
 
 - [ ] Set pads from track/script (cf. https://github.com/transcriptaze/yam/issues/64)
@@ -17,6 +17,7 @@
         - [x] track pads
         - [x] section pads
         - [ ] subsection pads
+            - [ ] 'pop' previous pads
         - [ ] // FIXME 4:4, dotted-quarter ???
         - (?) move defaultPads to track
         - (?) measure 0 for initialisation

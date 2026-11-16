@@ -611,6 +611,7 @@ function transmogrify(track) {
             pulse: subsection.pulse,
             clicks: subsection.clicks ?? section.clicks,
             dings: subsection.dings ?? section.dings,
+            pads: subsection.pads, // NTS: changes for subsection only
             delay: subsection.delay,
           }
         }

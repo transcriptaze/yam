@@ -302,6 +302,7 @@ describe('stop', function () {
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure:   9, beat: 1   }, op: OPCODES.STOP },
+        { at: { measure:   9, beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
       ],
@@ -335,6 +336,7 @@ describe('stop', function () {
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 2,   beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 2,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
         { at: { measure: 1,   beat: '*' }, op: OPCODES.STICKS },
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
@@ -369,6 +371,7 @@ describe('stop', function () {
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 2,   beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 2,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
         { at: { measure: 1,   beat: 4   }, op: OPCODES.TOCK },
         { at: { measure: 1,   beat: '*' }, op: OPCODES.STICKS },
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
@@ -435,6 +438,7 @@ describe('dings', function () {
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 9,   beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 9,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
         { at: { measure: 4,   beat: 3.5 }, op: OPCODES.DING },
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
@@ -474,6 +478,7 @@ describe('dings', function () {
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 9,   beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 9,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
         { at: { measure: 4,   beat: 3.5 }, op: OPCODES.DING },
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
@@ -516,6 +521,7 @@ describe('dings', function () {
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 9,   beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 9,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
         { at: { measure: 5,   beat: 3.5 }, op: OPCODES.DING },
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
@@ -555,6 +561,7 @@ describe('dings', function () {
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 17,  beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 17,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
         { at: { measure: 13,  beat: 3.5 }, op: OPCODES.DING },
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
@@ -594,6 +601,7 @@ describe('dings', function () {
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 13,  beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 13,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
         { at: { measure: 12,  beat: 4   }, op: OPCODES.DING },
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
@@ -630,6 +638,7 @@ describe('dings', function () {
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 9,   beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 9,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
         { at: { measure: 4,   beat: 3.5 }, op: OPCODES.DING },
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
@@ -666,6 +675,7 @@ describe('dings', function () {
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 9,   beat: 1    }, op: OPCODES.STOP },
+        { at: { measure: 9,   beat: 1    }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
         { at: { measure: 2,   beat: 3.25 }, op: OPCODES.DING },
         { at: { measure: 2,   beat: 3.75 }, op: OPCODES.DING },
         { at: { measure: 5,   beat: 4.5  }, op: OPCODES.DING },
@@ -797,6 +807,7 @@ describe('count-in', function () {
         { at: { measure: 2,   beat: '*' }, op: OPCODES.SKIP },
 
         { at: { measure: 3, beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 3, beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
 
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
@@ -1073,6 +1084,7 @@ describe('tempo', function () {
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 9,   beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 9,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.TEMPO, tempo: 80 },
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK  },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK  },
@@ -1112,6 +1124,7 @@ describe('time signature', function () {
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 9,   beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 9,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:3, divisions:4 }},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS,           pads: { 1:'block', 2:'block', 3:'block' }},
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK  },
@@ -1152,6 +1165,7 @@ describe('subdivisions', function () {
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 9,   beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 9,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.SUBDIVISIONS, subdivisions: 'eighth-doublet' },
         { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS,         pads: { 1:'block', 1.5:'diamond', 2:'block', 2.5:'diamond', 3:'block', 3.5:'diamond', 4:'block', 4.5:'diamond'}},
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK  },
@@ -1189,6 +1203,7 @@ describe('clicks', function () {
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 5, beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 5, beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
 
         { at: { measure: 1, beat: 1   }, op: OPCODES.TICK  },
         { at: { measure: 1, beat: 4   }, op: OPCODES.TOCK  },
@@ -1278,6 +1293,7 @@ describe('clicks', function () {
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 5, beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 5, beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
 
         { at: { measure: 1, beat: 1   }, op: OPCODES.STICKS },
         { at: { measure: 1, beat: 3   }, op: OPCODES.TACK   },
@@ -1372,6 +1388,7 @@ describe('clicks', function () {
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 5,   beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
 
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: 4   }, op: OPCODES.TOCK },
@@ -1413,6 +1430,7 @@ describe('clicks', function () {
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 5,   beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
 
         { at: { measure: '*', beat: 1   }, op: OPCODES.STICKS },
         { at: { measure: '*', beat: 4   }, op: OPCODES.TACK   },
@@ -1480,6 +1498,7 @@ describe('clicks', function () {
         { at: { measure: 8, beat: '*' }, op: OPCODES.SKIP },
 
         { at: { measure: 13,  beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 13,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
 
         { at: { measure: '*', beat: 1   }, op: OPCODES.STICKS },
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK }, // pruned by linker
@@ -1556,6 +1575,7 @@ describe('clicks', function () {
 
         // ... stop
         { at: { measure: 14, beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 14, beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
 
         // ... default
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
@@ -1603,6 +1623,7 @@ describe('subsections', function () {
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 13,  beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 13,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.TEMPO, tempo: 80 },
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK  },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK  },
@@ -1647,6 +1668,7 @@ describe('subsections', function () {
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 13,  beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 13,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:5, divisions:4 }},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS,           pads: { 1:'block', 2:'block', 3:'block', 4:'block', 5:'block' }},
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK  },
@@ -1692,6 +1714,7 @@ describe('subsections', function () {
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 13,  beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 13,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.SUBDIVISIONS, subdivisions: 'dotted-quarter' },
         { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS,         pads: { 1:'block', 2:'block', 3:'block', 4:'block' }}, // FIXME 4:4, dotted-quarter ???
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK  },
@@ -1733,6 +1756,7 @@ describe('loops', function () {
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         { at: { measure: 6,   beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 6,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
         { at: { measure: 1,   beat: '*' }, op: OPCODES.STICKS },
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
@@ -1931,6 +1955,7 @@ describe('pads', function () {
       pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
       script: [
         { at: { measure: 9,   beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 9,   beat: 1   }, op: OPCODES.PADS,           pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:5, divisions:4 }},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS,           pads: { 1:'block', 2:'block', 3:'block', 4:'block', 5:'block' }},
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
@@ -1969,6 +1994,7 @@ describe('pads', function () {
       pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
       script: [
         { at: { measure: 9,   beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 9,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.SUBDIVISIONS, subdivisions: 'eighth-doublet' },
         { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 1.5:'diamond', 2:'block', 2.5:'diamond', 3:'block', 3.5: 'diamond', 4:'block', 4.5:'diamond' }},
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
@@ -2008,6 +2034,7 @@ describe('pads', function () {
       pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
       script: [
         { at: { measure: 9,   beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 9,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:5, divisions:4 }},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.SUBDIVISIONS,   subdivisions: 'eighth-doublet' },
         { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS,           pads: { 1:'block', 1.5:'diamond', 2:'block', 2.5:'diamond', 3:'block', 3.5:'diamond', 4:'block', 4.5:'diamond', 5:'block', 5.5:'diamond' }},
@@ -2047,6 +2074,7 @@ describe('pads', function () {
       pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
       script: [
         { at: { measure: 9, beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 9, beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
         { at: { measure: 5, beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'small-block', 3:'block', 4:'diamond' }},
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
@@ -2085,6 +2113,7 @@ describe('pads', function () {
       pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
       script: [
         { at: { measure: 9, beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 9, beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
         { at: { measure: 5, beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:5, divisions:4 }},
         { at: { measure: 5, beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'small-block', 3:'block', 4:'small-block', 5:'diamond' }},
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
@@ -2124,8 +2153,9 @@ describe('pads', function () {
       pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
       script: [
         { at: { measure: 9,   beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 9,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.SUBDIVISIONS, subdivisions: 'eighth-doublet' },
-        { at: { measure: 5, beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'small-block', 3:'block', 4:'diamond' }},
+        { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'small-block', 3:'block', 4:'diamond' }},
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
       ],
@@ -2169,6 +2199,7 @@ describe('pads', function () {
       pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
       script: [
         { at: { measure: 13,  beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 13,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:5, divisions:4 }},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS,           pads: { 1:'block', 2:'block', 3:'block', 4:'block', 5:'block' }},
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
@@ -2214,6 +2245,7 @@ describe('pads', function () {
       pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
       script: [
         { at: { measure: 13,  beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 13,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.SUBDIVISIONS, subdivisions: 'eighth-doublet' },
         { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 1.5:'diamond', 2:'block', 2.5:'diamond', 3:'block', 3.5: 'diamond', 4:'block', 4.5:'diamond' }},
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
@@ -2260,6 +2292,7 @@ describe('pads', function () {
       pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
       script: [
         { at: { measure: 13,  beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 13,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:5, divisions:4 }},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.SUBDIVISIONS,   subdivisions: 'eighth-doublet' },
         { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS,           pads: { 1:'block', 1.5:'diamond', 2:'block', 2.5:'diamond', 3:'block', 3.5:'diamond', 4:'block', 4.5:'diamond', 5:'block', 5.5:'diamond' }},
@@ -2306,6 +2339,7 @@ describe('pads', function () {
       pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
       script: [
         { at: { measure: 13,  beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 13,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'small-block', 3:'block', 4:'diamond' }},
 //      { at: { measure: 9,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}}, // FIXME hierarchy of pads
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
@@ -2352,6 +2386,7 @@ describe('pads', function () {
       pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
       script: [
         { at: { measure: 13,  beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 13,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:5, divisions:4 }},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'small-block', 3:'block', 4:'small-block', 5:'diamond' }},
 //      { at: { measure: 9,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}}, // FIXME hierarchy of pads
@@ -2399,6 +2434,7 @@ describe('pads', function () {
       pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
       script: [
         { at: { measure: 13,  beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 13,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.SUBDIVISIONS, subdivisions: 'eighth-doublet' },
         { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'small-block', 3:'block', 4:'diamond' }},
 //      { at: { measure: 9,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}}, // FIXME hierarchy of pads

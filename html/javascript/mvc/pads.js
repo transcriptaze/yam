@@ -4,14 +4,8 @@ import { parseTimeSignature } from '../util.js'
 
 class Pads {
   #widget = document.querySelector('yam-pads')
-  #track = null
   #timeSignature = { beats: 4, divisions: 4 }
   #pulse = 'quarter'
-
-  // #last = {
-  //   beats: -1,
-  //   divisions: -1,
-  // }
 
   initialise({ timeSignature, pulse, track }) {
     console.log('>>> initialise')
@@ -28,16 +22,12 @@ class Pads {
     this.pulse = pulse
   }
 
-  click({ playing, stopped, _bar, beat }) {
+  click({ playing, stopped, beat }) {
     console.log('>>> click')
 
-    const track = this.#track
-
-    if (track == null) {
-      this.#widget.click(beat)
-    } else if (!playing && stopped) {
+    if (!playing && stopped) {
       this.#widget.click(0)
-    } else if (playing && !stopped) {
+    } else {
       this.#widget.click(beat)
     }
   }
@@ -74,8 +64,6 @@ class Pads {
     console.log('>>> set::track')
 
     const track = datastore.tracks.get(v)
-
-    this.#track = track
 
     if (track != null) {
       const { beats, divisions } = parseTimeSignature(track.timeSignature)

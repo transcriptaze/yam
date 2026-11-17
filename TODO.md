@@ -14,12 +14,19 @@
     - [x] rework as MVC
     - [x] fix flicker on 'start'
     - [x] VM.exec
+    - [x] reset pads on opcode.STOP
+    - [x] reset pads on 'stop'
+    - [ ] pads override examples
+        - [ ] track pads
+        - [ ] section pads
+        - [ ] subsection pads       
+
+    - [ ] linker
+        - [ ] prune spurious pads
+
     - [ ] set pads on select
         - (?) move defaultPads to track
         - (?) measure 0 for initialisation
-    - [ ] reset pads on 'stop'
-    - [ ] reset pads on 'done'
-    - [ ] pads override examples
 
     - [ ] compile track
         - [x] track pads
@@ -27,9 +34,9 @@
         - [ ] subsection pads
             - [ ] 'pop' previous pads
         - [ ] // FIXME 4:4, dotted-quarter ???
-
-    - [ ] linker
-        - [ ] prune spurious pads
+        - (?) script.onStop ????
+            - reset pads
+            - click(0)
 
 - [ ] Rework clock as VM (cf. https://github.com/transcriptaze/yam/issues/46)
     - [ ] node/worklet

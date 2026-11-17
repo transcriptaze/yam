@@ -44,6 +44,7 @@ export function compile(v) {
   // ... stop
   stop(track).forEach((v) => {
     script.script.push({ at: { measure: v.measure, beat: v.beat }, op: OPCODES.STOP })
+    script.script.push({ at: { measure: v.measure, beat: v.beat }, op: OPCODES.PADS, pads: script.pads })
   })
 
   // ... dings

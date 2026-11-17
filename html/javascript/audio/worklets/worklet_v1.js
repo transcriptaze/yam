@@ -179,6 +179,12 @@ export class Metronome2 extends AudioWorkletProcessor {
         track: this.#script?.UUID ?? '',
       })
 
+      this.port.postMessage({
+        message: 'pads',
+        track: this.#script?.UUID ?? '',
+        pads: this.#script?.pads,
+      })
+
       this.flip({ state: STATE.STOPPED, bar: 0, beat: 0, loops: this.#loops })
     }
   }

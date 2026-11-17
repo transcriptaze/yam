@@ -255,7 +255,7 @@ export function load() {
 
       widgets.playlists.initialise(models.playlists.playlists, models.tracks.tracks)
 
-      model.pads.initialise({
+      pads.initialise({
         timeSignature: state.timeSignature,
         pulse: state.pulse,
         track: null,

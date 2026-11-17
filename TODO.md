@@ -16,10 +16,10 @@
     - [x] VM.exec
     - [x] reset pads on opcode.STOP
     - [x] reset pads on 'stop'
-    - [ ] pads override examples
-        - [ ] track pads
-        - [ ] section pads
-        - [ ] subsection pads       
+    - [x] pads override examples
+        - [x] track pads
+        - [x] section pads
+        - [x] subsection pads       
 
     - [ ] linker
         - [ ] prune spurious pads

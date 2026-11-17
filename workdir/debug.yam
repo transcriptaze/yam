@@ -15,10 +15,26 @@
       "muted": []
     },
     {
+      "UUID": "b3457efb-c978-4137-9998-9560c0ec4205",
+      "version": 0,
+      "index": 1,
+      "title": "pads",
+      "tracks": [
+        "eeb0cd6e-8cdd-41ae-990b-aab142bcc268",
+        "562e603a-f4fd-4a29-8035-4e1b070801af",
+        "16fbecb9-3231-4a77-bfed-1b1b0b961b23",
+        "85542d89-fc80-43a0-91cf-d56810b887c8",
+        "d9d17918-7861-4d74-9c17-12097e71da88",
+        "cbe8a0ba-9dc4-4046-9b7f-d966a582bd72"
+      ],
+      "random": [],
+      "muted": []
+    },
+    {
       "UUID": "fd7f480b-6e51-46cb-ab5e-5726ab383944",
       "version": 0,
       "index": 2,
-      "title": "klock",
+      "title": "Klock",
       "tracks": [
         "6eac8ad7-d251-4031-ad62-13d52cf479b3",
         "60d16e10-3ee5-409a-ad63-1665ae8054fc",
@@ -122,6 +138,15 @@
       "muted": []
     },
     {
+      "UUID": "1b63a078-dcd2-4c13-b364-2ebe2a869447",
+      "version": 0,
+      "index": 6,
+      "title": "Playlist #8",
+      "tracks": [],
+      "random": [],
+      "muted": []
+    },
+    {
       "UUID": "00000000-0000-0000-0000-000000000000",
       "version": 0,
       "index": 9007199254740991,
@@ -167,27 +192,12 @@
         "d81b43d5-7ea5-45c1-a3d5-5f93f7dc7048",
         "e9271b0b-8295-44e6-9961-b0c08d28d396",
         "e7ff88da-a9ad-4c2c-a5f7-0459eab10f02",
-        "eeb0cd6e-8cdd-41ae-990b-aab142bcc268"
-      ],
-      "random": [],
-      "muted": []
-    },
-    {
-      "UUID": "1b63a078-dcd2-4c13-b364-2ebe2a869447",
-      "version": 0,
-      "index": 6,
-      "title": "Playlist #8",
-      "tracks": [],
-      "random": [],
-      "muted": []
-    },
-    {
-      "UUID": "b3457efb-c978-4137-9998-9560c0ec4205",
-      "version": 0,
-      "index": 1,
-      "title": "pads",
-      "tracks": [
-        "eeb0cd6e-8cdd-41ae-990b-aab142bcc268"
+        "eeb0cd6e-8cdd-41ae-990b-aab142bcc268",
+        "16fbecb9-3231-4a77-bfed-1b1b0b961b23",
+        "562e603a-f4fd-4a29-8035-4e1b070801af",
+        "85542d89-fc80-43a0-91cf-d56810b887c8",
+        "d9d17918-7861-4d74-9c17-12097e71da88",
+        "cbe8a0ba-9dc4-4046-9b7f-d966a582bd72"
       ],
       "random": [],
       "muted": []
@@ -228,6 +238,76 @@
       "tags": [],
       "metronome": {
         "BPM": 90,
+        "loop": false,
+        "ding": false
+      }
+    },
+    {
+      "UUID": "16fbecb9-3231-4a77-bfed-1b1b0b961b23",
+      "version": 0,
+      "title": "pads - sections",
+      "tempo": 120,
+      "timeSignature": "4:4",
+      "pulse": "quarter",
+      "sections": [
+        {
+          "name": "3/4 time",
+          "role": "other",
+          "measures": 4,
+          "timeSignature": "3:4",
+          "subsections": [
+            {
+              "measures": 4,
+              "timeSignature": "3:4"
+            }
+          ]
+        },
+        {
+          "name": "4/4",
+          "role": "other",
+          "measures": 4,
+          "pulse": "eighth-doublet",
+          "timeSignature": "4:4",
+          "subsections": [
+            {
+              "measures": 4,
+              "timeSignature": "4:4",
+              "pulse": "eighth-doublet"
+            }
+          ]
+        },
+        {
+          "name": "5/4",
+          "role": "other",
+          "measures": 4,
+          "pulse": "quarter",
+          "timeSignature": "5:4",
+          "subsections": [
+            {
+              "measures": 4,
+              "timeSignature": "5:4",
+              "pulse": "quarter"
+            }
+          ]
+        },
+        {
+          "name": "6/8, dotted-quarters",
+          "role": "other",
+          "measures": 4,
+          "pulse": "dotted-quarter",
+          "timeSignature": "6:8",
+          "subsections": [
+            {
+              "measures": 4,
+              "timeSignature": "6:8",
+              "pulse": "dotted-quarter"
+            }
+          ]
+        }
+      ],
+      "tags": [],
+      "metronome": {
+        "BPM": 120,
         "loop": false,
         "ding": false
       }
@@ -911,6 +991,21 @@
       "tags": [],
       "metronome": {
         "BPM": 90,
+        "loop": false,
+        "ding": false
+      }
+    },
+    {
+      "UUID": "562e603a-f4fd-4a29-8035-4e1b070801af",
+      "version": 0,
+      "title": "pads - default, 3/4",
+      "tempo": 120,
+      "timeSignature": "3:4",
+      "pulse": "quarter",
+      "sections": [],
+      "tags": [],
+      "metronome": {
+        "BPM": 120,
         "loop": false,
         "ding": false
       }
@@ -2118,6 +2213,21 @@
       }
     },
     {
+      "UUID": "eeb0cd6e-8cdd-41ae-990b-aab142bcc268",
+      "version": 0,
+      "title": "pads - default",
+      "tempo": 120,
+      "timeSignature": "4:4",
+      "pulse": "quarter",
+      "sections": [],
+      "tags": [],
+      "metronome": {
+        "BPM": 120,
+        "loop": false,
+        "ding": false
+      }
+    },
+    {
       "UUID": "f9534f96-0893-4d7a-ac2a-bbd774734d1b",
       "version": 0,
       "title": "Greensleeves",
@@ -2256,13 +2366,107 @@
       }
     },
     {
-      "UUID": "eeb0cd6e-8cdd-41ae-990b-aab142bcc268",
+      "UUID": "85542d89-fc80-43a0-91cf-d56810b887c8",
       "version": 0,
-      "title": "pads - default",
+      "title": "pads - track pads",
+      "tempo": 120,
+      "timeSignature": "5:4",
+      "pulse": "quarter",
+      "pads": { "1":"block", "2":"small-block", "3":"block", "4":"small-block", "5":"diamond" },
+      "sections": [
+        {
+          "name": "Verse 1",
+          "role": "verse",
+          "measures": 4
+        }
+      ],
+      "tags": [],
+      "metronome": {
+        "BPM": 120,
+        "loop": false,
+        "ding": false
+      }
+    },
+    {
+      "UUID": "d9d17918-7861-4d74-9c17-12097e71da88",
+      "version": 0,
+      "title": "pads - section pads",
       "tempo": 120,
       "timeSignature": "4:4",
       "pulse": "quarter",
-      "sections": [],
+      "sections": [
+        {
+          "name": "Verse 1",
+          "role": "verse",
+          "measures": 4,
+          "subsections": [
+            {
+              "measures": 4
+            }
+          ]
+        },
+        {
+          "name": "Verse 2",
+          "role": "verse",
+          "measures": 4,
+          "subsections": [
+            {
+              "measures": 4,
+              "pads": { "1":"block", "1.5":"diamond", "2":"small-block", "3":"diamond", "4":"block"}
+            }
+          ]
+        },
+        {
+          "name": "Verse 3",
+          "role": "verse",
+          "measures": 4,
+          "subsections": [
+            {
+              "measures": 4
+            }
+          ]
+        }
+      ],
+      "tags": [],
+      "metronome": {
+        "BPM": 120,
+        "loop": false,
+        "ding": false
+      }
+    },
+    {
+      "UUID": "cbe8a0ba-9dc4-4046-9b7f-d966a582bd72",
+      "version": 0,
+      "title": "pads - subsection pads",
+      "tempo": 120,
+      "timeSignature": "4:4",
+      "pulse": "quarter",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "role": "verse",
+          "measures": 4
+        },
+        {
+          "name": "Verse 2",
+          "role": "verse",
+          "subsections": [
+            {
+              "measures": 4,
+              "pads": { "1":"block", "1.5":"diamond", "2":"small-block", "3":"diamond", "4":"block" }
+            },
+            {
+              "measures": 4,
+              "pads": { "1":"diamond", "1.5":"block", "2":"small-block", "2.5":"diamond", "3":"block", "4":"block"}
+            }
+          ]
+        },
+        {
+          "name": "Verse 3",
+          "role": "verse",
+          "measures": 4
+        }
+      ],
       "tags": [],
       "metronome": {
         "BPM": 120,

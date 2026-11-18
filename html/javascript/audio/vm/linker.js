@@ -97,7 +97,30 @@ function prune(script) {
     }
   }
 
-  script.script = [...set.values()]
+  // .. remove redundant PADS
+  function* f(ops) {
+    let pads = script.pads
+
+    for (const op of ops) {
+      if (op.op === OPCODES.PADS) {
+        const p = Object.keys(op.pads)
+        const q = Object.keys(pads)
+
+        if (p.length !== q.length || !p.every((k) => q.includes(k) && op.pads[k] == pads[k])) {
+          pads = op.pads
+          yield op
+        }
+
+        continue
+      }
+
+      yield op
+    }
+  }
+
+  const ops = [...set.values()]
+
+  script.script = [...f(ops)]
 }
 
 // combine sequential measures into measure ranges

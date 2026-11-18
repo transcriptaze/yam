@@ -444,3 +444,129 @@ describe('linker: combined ops', function () {
     expect(script).to.deep.equal(expected)
   })
 })
+
+describe('linker: pads', function () {
+  it('keep required STOP pads', function () {
+    // prettier-ignore
+    const script = {
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
+      script: [
+        { at: { measure: 13,  beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 13,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
+        { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'small-block', 3:'block', 4:'diamond' }},
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    }
+
+    // prettier-ignore
+    const expected = {
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
+      script: [
+        { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'small-block', 3:'block', 4:'diamond' }},
+        { at: { measure: 13,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
+        { at: { measure: 13,  beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    }
+
+    linker.link(script)
+
+    expect(script).to.deep.equal(expected)
+  })
+
+  it('remove redundant STOP pads', function () {
+    // prettier-ignore
+    const script = {
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
+      script: [
+        { at: { measure: 13,  beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 13,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
+        { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'small-block', 3:'block', 4:'diamond' }},
+        { at: { measure: 9,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    }
+
+    // prettier-ignore
+    const expected = {
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
+      script: [
+        { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'small-block', 3:'block', 4:'diamond' }},
+        { at: { measure: 9,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
+        // { at: { measure: 13,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
+        { at: { measure: 13,  beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    }
+
+    linker.link(script)
+
+    expect(script).to.deep.equal(expected)
+  })
+
+  it('remove duplicate section pads', function () {
+    // prettier-ignore
+    const script = {
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
+      script: [
+        { at: { measure: 13,  beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 13,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
+        { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'small-block', 3:'block', 4:'diamond' }},
+        { at: { measure: 9,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'small-block', 3:'block', 4:'diamond' }},
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    }
+
+    // prettier-ignore
+    const expected = {
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
+      script: [
+        { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'small-block', 3:'block', 4:'diamond' }},
+        { at: { measure: 13,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
+        { at: { measure: 13,  beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    }
+
+    linker.link(script)
+
+    expect(script).to.deep.equal(expected)
+  })
+
+  it('remove redundant section pads', function () {
+    // prettier-ignore
+    const script = {
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
+      script: [
+        { at: { measure: 13,  beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 13,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
+        { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
+        { at: { measure: 9,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'small-block', 3:'block', 4:'diamond' }},
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    }
+
+    // prettier-ignore
+    const expected = {
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
+      script: [
+        { at: { measure: 9,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'small-block', 3:'block', 4:'diamond' }},
+        { at: { measure: 13,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
+        { at: { measure: 13,  beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    }
+
+    linker.link(script)
+
+    expect(script).to.deep.equal(expected)
+  })
+})

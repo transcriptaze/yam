@@ -264,7 +264,6 @@ describe('legacy tracks', function () {
         { at: { measure: 168,  beat: '*' }, op: OPCODES.SKIP },
 
         // ... rest
-        { at: { measure: 169, beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
         { at: { measure: 169, beat: 1   }, op: OPCODES.STOP },
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
@@ -478,7 +477,6 @@ describe('legacy tracks', function () {
         { at: { measure: 172, beat: 1   }, op: OPCODES.PADS,           pads:          { 1:'block', 2:'diamond', 3:'diamond', 4:'block', 5:'diamond', 6:'diamond' }},
 
         // ... rest
-        { at: { measure: 183, beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'diamond', 3:'diamond', 4:'block', 5:'diamond', 6:'diamond' }},
         { at: { measure: 183, beat: 1   }, op: OPCODES.STOP },
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: 4   }, op: OPCODES.TOCK },
@@ -576,7 +574,6 @@ describe('legacy tracks', function () {
         { at: { measure: 1, beat: '*' }, op: OPCODES.STICKS },
 
         // ... rest
-        { at: { measure: 34,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 1.5:'diamond', 2:'block', 2.5:'diamond', 3:'block', 3.5:'diamond' }},
         { at: { measure: 34,  beat: 1   }, op: OPCODES.STOP },
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
@@ -744,7 +741,6 @@ describe('legacy tracks', function () {
         { at: { measure: 37, beat: '*' }, op: OPCODES.STICKS },
 
         // ... rest
-        { at: { measure: 56,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
         { at: { measure: 56,  beat: 1   }, op: OPCODES.STOP },
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
@@ -875,7 +871,6 @@ describe('legacy tracks', function () {
         { at: { measure: 1, beat: '*' }, op: OPCODES.STICKS },
 
         // ... rest
-        { at: { measure: 72,  beat: 1   }, op: OPCODES.PADS, pads: {1:'block', 1.5:'diamond', 2:'block', 2.5:'diamond', 3:'block', 3.5:'diamond', 4:'block', 4.5:'diamond'}},
         { at: { measure: 72,  beat: 1   }, op: OPCODES.STOP },
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },

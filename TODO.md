@@ -17,16 +17,10 @@
     - [x] reset pads on opcode.STOP
     - [x] reset pads on 'stop'
     - [x] pads override examples
-        - [x] track pads
-        - [x] section pads
-        - [x] subsection pads       
+    - [x] linker: prune redundant 'pads'
 
-    - [ ] linker
-        - [ ] prune spurious pads
-
-    - [ ] set pads on select
+    - [ ] set pads on select/load
         - (?) move defaultPads to track
-        - (?) measure 0 for initialisation
 
     - [ ] compile track
         - [x] track pads
@@ -34,7 +28,10 @@
         - [ ] subsection pads
             - [ ] 'pop' previous pads
         - [ ] // FIXME 4:4, dotted-quarter ???
-        - (?) script.onStop ????
+        - (?) script.onStart
+            - { measure: 0, beat: 1 }
+        - (?) script.onStop 
+            - { measure: Inf, beat: 1 }
             - reset pads
             - click(0)
 

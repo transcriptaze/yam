@@ -1209,6 +1209,27 @@
       }
     },
     {
+      "UUID": "85542d89-fc80-43a0-91cf-d56810b887c8",
+      "version": 0,
+      "title": "pads - track pads",
+      "tempo": 120,
+      "timeSignature": "5:4",
+      "pulse": "quarter",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "role": "verse",
+          "measures": 4
+        }
+      ],
+      "tags": [],
+      "metronome": {
+        "BPM": 120,
+        "loop": false,
+        "ding": false
+      }
+    },
+    {
       "UUID": "883f42ff-9d06-4aff-b0ea-254fff9bf23a",
       "version": 0,
       "title": "klock - count-in (2 bars)",
@@ -1735,6 +1756,59 @@
       }
     },
     {
+      "UUID": "cbe8a0ba-9dc4-4046-9b7f-d966a582bd72",
+      "version": 0,
+      "title": "pads - subsection pads",
+      "tempo": 120,
+      "timeSignature": "4:4",
+      "pulse": "quarter",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "role": "verse",
+          "measures": 4
+        },
+        {
+          "name": "Verse 2",
+          "role": "verse",
+          "subsections": [
+            {
+              "measures": 4,
+              "pads": {
+                "1": "block",
+                "2": "small-block",
+                "3": "diamond",
+                "4": "block",
+                "1.5": "diamond"
+              }
+            },
+            {
+              "measures": 4,
+              "pads": {
+                "1": "diamond",
+                "2": "small-block",
+                "3": "block",
+                "4": "block",
+                "1.5": "block",
+                "2.5": "diamond"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Verse 3",
+          "role": "verse",
+          "measures": 4
+        }
+      ],
+      "tags": [],
+      "metronome": {
+        "BPM": 120,
+        "loop": false,
+        "ding": false
+      }
+    },
+    {
       "UUID": "d05391e5-0857-44c4-a44c-ac1d8f43f4e2",
       "version": 0,
       "title": "klock - track clicks (map)",
@@ -1969,6 +2043,59 @@
       "tags": [],
       "metronome": {
         "BPM": 90,
+        "loop": false,
+        "ding": false
+      }
+    },
+    {
+      "UUID": "d9d17918-7861-4d74-9c17-12097e71da88",
+      "version": 0,
+      "title": "pads - section pads",
+      "tempo": 120,
+      "timeSignature": "4:4",
+      "pulse": "quarter",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "role": "verse",
+          "measures": 4,
+          "subsections": [
+            {
+              "measures": 4
+            }
+          ]
+        },
+        {
+          "name": "Verse 2",
+          "role": "verse",
+          "measures": 4,
+          "subsections": [
+            {
+              "measures": 4,
+              "pads": {
+                "1": "block",
+                "2": "small-block",
+                "3": "diamond",
+                "4": "block",
+                "1.5": "diamond"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Verse 3",
+          "role": "verse",
+          "measures": 4,
+          "subsections": [
+            {
+              "measures": 4
+            }
+          ]
+        }
+      ],
+      "tags": [],
+      "metronome": {
+        "BPM": 120,
         "loop": false,
         "ding": false
       }
@@ -2361,115 +2488,6 @@
       "tags": [],
       "metronome": {
         "BPM": 90,
-        "loop": false,
-        "ding": false
-      }
-    },
-    {
-      "UUID": "85542d89-fc80-43a0-91cf-d56810b887c8",
-      "version": 0,
-      "title": "pads - track pads",
-      "tempo": 120,
-      "timeSignature": "5:4",
-      "pulse": "quarter",
-      "pads": { "1":"block", "2":"small-block", "3":"block", "4":"small-block", "5":"diamond" },
-      "sections": [
-        {
-          "name": "Verse 1",
-          "role": "verse",
-          "measures": 4
-        }
-      ],
-      "tags": [],
-      "metronome": {
-        "BPM": 120,
-        "loop": false,
-        "ding": false
-      }
-    },
-    {
-      "UUID": "d9d17918-7861-4d74-9c17-12097e71da88",
-      "version": 0,
-      "title": "pads - section pads",
-      "tempo": 120,
-      "timeSignature": "4:4",
-      "pulse": "quarter",
-      "sections": [
-        {
-          "name": "Verse 1",
-          "role": "verse",
-          "measures": 4,
-          "subsections": [
-            {
-              "measures": 4
-            }
-          ]
-        },
-        {
-          "name": "Verse 2",
-          "role": "verse",
-          "measures": 4,
-          "subsections": [
-            {
-              "measures": 4,
-              "pads": { "1":"block", "1.5":"diamond", "2":"small-block", "3":"diamond", "4":"block"}
-            }
-          ]
-        },
-        {
-          "name": "Verse 3",
-          "role": "verse",
-          "measures": 4,
-          "subsections": [
-            {
-              "measures": 4
-            }
-          ]
-        }
-      ],
-      "tags": [],
-      "metronome": {
-        "BPM": 120,
-        "loop": false,
-        "ding": false
-      }
-    },
-    {
-      "UUID": "cbe8a0ba-9dc4-4046-9b7f-d966a582bd72",
-      "version": 0,
-      "title": "pads - subsection pads",
-      "tempo": 120,
-      "timeSignature": "4:4",
-      "pulse": "quarter",
-      "sections": [
-        {
-          "name": "Verse 1",
-          "role": "verse",
-          "measures": 4
-        },
-        {
-          "name": "Verse 2",
-          "role": "verse",
-          "subsections": [
-            {
-              "measures": 4,
-              "pads": { "1":"block", "1.5":"diamond", "2":"small-block", "3":"diamond", "4":"block" }
-            },
-            {
-              "measures": 4,
-              "pads": { "1":"diamond", "1.5":"block", "2":"small-block", "2.5":"diamond", "3":"block", "4":"block"}
-            }
-          ]
-        },
-        {
-          "name": "Verse 3",
-          "role": "verse",
-          "measures": 4
-        }
-      ],
-      "tags": [],
-      "metronome": {
-        "BPM": 120,
         "loop": false,
         "ding": false
       }

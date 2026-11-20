@@ -883,4 +883,127 @@ describe('legacy tracks', function () {
 
     expect(script).to.deep.equal(expected)
   })
+
+  it('pads - sections', function () {
+    const track = {
+      UUID: '16fbecb9-3231-4a77-bfed-1b1b0b961b23',
+      version: 0,
+      title: 'pads - sections',
+      tempo: 120,
+      timeSignature: '4:4',
+      pulse: 'quarter',
+      sections: [
+        {
+          name: '3/4 time',
+          role: 'other',
+          measures: 4,
+          timeSignature: '3:4',
+          subsections: [
+            {
+              measures: 4,
+              timeSignature: '3:4',
+            },
+          ],
+        },
+        {
+          name: '4/4',
+          role: 'other',
+          measures: 4,
+          pulse: 'eighth-doublet',
+          timeSignature: '4:4',
+          subsections: [
+            {
+              measures: 4,
+              timeSignature: '4:4',
+              pulse: 'eighth-doublet',
+            },
+          ],
+        },
+        {
+          name: '5/4',
+          role: 'other',
+          measures: 4,
+          pulse: 'quarter',
+          timeSignature: '5:4',
+          subsections: [
+            {
+              measures: 4,
+              timeSignature: '5:4',
+              pulse: 'quarter',
+            },
+          ],
+        },
+        {
+          name: '6/8, dotted-quarters',
+          role: 'other',
+          measures: 4,
+          pulse: 'dotted-quarter',
+          timeSignature: '6:8',
+          subsections: [
+            {
+              measures: 4,
+              timeSignature: '6:8',
+              pulse: 'dotted-quarter',
+            },
+          ],
+        },
+      ],
+      tags: [],
+      metronome: {
+        BPM: 120,
+        loop: false,
+        ding: false,
+      },
+    }
+
+    // prettier-ignore
+    const expected = {
+      UUID: '16fbecb9-3231-4a77-bfed-1b1b0b961b23',
+      tempo: 120,
+      delay: 0,
+      loops: Number.POSITIVE_INFINITY,
+      pads:  { '1': 'block', '2': 'block', '3': 'block', '4': 'block' },
+      script: [
+        // 3:4
+        { at: { measure: 1,    beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:3, divisions:4 }},
+        { at: { measure: 1,    beat: 1   }, op: OPCODES.PADS,           pads:  { '1':'block', '2':'block', '3':'block' }},
+        { at: { measure: '1+', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '1+', beat: '*' }, op: OPCODES.TOCK },
+
+        // 4:4
+        { at: { measure: 5,    beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:4, divisions:4 }},
+        { at: { measure: 5,    beat: 1   }, op: OPCODES.SUBDIVISIONS,   subdivisions:  'eighth-doublet' },
+        { at: { measure: 5,    beat: 1   }, op: OPCODES.PADS,           pads: { '1':'block', '2':'block', '3':'block', '4':'block', '1.5':'diamond', '2.5':'diamond', '3.5':'diamond', '4.5':'diamond' }},
+        { at: { measure: '5+', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '5+', beat: '*' }, op: OPCODES.TOCK },
+
+        // 5:4
+        { at: { measure: 9,    beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:5, divisions:4 }},
+        { at: { measure: 9,    beat: 1   }, op: OPCODES.SUBDIVISIONS,   subdivisions:  'quarter' },
+        { at: { measure: 9,    beat: 1   }, op: OPCODES.PADS,           pads:  { '1': 'block', '2': 'block', '3': 'block', '4':'block', '5':'block' }},
+        { at: { measure: '9+', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '9+', beat: '*' }, op: OPCODES.TOCK },
+
+        // 6:8
+        { at: { measure: 13,    beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:6, divisions:8 }},
+        { at: { measure: 13,    beat: 1   }, op: OPCODES.SUBDIVISIONS,   subdivisions:  'dotted-quarter' },
+        { at: { measure: 13,    beat: 1   }, op: OPCODES.PADS,           pads:  { '1':'block', '2':'diamond', '3':'diamond', '4':'block', '5':'diamond', '6':'diamond' }},
+        { at: { measure: '13+', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '13+', beat: 4   }, op: OPCODES.TOCK },
+        { at: { measure: '13+', beat: '*' }, op: OPCODES.SKIP },
+
+        // ... rest
+        { at: { measure: 17,  beat: 1   }, op: OPCODES.PADS, pads:  { '1':'block', '2':'block', '3':'block', '4':'block' }},
+        { at: { measure: 17,  beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    }
+
+    const script = compiler.compile(track)
+
+    linker.link(script)
+
+    expect(script).to.deep.equal(expected)
+  })
 })

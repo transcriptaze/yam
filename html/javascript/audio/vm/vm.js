@@ -168,9 +168,6 @@ export class VM {
     if (beat > beats) {
       measure += 1
       beat = 1
-      // } else if (subdivisions === SUBDIVISIONS.DOTTED_QUARTERS && beat > beats / 3) {
-      //   measure += 1
-      //   beat = 1
     } else if (subdivisions === SUBDIVISIONS.EIGHTH_TRIPLETS && beat > beats / 3) {
       measure += 1
       beat = 1
@@ -198,6 +195,14 @@ export class VM {
         return true
       }
 
+      const match = /(\d+)[+]/.exec(`${op.at.measure}`)
+      if (match != null && match.length > 1) {
+        const from = parseInt(match[1])
+        if (at.measure >= from) {
+          return true
+        }
+      }
+
       return false
     }
 
@@ -212,7 +217,7 @@ export class VM {
         return k
       })()
 
-      // ... measure+beat spec i.e. { measure:1, beat:2}
+      // ... measure+beat spec e.g. { measure:1, beat:2}
       if (includes(op, at.measure) && op.at.beat === at.beat) {
         this.#exec(op, ops, context)
       }

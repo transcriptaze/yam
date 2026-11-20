@@ -180,6 +180,60 @@ describe('basic track', function () {
 
     expect(script).to.deep.equal(expected)
   })
+
+  it('sections - 6:8, dotted quarter notes', function () {
+    const track = {
+      UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
+      tempo: 120,
+      timeSignature: '4:4',
+      pulse: 'quarter',
+      sections: [
+        {
+          measures: 4,
+        },
+        {
+          measures: 4,
+          timeSignature: '6:8',
+          pulse: 'dotted-quarter',
+        },
+        {
+          measures: 4,
+          timeSignature: '4:4',
+          pulse: 'quarter',
+        },
+      ],
+    }
+
+    // prettier-ignore
+    const expected = {
+      UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
+      tempo: 120,
+      delay: 0,
+      loops: Number.POSITIVE_INFINITY,
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
+      script: [
+        { at: { measure: 13,   beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 13,   beat: 1   }, op: OPCODES.PADS,           pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
+        { at: { measure: 5,    beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:6, divisions:8 }},
+        { at: { measure: 9,    beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:4, divisions:4 }},
+        { at: { measure: 5,    beat: 1   }, op: OPCODES.SUBDIVISIONS,   subdivisions: 'dotted-quarter' },
+        { at: { measure: 9,    beat: 1   }, op: OPCODES.SUBDIVISIONS,   subdivisions: 'quarter' },
+        { at: { measure: 5,    beat: 1   }, op: OPCODES.PADS,           pads: { 1:'block', 2:'diamond', 3:'diamond', 4:'block', 5:'diamond', 6:'diamond' }},
+        { at: { measure: 9,    beat: 1   }, op: OPCODES.PADS,           pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
+        { at: { measure: '5+', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '5+', beat: 4   }, op: OPCODES.TOCK },
+        { at: { measure: '5+', beat: '*' }, op: OPCODES.SKIP },
+        { at: { measure: '9+', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '9+', beat: '*' }, op: OPCODES.TOCK },
+        { at: { measure: '*',  beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*',  beat: '*' }, op: OPCODES.TOCK },
+      ],
+    }
+
+    const script = compiler.compile(track)
+
+    expect(script).to.deep.equal(expected)
+  })
 })
 
 describe('track with delay', function () {

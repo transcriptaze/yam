@@ -3,12 +3,17 @@
 ## In Progress
 
 - [ ] Fix fullscreen on Android (again)
+
 - [ ] Fix default 6:8 time
+    - [x] compiler: generate clicks
+    - [ ] linker: replace measure+ ranges with actual measure ranges
+    - [ ] remove measure range thing after linker fix
 
 - [ ] Fade out on stop **much** more gently
     - [x] 1-e^x fade out
     - [x] 1-e^(-x) fade in
-    - (?) fade out after end of sample
+    - [ ] fade out after end of sample
+    - [ ] fade-in during start delay
 
 - [ ] Set pads from track/script (cf. https://github.com/transcriptaze/yam/issues/64)
     - [x] rework as MVC
@@ -17,7 +22,7 @@
     - [x] reset pads on opcode.STOP
     - [x] reset pads on 'stop'
     - [x] pads override examples
-    - [x] linker: prune redundant 'pads'
+    - [x] linker: prune redundant pads
 
     - [ ] set pads on select/load
         - (?) move defaultPads to track

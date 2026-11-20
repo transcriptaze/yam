@@ -509,6 +509,9 @@ function clicks(track) {
   const sections = track?.sections ?? []
 
   let measure = 1
+  let timeSignature = track?.timeSignature ?? '4:4'
+  let pulse = track?.pulse ?? SUBDIVISIONS.QUARTER_NOTES
+
   for (const section of sections) {
     if (['count-in', 'anacrusis'].includes(section.role)) {
       measure += section.measures ?? 1
@@ -567,6 +570,21 @@ function clicks(track) {
         }
 
         list.push({ measure: '*', beat: '*', click: OPCODES.SKIP })
+      }
+    } else if (
+      (section.timeSignature != null && section.timeSignature !== timeSignature) ||
+      (section.pulse != null && section.pulse != pulse)
+    ) {
+      timeSignature = section.timeSignature ?? timeSignature
+      pulse = section.pulse ?? pulse
+
+      if (timeSignature === '6:8' && pulse === 'dotted-quarter') {
+        list.push({ measure: `${measure}+`, beat: 1, click: OPCODES.TICK })
+        list.push({ measure: `${measure}+`, beat: 4, click: OPCODES.TOCK })
+        list.push({ measure: `${measure}+`, beat: '*', click: OPCODES.SKIP })
+      } else {
+        list.push({ measure: `${measure}+`, beat: 1, click: OPCODES.TICK })
+        list.push({ measure: `${measure}+`, beat: '*', click: OPCODES.TOCK })
       }
     }
 

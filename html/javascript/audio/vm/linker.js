@@ -2,6 +2,7 @@ import { OPCODES } from './constants.js'
 
 export function link(script) {
   sort(script)
+  adjust(script)
   prune(script)
   compact(script)
 }
@@ -121,6 +122,40 @@ function prune(script) {
   const ops = [...set.values()]
 
   script.script = [...f(ops)]
+}
+
+// adjust measure+ ranges
+function adjust(script) {
+  const set = new Map()
+
+  for (const op of script.script) {
+    const match = /(\d+)[+]/.exec(`${op.at.measure}`)
+    if (match != null && match.length > 1) {
+      const key = op.at.beat
+      const measure = parseInt(match[1])
+
+      if (set.has(key)) {
+        const m = set.get(key).measure
+        const p = set.get(key).op
+
+        p.at.measure = [m, measure - 1]
+      }
+
+      if (key === '*') {
+        set.forEach((v, k) => {
+          const m = v.measure
+          const p = v.op
+
+          if (m < measure) {
+            p.at.measure = [m, measure - 1]
+            set.delete(k)
+          }
+        })
+      }
+
+      set.set(key, { measure, op })
+    }
+  }
 }
 
 // combine sequential measures into measure ranges

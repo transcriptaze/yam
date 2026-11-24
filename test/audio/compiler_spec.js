@@ -1181,6 +1181,11 @@ describe('time signature', function () {
         { at: { measure: 9,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:3, divisions:4 }},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS,           pads: { 1:'block', 2:'block', 3:'block' }},
+
+        // FIXME redundant
+        { at: { measure: '5+', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '5+', beat: '*' }, op: OPCODES.TOCK },
+
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK  },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK  },
       ],
@@ -1222,6 +1227,11 @@ describe('subdivisions', function () {
         { at: { measure: 9,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.SUBDIVISIONS, subdivisions: 'eighth-doublet' },
         { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS,         pads: { 1:'block', 1.5:'diamond', 2:'block', 2.5:'diamond', 3:'block', 3.5:'diamond', 4:'block', 4.5:'diamond'}},
+
+        // FIXME redundant
+        { at: { measure: '5+', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '5+', beat: '*' }, op: OPCODES.TOCK },
+
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK  },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK  },
       ],
@@ -1725,6 +1735,11 @@ describe('subsections', function () {
         { at: { measure: 13,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:5, divisions:4 }},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS,           pads: { 1:'block', 2:'block', 3:'block', 4:'block', 5:'block' }},
+
+        // FIXME redundant
+        { at: { measure: '5+', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '5+', beat: '*' }, op: OPCODES.TOCK },
+
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK  },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK  },
       ],
@@ -1771,6 +1786,11 @@ describe('subsections', function () {
         { at: { measure: 13,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.SUBDIVISIONS, subdivisions: 'dotted-quarter' },
         { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS,         pads: { 1:'block', 2:'block', 3:'block', 4:'block' }}, // FIXME 4:4, dotted-quarter ???
+
+        // FIXME redundant
+        { at: { measure: '5+', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '5+', beat: '*' }, op: OPCODES.TOCK },
+
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK  },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK  },
       ],
@@ -2012,6 +2032,11 @@ describe('pads', function () {
         { at: { measure: 9,   beat: 1   }, op: OPCODES.PADS,           pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:5, divisions:4 }},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS,           pads: { 1:'block', 2:'block', 3:'block', 4:'block', 5:'block' }},
+
+        // FIXME redundant
+        { at: { measure: '5+', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '5+', beat: '*' }, op: OPCODES.TOCK },
+
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
       ],
@@ -2051,6 +2076,11 @@ describe('pads', function () {
         { at: { measure: 9,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.SUBDIVISIONS, subdivisions: 'eighth-doublet' },
         { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 1.5:'diamond', 2:'block', 2.5:'diamond', 3:'block', 3.5: 'diamond', 4:'block', 4.5:'diamond' }},
+
+        // FIXME redundant
+        { at: { measure: '5+', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '5+', beat: '*' }, op: OPCODES.TOCK },
+
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
       ],
@@ -2092,6 +2122,11 @@ describe('pads', function () {
         { at: { measure: 5,   beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:5, divisions:4 }},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.SUBDIVISIONS,   subdivisions: 'eighth-doublet' },
         { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS,           pads: { 1:'block', 1.5:'diamond', 2:'block', 2.5:'diamond', 3:'block', 3.5:'diamond', 4:'block', 4.5:'diamond', 5:'block', 5.5:'diamond' }},
+
+        // FIXME redundant
+        { at: { measure: '5+', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '5+', beat: '*' }, op: OPCODES.TOCK },
+
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
       ],
@@ -2170,6 +2205,11 @@ describe('pads', function () {
         { at: { measure: 9, beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
         { at: { measure: 5, beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:5, divisions:4 }},
         { at: { measure: 5, beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'small-block', 3:'block', 4:'small-block', 5:'diamond' }},
+
+        // FIXME redundant
+        { at: { measure: '5+', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '5+', beat: '*' }, op: OPCODES.TOCK },
+
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
       ],
@@ -2210,6 +2250,11 @@ describe('pads', function () {
         { at: { measure: 9,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.SUBDIVISIONS, subdivisions: 'eighth-doublet' },
         { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'small-block', 3:'block', 4:'diamond' }},
+
+        // FIXME redundant
+        { at: { measure: '5+', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '5+', beat: '*' }, op: OPCODES.TOCK },
+
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
       ],
@@ -2256,6 +2301,11 @@ describe('pads', function () {
         { at: { measure: 13,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:5, divisions:4 }},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS,           pads: { 1:'block', 2:'block', 3:'block', 4:'block', 5:'block' }},
+
+        // FIXME redundant
+        { at: { measure: '5+', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '5+', beat: '*' }, op: OPCODES.TOCK },
+
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
       ],
@@ -2302,6 +2352,11 @@ describe('pads', function () {
         { at: { measure: 13,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.SUBDIVISIONS, subdivisions: 'eighth-doublet' },
         { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 1.5:'diamond', 2:'block', 2.5:'diamond', 3:'block', 3.5: 'diamond', 4:'block', 4.5:'diamond' }},
+
+        // FIXME redundant
+        { at: { measure: '5+', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '5+', beat: '*' }, op: OPCODES.TOCK },
+
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
       ],
@@ -2350,6 +2405,11 @@ describe('pads', function () {
         { at: { measure: 5,   beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:5, divisions:4 }},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.SUBDIVISIONS,   subdivisions: 'eighth-doublet' },
         { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS,           pads: { 1:'block', 1.5:'diamond', 2:'block', 2.5:'diamond', 3:'block', 3.5:'diamond', 4:'block', 4.5:'diamond', 5:'block', 5.5:'diamond' }},
+
+        // FIXME redundant
+        { at: { measure: '5+', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '5+', beat: '*' }, op: OPCODES.TOCK },
+
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
       ],
@@ -2443,6 +2503,11 @@ describe('pads', function () {
         { at: { measure: 13,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:5, divisions:4 }},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'small-block', 3:'block', 4:'small-block', 5:'diamond' }},
+
+        // FIXME redundant
+        { at: { measure: '5+', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '5+', beat: '*' }, op: OPCODES.TOCK },
+
 //      { at: { measure: 9,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}}, // FIXME hierarchy of pads
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
@@ -2491,6 +2556,11 @@ describe('pads', function () {
         { at: { measure: 13,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.SUBDIVISIONS, subdivisions: 'eighth-doublet' },
         { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'small-block', 3:'block', 4:'diamond' }},
+
+        // FIXME redundant
+        { at: { measure: '5+', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '5+', beat: '*' }, op: OPCODES.TOCK },
+
 //      { at: { measure: 9,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}}, // FIXME hierarchy of pads
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },

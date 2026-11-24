@@ -570,3 +570,73 @@ describe('linker: pads', function () {
     expect(script).to.deep.equal(expected)
   })
 })
+
+describe('linker: adjust measure+ ranges', function () {
+  it('convert measure+ range to measure[] range', function () {
+    // prettier-ignore
+    const script = {
+      script: [
+        { at: { measure: 13,   beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: '5+', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '5+', beat: 4   }, op: OPCODES.TOCK },
+        { at: { measure: '5+', beat: '*' }, op: OPCODES.SKIP },
+        { at: { measure: '9+', beat: 1   }, op: OPCODES.STICKS },
+        { at: { measure: '9+', beat: '*' }, op: OPCODES.TACK },
+        { at: { measure: '*',  beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*',  beat: '*' }, op: OPCODES.TOCK },
+      ],
+    }
+
+    // prettier-ignore
+    const expected = {
+      script: [
+        { at: { measure: [5,8], beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: [5,8], beat: 4   }, op: OPCODES.TOCK },
+        { at: { measure: [5,8], beat: '*' }, op: OPCODES.SKIP },
+        { at: { measure: '9+',  beat: 1   }, op: OPCODES.STICKS },
+        { at: { measure: '9+',  beat: '*' }, op: OPCODES.TACK },
+        { at: { measure: 13,    beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: '*',   beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*',   beat: '*' }, op: OPCODES.TOCK },
+      ],
+    }
+
+    linker.link(script)
+
+    expect(script).to.deep.equal(expected)
+  })
+
+  it.skip('prune redundant measure+ ranges', function () {
+    // prettier-ignore
+    const script = {
+      script: [
+        { at: { measure: 13,   beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: '5+', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '5+', beat: 4   }, op: OPCODES.TOCK },
+        { at: { measure: '5+', beat: '*' }, op: OPCODES.SKIP },
+        { at: { measure: '9+', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '9+', beat: '*' }, op: OPCODES.TOCK },
+        { at: { measure: '*',  beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*',  beat: '*' }, op: OPCODES.TOCK },
+      ],
+    }
+
+    // prettier-ignore
+    const expected = {
+      script: [
+        { at: { measure: [5,8], beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: [5,8], beat: 4   }, op: OPCODES.TOCK },
+        { at: { measure: [5,8], beat: '*' }, op: OPCODES.SKIP },
+        { at: { measure: 13,    beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: '*',   beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*',   beat: '*' }, op: OPCODES.TOCK },
+      ],
+    }
+
+    linker.link(script)
+
+    console.log(script.script)
+
+    expect(script).to.deep.equal(expected)
+  })
+})

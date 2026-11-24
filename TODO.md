@@ -6,8 +6,9 @@
 
 - [ ] Fix default 6:8 time
     - [x] compiler: generate clicks
-    - [ ] linker: replace measure+ ranges with actual measure ranges
-    - [ ] remove measure range thing after linker fix
+    - [x] linker: replace measure+ ranges with actual measure ranges
+    - [ ] linker: remove redundant measure ranges
+    - (?) VM: remove measure range thing after linker fix
 
 - [ ] Fade out on stop **much** more gently
     - [x] 1-e^x fade out

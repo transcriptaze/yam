@@ -127,10 +127,10 @@ function prune(script) {
 // adjust measure+ ranges
 function adjust(script) {
   const set = new Map()
-  const redundant = []
+  const redundant = new Set()
 
   for (const op of script.script) {
-  // ... convert 'interim' measure+ ranges to [start,end]
+    // ... convert 'interim' measure+ ranges to [start,end]
     const match = /(\d+)[+]/.exec(`${op.at.measure}`)
 
     if (match != null && match.length > 1) {
@@ -159,18 +159,22 @@ function adjust(script) {
       set.set(key, { measure, op })
     }
 
-    // // ... measure:'*'
-    // if (op.at.measure === '*') {
-    //   for (const [k,v] of set.entries()) {
-    //     if (v.op.at.beat === op.at.beat && v.op.op === op.op) {
-    //       v.op.redundant = true
-    //     }
-    //   }
-    // }
+    // ... measure:'*'
+    if (op.at.measure === '*') {
+      for (const [k, v] of set.entries()) {
+        if (v.op.at.beat === op.at.beat && v.op.op === op.op) {
+          redundant.add(v.op)
+        }
+      }
+    }
   }
 
   // ... delete redundant measure+ ranges
-    // script.script = script.script.filter((v) => v.redundant !== true)
+
+  // NTS: but IFF everything leftover is redundant (not strictly necessary but is absolutely hellish to debug otherwise)
+  if (set.values().every((v) => redundant.has(v.op))) {
+    script.script = script.script.filter((op) => !redundant.has(op))
+  }
 }
 
 // combine sequential measures into measure ranges

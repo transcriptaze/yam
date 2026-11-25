@@ -92,7 +92,8 @@ cloudflare: cloudflare-build
 	npx wrangler pages deploy --project-name yam dist/cloudflare
 
 debug:
-	find test -name "**.js" -exec npx prettier --write {} +
+	find html/javascript/audio/vm -name "*.js" -exec npx prettier --write {} +
+	find test                    -name "**.js" -exec npx prettier --write {} +
 	npm run debug
 # 	npm run vm
 

@@ -880,9 +880,6 @@ describe('legacy tracks', function () {
         { at: { measure: [49,49], beat: 1   }, op: OPCODES.TICK },
         { at: { measure: [49,49], beat: '*' }, op: OPCODES.TOCK },
 
-        { at: { measure: '50+', beat: 1   }, op: OPCODES.TICK },
-        { at: { measure: '50+', beat: '*' }, op: OPCODES.TOCK },
-
         // ... rest
         { at: { measure: 72,  beat: 1   }, op: OPCODES.STOP },
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },

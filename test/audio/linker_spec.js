@@ -606,7 +606,7 @@ describe('linker: adjust measure+ ranges', function () {
     expect(script).to.deep.equal(expected)
   })
 
-  it.skip('prune redundant measure+ ranges', function () {
+  it('prune redundant measure+ ranges', function () {
     // prettier-ignore
     const script = {
       script: [
@@ -638,9 +638,10 @@ describe('linker: adjust measure+ ranges', function () {
     expect(script).to.deep.equal(expected)
   })
 
-  it.skip('prune ONLY redundant measure+ ranges', function () {
+  it('prune ONLY redundant measure+ ranges', function () {
     // prettier-ignore
     const script = {
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
       script: [
         { at: { measure: 17,    beat: 1   }, op: OPCODES.STOP },
         { at: { measure: 17,    beat: 1   }, op: OPCODES.PADS,           pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
@@ -671,9 +672,10 @@ describe('linker: adjust measure+ ranges', function () {
 
     // prettier-ignore
     const expected = {
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
       script: [
         { at: { measure: 1,     beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:3, divisions:4 }},
-        { at: { measure: 1,     beat: 1   }, op: OPCODES.PADS,           pads:  { '1':'block', '2':'block', '3':'block' }},
+        { at: { measure: 1,     beat: 1   }, op: OPCODES.PADS,           pads: { '1':'block', '2':'block', '3':'block' }},
         { at: { measure: [1,4], beat: 1   }, op: OPCODES.TICK },
         { at: { measure: [1,4], beat: '*' }, op: OPCODES.TOCK },
 
@@ -685,18 +687,18 @@ describe('linker: adjust measure+ ranges', function () {
 
         { at: { measure: 9,      beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:5, divisions:4 }},
         { at: { measure: 9,      beat: 1   }, op: OPCODES.SUBDIVISIONS,   subdivisions:  'quarter' },
-        { at: { measure: 9,      beat: 1   }, op: OPCODES.PADS,           pads:  { '1': 'block', '2': 'block', '3': 'block', '4':'block', '5':'block' }},
+        { at: { measure: 9,      beat: 1   }, op: OPCODES.PADS,           pads: { '1': 'block', '2': 'block', '3': 'block', '4':'block', '5':'block' }},
         { at: { measure: [9,12], beat: 1   }, op: OPCODES.TICK },
         { at: { measure: [9,12], beat: '*' }, op: OPCODES.TOCK },
 
         { at: { measure: 13,    beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:6, divisions:8 }},
         { at: { measure: 13,    beat: 1   }, op: OPCODES.SUBDIVISIONS,   subdivisions:  'dotted-quarter' },
-        { at: { measure: 13,    beat: 1   }, op: OPCODES.PADS,           pads:  { '1':'block', '2':'diamond', '3':'diamond', '4':'block', '5':'diamond', '6':'diamond' }},
+        { at: { measure: 13,    beat: 1   }, op: OPCODES.PADS,           pads: { '1':'block', '2':'diamond', '3':'diamond', '4':'block', '5':'diamond', '6':'diamond' }},
         { at: { measure: '13+', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '13+', beat: 4   }, op: OPCODES.TOCK },
         { at: { measure: '13+', beat: '*' }, op: OPCODES.SKIP },
 
-        { at: { measure: 17,  beat: 1   }, op: OPCODES.PADS, pads:  { '1':'block', '2':'block', '3':'block', '4':'block' }},
+        { at: { measure: 17,  beat: 1   }, op: OPCODES.PADS, pads: { '1':'block', '2':'block', '3':'block', '4':'block' }},
         { at: { measure: 17,  beat: 1   }, op: OPCODES.STOP },
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },

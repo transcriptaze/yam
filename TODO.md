@@ -14,7 +14,7 @@
     - [x] linker: replace measure+ ranges with actual measure ranges
     - [x] linker: remove redundant trailing measure+ ranges
     - [x] linker: convert final measure+ range to [...,<last measure>]
-    - [ ] linker: convert final measure+ range without STOP to [...,Inf] (and simplify VM)
+    - [x] linker: convert final measure+ range without STOP to [...,Inf] (and simplify VM)
     - [ ] linker: remove redundant measure ranges
     - [x] _pads - sections_ **thunks** on the final beat
 

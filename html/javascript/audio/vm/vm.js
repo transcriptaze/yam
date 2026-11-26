@@ -195,14 +195,6 @@ export class VM {
         return true
       }
 
-      const match = /(\d+)[+]/.exec(`${op.at.measure}`)
-      if (match != null && match.length > 1) {
-        const from = parseInt(match[1])
-        if (at.measure >= from) {
-          return true
-        }
-      }
-
       return false
     }
 

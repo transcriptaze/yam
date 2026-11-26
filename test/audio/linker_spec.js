@@ -3,6 +3,8 @@ import { expect } from 'chai'
 import * as linker from '../../html/javascript/audio/vm/linker.js'
 import { OPCODES } from '../../html/javascript/audio/vm/constants.js'
 
+const Inf = Number.POSITIVE_INFINITY
+
 describe('linker: sort', function () {
   it('sort measures into executable order', function () {
     // prettier-ignore
@@ -589,13 +591,13 @@ describe('linker: adjust measure+ ranges', function () {
     // prettier-ignore
     const expected = {
       script: [
-        { at: { measure: [5,8], beat: 1   }, op: OPCODES.TICK },
-        { at: { measure: [5,8], beat: 4   }, op: OPCODES.TOCK },
-        { at: { measure: [5,8], beat: '*' }, op: OPCODES.SKIP },
-        { at: { measure: '9+',  beat: 1   }, op: OPCODES.STICKS },
-        { at: { measure: '9+',  beat: '*' }, op: OPCODES.TACK },
-        { at: { measure: '*',   beat: 1   }, op: OPCODES.TICK },
-        { at: { measure: '*',   beat: '*' }, op: OPCODES.TOCK },
+        { at: { measure: [5,8],   beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: [5,8],   beat: 4   }, op: OPCODES.TOCK },
+        { at: { measure: [5,8],   beat: '*' }, op: OPCODES.SKIP },
+        { at: { measure: [9,Inf], beat: 1   }, op: OPCODES.STICKS },
+        { at: { measure: [9,Inf], beat: '*' }, op: OPCODES.TACK },
+        { at: { measure: '*',     beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*',     beat: '*' }, op: OPCODES.TOCK },
       ],
     }
 

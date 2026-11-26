@@ -572,7 +572,39 @@ describe('linker: pads', function () {
 })
 
 describe('linker: adjust measure+ ranges', function () {
-  it('convert measure+ range to measure[] range', function () {
+  it('convert measure+ range to measure[] range (no STOP)', function () {
+    // prettier-ignore
+    const script = {
+      script: [
+        { at: { measure: '5+', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '5+', beat: 4   }, op: OPCODES.TOCK },
+        { at: { measure: '5+', beat: '*' }, op: OPCODES.SKIP },
+        { at: { measure: '9+', beat: 1   }, op: OPCODES.STICKS },
+        { at: { measure: '9+', beat: '*' }, op: OPCODES.TACK },
+        { at: { measure: '*',  beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*',  beat: '*' }, op: OPCODES.TOCK },
+      ],
+    }
+
+    // prettier-ignore
+    const expected = {
+      script: [
+        { at: { measure: [5,8], beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: [5,8], beat: 4   }, op: OPCODES.TOCK },
+        { at: { measure: [5,8], beat: '*' }, op: OPCODES.SKIP },
+        { at: { measure: '9+',  beat: 1   }, op: OPCODES.STICKS },
+        { at: { measure: '9+',  beat: '*' }, op: OPCODES.TACK },
+        { at: { measure: '*',   beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*',   beat: '*' }, op: OPCODES.TOCK },
+      ],
+    }
+
+    linker.link(script)
+
+    expect(script).to.deep.equal(expected)
+  })
+
+  it('convert final measure+ range with STOP to measure[] range', function () {
     // prettier-ignore
     const script = {
       script: [
@@ -593,8 +625,8 @@ describe('linker: adjust measure+ ranges', function () {
         { at: { measure: [5,8], beat: 1   }, op: OPCODES.TICK },
         { at: { measure: [5,8], beat: 4   }, op: OPCODES.TOCK },
         { at: { measure: [5,8], beat: '*' }, op: OPCODES.SKIP },
-        { at: { measure: '9+',  beat: 1   }, op: OPCODES.STICKS },
-        { at: { measure: '9+',  beat: '*' }, op: OPCODES.TACK },
+        { at: { measure: [9,12],beat: 1   }, op: OPCODES.STICKS },
+        { at: { measure: [9,12],beat: '*' }, op: OPCODES.TACK },
         { at: { measure: 13,    beat: 1   }, op: OPCODES.STOP },
         { at: { measure: '*',   beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*',   beat: '*' }, op: OPCODES.TOCK },
@@ -624,12 +656,14 @@ describe('linker: adjust measure+ ranges', function () {
     // prettier-ignore
     const expected = {
       script: [
-        { at: { measure: [5,8], beat: 1   }, op: OPCODES.TICK },
-        { at: { measure: [5,8], beat: 4   }, op: OPCODES.TOCK },
-        { at: { measure: [5,8], beat: '*' }, op: OPCODES.SKIP },
-        { at: { measure: 13,    beat: 1   }, op: OPCODES.STOP },
-        { at: { measure: '*',   beat: 1   }, op: OPCODES.TICK },
-        { at: { measure: '*',   beat: '*' }, op: OPCODES.TOCK },
+        { at: { measure: [5,8],  beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: [5,8],  beat: 4   }, op: OPCODES.TOCK },
+        { at: { measure: [5,8],  beat: '*' }, op: OPCODES.SKIP },
+        { at: { measure: [9,12], beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: [9,12], beat: '*' }, op: OPCODES.TOCK },
+        { at: { measure: 13,     beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: '*',    beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*',    beat: '*' }, op: OPCODES.TOCK },
       ],
     }
 
@@ -691,12 +725,12 @@ describe('linker: adjust measure+ ranges', function () {
         { at: { measure: [9,12], beat: 1   }, op: OPCODES.TICK },
         { at: { measure: [9,12], beat: '*' }, op: OPCODES.TOCK },
 
-        { at: { measure: 13,    beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:6, divisions:8 }},
-        { at: { measure: 13,    beat: 1   }, op: OPCODES.SUBDIVISIONS,   subdivisions:  'dotted-quarter' },
-        { at: { measure: 13,    beat: 1   }, op: OPCODES.PADS,           pads: { '1':'block', '2':'diamond', '3':'diamond', '4':'block', '5':'diamond', '6':'diamond' }},
-        { at: { measure: '13+', beat: 1   }, op: OPCODES.TICK },
-        { at: { measure: '13+', beat: 4   }, op: OPCODES.TOCK },
-        { at: { measure: '13+', beat: '*' }, op: OPCODES.SKIP },
+        { at: { measure: 13,      beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:6, divisions:8 }},
+        { at: { measure: 13,      beat: 1   }, op: OPCODES.SUBDIVISIONS,   subdivisions:  'dotted-quarter' },
+        { at: { measure: 13,      beat: 1   }, op: OPCODES.PADS,           pads: { '1':'block', '2':'diamond', '3':'diamond', '4':'block', '5':'diamond', '6':'diamond' }},
+        { at: { measure: [13,16], beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: [13,16], beat: 4   }, op: OPCODES.TOCK },
+        { at: { measure: [13,16], beat: '*' }, op: OPCODES.SKIP },
 
         { at: { measure: 17,  beat: 1   }, op: OPCODES.PADS, pads: { '1':'block', '2':'block', '3':'block', '4':'block' }},
         { at: { measure: 17,  beat: 1   }, op: OPCODES.STOP },

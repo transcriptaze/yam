@@ -2,20 +2,21 @@
 
 ## In Progress
 
-- [ ] Fix fullscreen on Android (again)
+- [ ] Fade out on stop **much** more gently
+    - [x] 1-e^x fade out
+    - [x] 1-e^(-x) fade in
+    - [ ] only fade out after end of sample
+    - [ ] fade-in during start delay
+
 
 - [ ] Fix default 6:8 time
     - [x] compiler: generate clicks
     - [x] linker: replace measure+ ranges with actual measure ranges
     - [x] linker: remove redundant trailing measure+ ranges
+    - [x] linker: convert final measure+ range to [...,<last measure>]
+    - [ ] linker: convert final measure+ range without STOP to [...,Inf] (and simplify VM)
     - [ ] linker: remove redundant measure ranges
-    - (?) VM: remove measure range thing after linker fix
-
-- [ ] Fade out on stop **much** more gently
-    - [x] 1-e^x fade out
-    - [x] 1-e^(-x) fade in
-    - [ ] fade out after end of sample
-    - [ ] fade-in during start delay
+    - [x] _pads - sections_ **thunks** on the final beat
 
 - [ ] Set pads from track/script (cf. https://github.com/transcriptaze/yam/issues/64)
     - [x] rework as MVC
@@ -47,6 +48,10 @@
         - [ ] rework FSM
             - restart: STOPPING doesn't seem to ever transition to STOPPED
         - [ ] remove old worklet
+
+        - [ ] rethink operator precedence
+           - really fragile - depends on precedence to make sure e.g. STOP works
+           - VM::ops list gets double TICKS if a measure range and the defaults coincide
 
         - [ ] 4:4
             - [x] eighths
@@ -87,7 +92,6 @@
         - [ ] optimise VM::exec
 
         - (?) exec: inject actions
-        - [ ] rethink precedence
         - [ ] linker: combine multiple actions into one
         - [ ] node+worklet per run a la YAD
         - [ ] replace flip with ring buffer + animation timer

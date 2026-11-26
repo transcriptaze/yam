@@ -159,7 +159,22 @@ function adjust(script) {
       set.set(key, { measure, op })
     }
 
-    // ... measure:'*'
+    // ... stop?
+    if (op.op === OPCODES.STOP) {
+      const measure = op.at.measure
+
+      set.forEach((v, k) => {
+        const m = v.measure
+        const p = v.op
+
+        if (m < measure) {
+          p.at.measure = [m, measure - 1]
+          set.delete(k)
+        }
+      })
+    }
+
+    // ... default measure ?
     if (op.at.measure === '*') {
       for (const [k, v] of set.entries()) {
         if (v.op.at.beat === op.at.beat && v.op.op === op.op) {

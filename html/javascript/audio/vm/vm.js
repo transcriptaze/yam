@@ -274,6 +274,7 @@ export class VM {
       }
     }
 
+    // console.log(ops)
     return ops
   }
 
@@ -297,11 +298,13 @@ export class VM {
 
     switch (op.op) {
       case OPCODES.STOP:
+        // console.log('>>>> STOP')
         this.#state.stopped = true
         this.#push(ops, { opcode: OPCODES.STOP })
         break
 
       case OPCODES.TICK:
+        // console.log('>>>> TICK', this.#state.stopped)
         if (!this.#state.stopped) {
           this.#push(ops, { opcode: OPCODES.PLAY, sample: 'tick' })
         }

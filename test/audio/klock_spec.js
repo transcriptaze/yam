@@ -880,6 +880,9 @@ describe('legacy tracks', function () {
         { at: { measure: [49,49], beat: 1   }, op: OPCODES.TICK },
         { at: { measure: [49,49], beat: '*' }, op: OPCODES.TOCK },
 
+        { at: { measure: [50,71], beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: [50,71], beat: '*' }, op: OPCODES.TOCK },
+
         // ... rest
         { at: { measure: 72,  beat: 1   }, op: OPCODES.STOP },
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
@@ -890,8 +893,6 @@ describe('legacy tracks', function () {
     const script = compiler.compile(track)
 
     linker.link(script)
-
-    console.log(script.script)
 
     expect(script).to.deep.equal(expected)
   })
@@ -997,12 +998,12 @@ describe('legacy tracks', function () {
         { at: { measure: [9,12], beat: '*' }, op: OPCODES.TOCK },
 
         // 6:8
-        { at: { measure: 13,    beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:6, divisions:8 }},
-        { at: { measure: 13,    beat: 1   }, op: OPCODES.SUBDIVISIONS,   subdivisions:  'dotted-quarter' },
-        { at: { measure: 13,    beat: 1   }, op: OPCODES.PADS,           pads: { 1:'block', 2:'diamond', 3:'diamond', 4:'block', 5:'diamond', 6:'diamond' }},
-        { at: { measure: '13+', beat: 1   }, op: OPCODES.TICK },
-        { at: { measure: '13+', beat: 4   }, op: OPCODES.TOCK },
-        { at: { measure: '13+', beat: '*' }, op: OPCODES.SKIP },
+        { at: { measure: 13,      beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:6, divisions:8 }},
+        { at: { measure: 13,      beat: 1   }, op: OPCODES.SUBDIVISIONS,   subdivisions:  'dotted-quarter' },
+        { at: { measure: 13,      beat: 1   }, op: OPCODES.PADS,           pads: { 1:'block', 2:'diamond', 3:'diamond', 4:'block', 5:'diamond', 6:'diamond' }},
+        { at: { measure: [13,16], beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: [13,16], beat: 4   }, op: OPCODES.TOCK },
+        { at: { measure: [13,16], beat: '*' }, op: OPCODES.SKIP },
 
         // ... rest
         { at: { measure: 17,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},

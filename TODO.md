@@ -45,19 +45,18 @@
 
 - [ ] Rework clock as VM (cf. https://github.com/transcriptaze/yam/issues/46)
     - [ ] node/worklet
+        - [ ] revert to raw track i.e not datastore track
         - [ ] rework FSM
             - restart: STOPPING doesn't seem to ever transition to STOPPED
         - [ ] remove old worklet
 
         - [ ] rethink operator precedence
            - really fragile - depends on precedence to make sure e.g. STOP works
-           - VM::ops list gets double TICKS if a measure range and the defaults coincide
+           - an overlapping measure range can precede a STOP (e.g. see **thunks** on last beat)
+           - VM::ops list gets double TICKS if a measure and/or measure range and the defaults coincide
 
         - [ ] 4:4
-            - [x] eighths
-            - [x] eighth doublets
             - [ ] eighth triplets
-            - [x] quarter notes
             - [ ] dotted quarters
             - [ ] half notes
             - [ ] dotted half notes
@@ -66,21 +65,15 @@
         - [ ] 2:2
             - [ ] eighths
             - [ ] eighth doublets
-            - [x] quarter notes
             - [ ] dotted quarters
-            - [x] half notes
             - [ ] dotted half notes
 
         - [x] 6:8
-            - [x] dotted quarters
-            - [x] fix pads for dotted quarters
-            - [x] rethink to not use fractional beats
             - [ ] eighths
             - [ ] eighth doublets
             - [ ] eighth triplets
 
         - [ ] 5:4
-            - [x] quarter notes
             - [ ] eighths
             - [ ] eighth doublets
             - [ ] dotted quarters

@@ -746,3 +746,35 @@ describe('linker: adjust measure+ ranges', function () {
     expect(script).to.deep.equal(expected)
   })
 })
+
+describe.skip('linker: prune measure ranges', function () {
+  it('prune redundant measure ranges at end', function () {
+    // prettier-ignore
+    const script = {
+      delay: 0,
+      loops: Number.POSITIVE_INFINITY,
+      script: [
+        { at: { measure: 12,     beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: [8,11], beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: [8,11], beat: '*' }, op: OPCODES.TOCK },
+        { at: { measure: '*',    beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*',    beat: '*' }, op: OPCODES.TOCK },
+      ],
+    }
+
+    // prettier-ignore
+    const expected = {
+      delay: 0,
+      loops: Number.POSITIVE_INFINITY,
+      script: [
+        { at: { measure: 12,  beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    }
+
+    linker.link(script)
+
+    expect(script).to.deep.equal(expected)
+  })
+})

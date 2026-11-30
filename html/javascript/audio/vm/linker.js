@@ -5,8 +5,8 @@ const Inf = Number.POSITIVE_INFINITY
 export function link(script) {
   sort(script)
   adjust(script)
-  prune(script)
   compact(script)
+  prune(script)
 }
 
 // sort ops into measure + beat order
@@ -73,57 +73,6 @@ function sort(script) {
 
     return ix - jx
   })
-}
-
-// remove redundant ops
-function prune(script) {
-  const suffix = (op) => {
-    switch (op.op) {
-      case OPCODES.TICK:
-      case OPCODES.TOCK:
-      case OPCODES.TACK:
-      case OPCODES.STICKS:
-      case OPCODES.SKIP:
-        return 'play'
-
-      default:
-        return `${op.op}`
-    }
-  }
-
-  const set = new Map()
-  for (const op of script.script) {
-    const key = `${op.at.measure}:${op.at.beat}:${suffix(op)}`
-
-    if (!set.has(key)) {
-      set.set(key, op)
-    }
-  }
-
-  // .. remove redundant PADS
-  function* f(ops) {
-    let pads = script.pads
-
-    for (const op of ops) {
-      if (op.op === OPCODES.PADS) {
-        const p = Object.keys(op.pads)
-        const q = Object.keys(pads)
-
-        if (p.length !== q.length || !p.every((k) => q.includes(k) && op.pads[k] == pads[k])) {
-          pads = op.pads
-          yield op
-        }
-
-        continue
-      }
-
-      yield op
-    }
-  }
-
-  const ops = [...set.values()]
-
-  script.script = [...f(ops)]
 }
 
 // adjust measure+ ranges
@@ -239,7 +188,68 @@ function compact(script) {
       }
     }
   })
+}
 
-  // ... prune redundant entries
-  prune(script)
+// remove redundant ops, pads, measure ranges, etc
+function prune(script) {
+  // .. redundant ops
+  function* f(ops) {
+    const play = [OPCODES.TICK, OPCODES.TOCK, OPCODES.TACK, OPCODES.STICKS, OPCODES.SKIP]
+    const suffix = (op) => (play.includes(op.op) ? 'play' : `${op.op}`)
+    const set = new Map()
+
+    for (const op of ops) {
+      const key = `${op.at.measure}:${op.at.beat}:${suffix(op)}`
+
+      if (!set.has(key)) {
+        set.set(key, op)
+        yield op
+      }
+    }
+  }
+
+  // .. redundant PADS
+  function* g(ops) {
+    let pads = script.pads
+
+    for (const op of ops) {
+      if (op.op === OPCODES.PADS) {
+        const p = Object.keys(op.pads)
+        const q = Object.keys(pads)
+
+        if (p.length !== q.length || !p.every((k) => q.includes(k) && op.pads[k] == pads[k])) {
+          pads = op.pads
+          yield op
+        }
+
+        continue
+      }
+
+      yield op
+    }
+  }
+
+  // ... measure ranges
+  function* h(ops) {
+    const list = [...ops]
+    const key = (m) => (Array.isArray(m) ? `${m[0]}:${m[1]}` : m === '*' ? '*' : null)
+
+    const ranges = list.reduce((map, op) => {
+      const k = key(op.at.measure)
+      if (k != null) {
+        map.has(k) ? map.get(k).push(op) : map.set(k, [op])
+      }
+
+      return map
+    }, new Map())
+
+    // TODO now compact list of ranges
+    console.log('>>>>>', ranges)
+
+    for (const op of list) {
+      yield op
+    }
+  }
+
+  script.script = [...h(g(f(script.script)))]
 }

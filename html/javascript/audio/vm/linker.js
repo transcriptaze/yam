@@ -231,23 +231,86 @@ function prune(script) {
 
   // ... measure ranges
   function* h(ops) {
-    const list = [...ops]
     const key = (m) => (Array.isArray(m) ? `${m[0]}:${m[1]}` : m === '*' ? '*' : null)
-
-    const ranges = list.reduce((map, op) => {
-      const k = key(op.at.measure)
-      if (k != null) {
-        map.has(k) ? map.get(k).push(op) : map.set(k, [op])
+    const eq = (p, q) => {
+      if (p.length !== q.length) {
+        return false
       }
 
-      return map
-    }, new Map())
+      if (!p.every((e, i) => e.at.beat === q[i].at.beat)) {
+        return false
+      }
 
-    // TODO now compact list of ranges
-    console.log('>>>>>', ranges)
+      if (!p.every((e, i) => e.op === q[i].op)) {
+        return false
+      }
 
-    for (const op of list) {
-      yield op
+      return true
+    }
+
+    function* hh({ k, op }, hops) {
+      let range = [op]
+
+      for (const hop of hops) {
+        const l = key(hop.at.measure)
+
+        if (l != null && l === k) {
+          range.push(hop)
+        } else {
+          yield* range
+          yield hop
+
+          range = []
+        }
+      }
+
+      yield* range
+    }
+
+    // // ... extract ranges
+    // const list = [...ops]
+    // const ranges = list.reduce((map, op) => {
+    //   const k = key(op.at.measure)
+    //   if (k != null) {
+    //     map.has(k) ? map.get(k).ops.push(op) : map.set(k, { range: op.at.measure, ops: [op] })
+    //   }
+    //
+    //   return map
+    // }, new Map())
+    //
+    // console.log('>>> ranges ', ranges)
+    //
+    // // // ... merge ranges
+    // // const values = [...ranges.values()]
+    // // const merges = []
+    // // let indices = new Set()
+    // //
+    // // for (let ix = 1; ix < values.length; ix++) {
+    // //   const p = values[ix - 1]
+    // //   const q = values[ix]
+    // //
+    // //   if (eq(p.ops, q.ops)) {
+    // //     indices.add(ix - 1)
+    // //     indices.add(ix)
+    // //   } else if (merge.size > 0) {
+    // //     merges.push(indices)
+    // //     indices = new Set()
+    // //   }
+    // // }
+    // //
+    // // if (indices.size > 0) {
+    // //   merges.push(indices)
+    // // }
+    // //
+    // // console.log('>>> MERGE ', merges)
+
+    for (const op of ops) {
+      const k = key(op.at.measure)
+      if (k != null) {
+        yield* hh({ k, op }, ops)
+      } else {
+        yield op
+      }
     }
   }
 

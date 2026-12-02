@@ -229,25 +229,16 @@ function prune(script) {
     }
   }
 
-  // ... measure ranges
+  // ... discard any ranges that match the defaults exactly
   function* h(ops) {
-    const key = (m) => (Array.isArray(m) ? `${m[0]}:${m[1]}` : m === '*' ? '*' : null)
-    const eq = (p, q) => {
-      if (p.length !== q.length) {
-        return false
-      }
+    const key = (m) => (Array.isArray(m) ? `${m[0]}:${m[1]}` : null)
+    const eq = (p, q) => p.length === q.length && p.every((e, i) => e.at.beat === q[i].at.beat) && p.every((e, i) => e.op === q[i].op)
 
-      if (!p.every((e, i) => e.at.beat === q[i].at.beat)) {
-        return false
-      }
+    // ... get defaults
+    const list = [...ops]
+    const defaults = list.filter((op) => op.at.measure === '*')
 
-      if (!p.every((e, i) => e.op === q[i].op)) {
-        return false
-      }
-
-      return true
-    }
-
+    // ... match ranges against the defaults
     function* hh({ k, op }, hops) {
       let range = [op]
 
@@ -256,58 +247,30 @@ function prune(script) {
 
         if (l != null && l === k) {
           range.push(hop)
-        } else {
-          yield* range
-          yield hop
-
-          range = []
+          continue
         }
+
+        if (!eq(range, defaults)) {
+          yield* range
+        }
+
+        if (l != null) {
+          yield* hh({ k: l, op: hop }, hops)
+        } else {
+          yield hop
+        }
+
+        return
       }
 
       yield* range
     }
 
-    // // ... extract ranges
-    // const list = [...ops]
-    // const ranges = list.reduce((map, op) => {
-    //   const k = key(op.at.measure)
-    //   if (k != null) {
-    //     map.has(k) ? map.get(k).ops.push(op) : map.set(k, { range: op.at.measure, ops: [op] })
-    //   }
-    //
-    //   return map
-    // }, new Map())
-    //
-    // console.log('>>> ranges ', ranges)
-    //
-    // // // ... merge ranges
-    // // const values = [...ranges.values()]
-    // // const merges = []
-    // // let indices = new Set()
-    // //
-    // // for (let ix = 1; ix < values.length; ix++) {
-    // //   const p = values[ix - 1]
-    // //   const q = values[ix]
-    // //
-    // //   if (eq(p.ops, q.ops)) {
-    // //     indices.add(ix - 1)
-    // //     indices.add(ix)
-    // //   } else if (merge.size > 0) {
-    // //     merges.push(indices)
-    // //     indices = new Set()
-    // //   }
-    // // }
-    // //
-    // // if (indices.size > 0) {
-    // //   merges.push(indices)
-    // // }
-    // //
-    // // console.log('>>> MERGE ', merges)
-
-    for (const op of ops) {
+    const it = list[Symbol.iterator]()
+    for (const op of it) {
       const k = key(op.at.measure)
       if (k != null) {
-        yield* hh({ k, op }, ops)
+        yield* hh({ k, op }, it)
       } else {
         yield op
       }

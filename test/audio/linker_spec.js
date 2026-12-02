@@ -661,8 +661,6 @@ describe('linker: adjust measure+ ranges', function () {
         { at: { measure: [5,8],  beat: 1   }, op: OPCODES.TICK },
         { at: { measure: [5,8],  beat: 4   }, op: OPCODES.TOCK },
         { at: { measure: [5,8],  beat: '*' }, op: OPCODES.SKIP },
-        { at: { measure: [9,12], beat: 1   }, op: OPCODES.TICK },
-        { at: { measure: [9,12], beat: '*' }, op: OPCODES.TOCK },
         { at: { measure: 13,     beat: 1   }, op: OPCODES.STOP },
         { at: { measure: '*',    beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*',    beat: '*' }, op: OPCODES.TOCK },
@@ -712,20 +710,14 @@ describe('linker: adjust measure+ ranges', function () {
       script: [
         { at: { measure: 1,     beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:3, divisions:4 }},
         { at: { measure: 1,     beat: 1   }, op: OPCODES.PADS,           pads: { '1':'block', '2':'block', '3':'block' }},
-        { at: { measure: [1,4], beat: 1   }, op: OPCODES.TICK },
-        { at: { measure: [1,4], beat: '*' }, op: OPCODES.TOCK },
 
         { at: { measure: 5,     beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:4, divisions:4 }},
         { at: { measure: 5,     beat: 1   }, op: OPCODES.SUBDIVISIONS,   subdivisions:  'eighth-doublet' },
         { at: { measure: 5,     beat: 1   }, op: OPCODES.PADS,           pads: { '1':'block', '2':'block', '3':'block', '4':'block', '1.5':'diamond', '2.5':'diamond', '3.5':'diamond', '4.5':'diamond' }},
-        { at: { measure: [5,8], beat: 1   }, op: OPCODES.TICK },
-        { at: { measure: [5,8], beat: '*' }, op: OPCODES.TOCK },
 
         { at: { measure: 9,      beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:5, divisions:4 }},
         { at: { measure: 9,      beat: 1   }, op: OPCODES.SUBDIVISIONS,   subdivisions:  'quarter' },
         { at: { measure: 9,      beat: 1   }, op: OPCODES.PADS,           pads: { '1': 'block', '2': 'block', '3': 'block', '4':'block', '5':'block' }},
-        { at: { measure: [9,12], beat: 1   }, op: OPCODES.TICK },
-        { at: { measure: [9,12], beat: '*' }, op: OPCODES.TOCK },
 
         { at: { measure: 13,      beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:6, divisions:8 }},
         { at: { measure: 13,      beat: 1   }, op: OPCODES.SUBDIVISIONS,   subdivisions:  'dotted-quarter' },
@@ -747,7 +739,7 @@ describe('linker: adjust measure+ ranges', function () {
   })
 })
 
-describe.skip('linker: prune measure ranges', function () {
+describe('linker: prune measure ranges', function () {
   it('prune redundant measure ranges at end', function () {
     // prettier-ignore
     const script = {

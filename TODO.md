@@ -9,13 +9,13 @@
     - [ ] fade-in during start delay
 
 
-- [ ] Fix default 6:8 time
+- [x] Fix default 6:8 time
     - [x] compiler: generate clicks
     - [x] linker: replace measure+ ranges with actual measure ranges
     - [x] linker: remove redundant trailing measure+ ranges
     - [x] linker: convert final measure+ range to [...,<last measure>]
     - [x] linker: convert final measure+ range without STOP to [...,Inf] (and simplify VM)
-    - [ ] linker: remove redundant measure ranges
+    - [x] linker: remove redundant measure ranges
     - [x] _pads - sections_ **thunks** on the final beat
 
 - [ ] Set pads from track/script (cf. https://github.com/transcriptaze/yam/issues/64)

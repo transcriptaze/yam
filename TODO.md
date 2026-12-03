@@ -8,7 +8,6 @@
     - [ ] only fade out after end of sample
     - [ ] fade-in during start delay
 
-
 - [x] Fix default 6:8 time
     - [x] compiler: generate clicks
     - [x] linker: replace measure+ ranges with actual measure ranges
@@ -26,8 +25,10 @@
     - [x] reset pads on 'stop'
     - [x] pads override examples
     - [x] linker: prune redundant pads
+    - [x] serialize/deserialize pads
 
     - [ ] set pads on select/load
+        - [ ] pads::set pads({timeSignature, pulse, pads})
         - (?) move defaultPads to track
 
     - [ ] compile track
@@ -68,7 +69,7 @@
             - [ ] dotted quarters
             - [ ] dotted half notes
 
-        - [x] 6:8
+        - [ ] 6:8
             - [ ] eighths
             - [ ] eighth doublets
             - [ ] eighth triplets
@@ -102,6 +103,7 @@
 - https://evergarden.moe/
 - https://www.youtube.com/watch?v=6BcpkEL--fU&list=WL&index=13
 - https://alfy.blog/2026/10/27/a-select-should-tell-you-something.html
+- https://www.joshwcomeau.com/css/bevel-corners/
 
 - [ ] sixteenths
 - [ ] triplets

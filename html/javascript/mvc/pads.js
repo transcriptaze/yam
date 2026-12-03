@@ -8,23 +8,17 @@ class Pads {
   #pulse = 'quarter'
 
   initialise({ timeSignature, pulse, track }) {
-    console.log('>>> initialise')
-
     this.timeSignature = timeSignature
     this.pulse = pulse
     this.track = track
   }
 
   reset({ timeSignature, pulse }) {
-    console.log('>>> reset')
-
     this.timeSignature = timeSignature
     this.pulse = pulse
   }
 
   click({ playing, stopped, beat }) {
-    console.log('>>> click')
-
     if (!playing && stopped) {
       this.#widget.click(0)
     } else {
@@ -33,8 +27,6 @@ class Pads {
   }
 
   set timeSignature(v) {
-    console.log('>>> set::time-signature')
-
     const { beats, divisions } = parseTimeSignature(`${v}`)
 
     if (!Number.isNaN(beats) && !Number.isNaN(divisions)) {
@@ -48,8 +40,6 @@ class Pads {
   }
 
   set pulse(v) {
-    console.log('>>> set::pulse')
-
     if (constants.PULSES.includes(v)) {
       this.#pulse = v
       this.#widget.pulse = v
@@ -61,11 +51,11 @@ class Pads {
   }
 
   set track(v) {
-    console.log('>>> set::track')
-
     const track = datastore.tracks.get(v)
 
-    if (track != null) {
+    if (track != null && track.pads != null) {
+      this.pads = track.pads
+    } else if (track != null) {
       const { beats, divisions } = parseTimeSignature(track.timeSignature)
 
       if (!Number.isNaN(beats) && !Number.isNaN(divisions)) {
@@ -83,14 +73,19 @@ class Pads {
   }
 
   set pads(v) {
-    console.log('>>> set::pads')
-    if (v != null) {
-      const pads = Object.entries(v).map(([beat, pad]) => {
-        return { beat, pad }
-      })
+    const f = () => {
+      if (v != null && Array.isArray(v)) {
+        return v.map((pad, ix) => ({ beat: ix + 1, pad }))
+      }
 
-      this.#widget.layout(pads)
+      if (v != null) {
+        return Object.entries(v).map(([beat, pad]) => ({ beat, pad }))
+      }
+
+      return []
     }
+
+    this.#widget.layout(f())
   }
 
   #layout({ beats, divisions }, pulse) {

@@ -15,36 +15,21 @@
       "muted": []
     },
     {
-      "UUID": "b3457efb-c978-4137-9998-9560c0ec4205",
-      "version": 0,
-      "index": 1,
-      "title": "pads",
-      "tracks": [
-        "eeb0cd6e-8cdd-41ae-990b-aab142bcc268",
-        "562e603a-f4fd-4a29-8035-4e1b070801af",
-        "16fbecb9-3231-4a77-bfed-1b1b0b961b23",
-        "85542d89-fc80-43a0-91cf-d56810b887c8",
-        "d9d17918-7861-4d74-9c17-12097e71da88",
-        "cbe8a0ba-9dc4-4046-9b7f-d966a582bd72"
-      ],
-      "random": [],
-      "muted": []
-    },
-    {
       "UUID": "fd7f480b-6e51-46cb-ab5e-5726ab383944",
       "version": 0,
-      "index": 2,
-      "title": "Klock",
+      "index": 1,
+      "title": "klock",
       "tracks": [
         "6eac8ad7-d251-4031-ad62-13d52cf479b3",
         "60d16e10-3ee5-409a-ad63-1665ae8054fc",
         "9cd51404-c39b-4518-8a30-1f569fafd2f0",
         "27e6743d-9345-4d8e-8ef7-09c4e0c0d348",
+        "466e08f0-27cb-4c93-ac9c-1bd8f3d5d804",
+        "318195dc-7a13-4068-a16a-0927a40e121a",
         "ba03dd10-e1da-4dbe-871d-564c01de6a52",
         "7de7131f-4f56-420e-bd9b-3ae52a29d1e4",
         "b3ef497c-fe67-4e55-be76-91b77899d647",
         "883f42ff-9d06-4aff-b0ea-254fff9bf23a",
-        "466e08f0-27cb-4c93-ac9c-1bd8f3d5d804",
         "6f6155cc-7ecb-4182-965e-cb08eba47413",
         "e24034a5-08c4-4506-988f-59dbf005e597",
         "fe2aade7-25db-429b-ab5a-af6b1c8559b2",
@@ -56,6 +41,22 @@
         "fc6da4ff-1387-4639-bd18-9db7c3891b1b",
         "d81b43d5-7ea5-45c1-a3d5-5f93f7dc7048",
         "e9271b0b-8295-44e6-9961-b0c08d28d396"
+      ],
+      "random": [],
+      "muted": []
+    },
+    {
+      "UUID": "b3457efb-c978-4137-9998-9560c0ec4205",
+      "version": 0,
+      "index": 2,
+      "title": "pads",
+      "tracks": [
+        "eeb0cd6e-8cdd-41ae-990b-aab142bcc268",
+        "562e603a-f4fd-4a29-8035-4e1b070801af",
+        "16fbecb9-3231-4a77-bfed-1b1b0b961b23",
+        "85542d89-fc80-43a0-91cf-d56810b887c8",
+        "d9d17918-7861-4d74-9c17-12097e71da88",
+        "cbe8a0ba-9dc4-4046-9b7f-d966a582bd72"
       ],
       "random": [],
       "muted": []
@@ -197,8 +198,19 @@
         "562e603a-f4fd-4a29-8035-4e1b070801af",
         "85542d89-fc80-43a0-91cf-d56810b887c8",
         "d9d17918-7861-4d74-9c17-12097e71da88",
-        "cbe8a0ba-9dc4-4046-9b7f-d966a582bd72"
+        "cbe8a0ba-9dc4-4046-9b7f-d966a582bd72",
+        "318195dc-7a13-4068-a16a-0927a40e121a"
       ],
+      "random": [],
+      "muted": []
+    },
+    {
+      "UUID": "6dd9dff7-7204-4d65-a6ef-4607d1064355",
+      "version": 0,
+      "index": 9007199254740991,
+      "deleted": 1795131958643,
+      "title": "Playlist #9",
+      "tracks": [],
       "random": [],
       "muted": []
     }
@@ -329,6 +341,60 @@
             }
           ],
           "role": "verse"
+        }
+      ],
+      "tags": [],
+      "metronome": {
+        "BPM": 90,
+        "loop": false,
+        "ding": false
+      }
+    },
+    {
+      "UUID": "318195dc-7a13-4068-a16a-0927a40e121a",
+      "version": 0,
+      "title": "klock - section, 6:8, dotted quarters",
+      "tempo": 120,
+      "timeSignature": "4:4",
+      "pulse": "quarter",
+      "sections": [
+        {
+          "name": "Verse 1",
+          "role": "verse",
+          "measures": 4,
+          "subsections": [
+            {
+              "measures": 4
+            }
+          ]
+        },
+        {
+          "name": "Verse 2",
+          "role": "verse",
+          "measures": 4,
+          "pulse": "dotted-quarter",
+          "timeSignature": "6:8",
+          "subsections": [
+            {
+              "measures": 4,
+              "timeSignature": "6:8",
+              "pulse": "dotted-quarter"
+            }
+          ]
+        },
+        {
+          "name": "Verse 3",
+          "role": "verse",
+          "measures": 4,
+          "pulse": "quarter",
+          "timeSignature": "4:4",
+          "subsections": [
+            {
+              "measures": 4,
+              "timeSignature": "4:4",
+              "pulse": "quarter"
+            }
+          ]
         }
       ],
       "tags": [],
@@ -497,7 +563,19 @@
           "name": "verse",
           "role": "verse",
           "subsections": [
-            {}
+            {
+              "measures": 4
+            }
+          ]
+        },
+        {
+          "name": "verse forever",
+          "role": "verse",
+          "timeSignature": "3:4",
+          "subsections": [
+            {
+              "timeSignature": "3:4"
+            }
           ]
         }
       ],
@@ -1215,6 +1293,7 @@
       "tempo": 120,
       "timeSignature": "5:4",
       "pulse": "quarter",
+      "pads": [ "diamond", "small-block", "small-block", "block", "block"],
       "sections": [
         {
           "name": "Verse 1",

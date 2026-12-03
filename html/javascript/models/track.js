@@ -26,6 +26,7 @@ export class Track {
   #tempo = 120
   #timeSignature = '4:4'
   #pulse = 'quarter'
+  #pads = null
   #sections = []
   #tags = []
 
@@ -44,6 +45,7 @@ export class Track {
       tempo: track.tempo,
       timeSignature: track.timeSignature,
       pulse: track.pulse ?? 'quarter',
+      pads: track.#pads,
       sections: [...track.sections],
       tags: [...track.tags],
 
@@ -69,6 +71,7 @@ export class Track {
     this.#tempo = object.tempo ?? 120
     this.#timeSignature = object.timeSignature ?? '4:4'
     this.#pulse = object.pulse ?? 'quarter'
+    this.#pads = object.pads
     this.#sections = object.sections ?? []
     this.#tags = object.tags ?? []
 
@@ -108,6 +111,10 @@ export class Track {
 
     if (this.clicks != null) {
       object.metronome.clicks = this.clicks
+    }
+
+    if (this.#pads != null) {
+      object.pads = this.#pads
     }
 
     if (this.#new === true) {
@@ -219,6 +226,10 @@ export class Track {
     return [2, 3, 4, 5].includes(loops) ? loops : INF
   }
 
+  get pads() {
+    return this.#pads
+  }
+
   get clicks() {
     return this.#metronome?.clicks
   }
@@ -268,6 +279,7 @@ export class Track {
     this.#tempo = track.tempo
     this.#timeSignature = track.timeSignature
     this.#pulse = track.pulse
+    this.#pads = track.#pads
     this.#sections = [...track.sections]
     this.#tags = [...track.tags]
 

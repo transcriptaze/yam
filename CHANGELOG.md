@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Updated
+1. Fixed 6/8 section default clicks.
+
 
 ## [0.3.4](https://github.com/transcriptaze/yam/releases/tag/v0.3.4) - 2026-09-03
 

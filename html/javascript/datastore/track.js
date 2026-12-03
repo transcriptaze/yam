@@ -69,6 +69,7 @@ export function realize(track) {
     countIn: countIn(),
     pickup: pickup(),
     sections: sections,
+    pads: track.pads,
 
     ding: track.ding,
     dings: dings(track, sections),

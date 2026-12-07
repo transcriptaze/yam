@@ -37,6 +37,7 @@ export class Metronome2 extends AudioWorkletProcessor {
   }
 
   #level = new level.Level(sampleRate, 128)
+  #gain = 0
   #clicks = new Map()
 
   constructor(options) {
@@ -235,9 +236,27 @@ export class Metronome2 extends AudioWorkletProcessor {
     return this.#tempo ?? BPM
   }
 
+  #finished() {
+    for (let i = 0; i < this.#cued.length; i++) {
+      for (let j = 0; j < this.#cued[i].length; j++) {
+        if (!this.#cued[i][j].done()) {
+          return false
+        }
+      }
+    }
+
+    return true
+  }
+
   process(_inputs, outputs, parameters) {
     const N = outputs?.[0]?.[0]?.length ?? 0
-    const gain = this.playing ? this.#level.fadeIn() : this.#level.fadeOut()
+
+    // ... fade-in/fade-out
+    if (this.playing && this.#gain < 1) {
+      this.#gain = this.#level.fadeIn()
+    } else if (!this.playing && this.#gain > 0 && this.#finished()) {
+      this.#gain = this.#level.fadeOut()
+    }
 
     // ... internal clock
     const dt = (N * 1000) / sampleRate
@@ -253,11 +272,11 @@ export class Metronome2 extends AudioWorkletProcessor {
 
         for (const v of cued) {
           if (out.length > 0) {
-            render(out[0], v.left, gain)
+            render(out[0], v.left, this.#gain)
           }
 
           if (out.length > 1) {
-            render(out[1], v.right, gain)
+            render(out[1], v.right, this.#gain)
           }
         }
       }
@@ -496,8 +515,8 @@ function sample(object) {
     },
 
     done() {
-      const l = this.left.buffer.length > this.left.index
-      const r = this.right.buffer.length > this.right.index
+      const l = this.left.index < this.left.buffer.length
+      const r = this.right.index < this.right.buffer.length
 
       return !l && !r
     },

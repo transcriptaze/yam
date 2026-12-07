@@ -5,8 +5,10 @@
 - [ ] Fade out on stop **much** more gently
     - [x] 1-e^x fade out
     - [x] 1-e^(-x) fade in
-    - [ ] only fade out after end of sample
+    - [x] only fade out after end of sample
     - [ ] fade-in during start delay
+    - [ ] move done() out of cued:sample
+    - [ ] check that sample is NOT copying Float32Arrays
 
 - [x] Fix default 6:8 time
     - [x] compiler: generate clicks
@@ -104,6 +106,8 @@
 - https://www.youtube.com/watch?v=6BcpkEL--fU&list=WL&index=13
 - https://alfy.blog/2026/10/27/a-select-should-tell-you-something.html
 - https://www.joshwcomeau.com/css/bevel-corners/
+- https://langium.org/showcase/
+- https://meowni.ca/posts/metronomes/
 
 - [ ] sixteenths
 - [ ] triplets

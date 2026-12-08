@@ -2,13 +2,13 @@
 
 ## In Progress
 
-- [ ] Fade out on stop **much** more gently
+- [x] Fade out on stop **much** more gently
     - [x] 1-e^x fade out
     - [x] 1-e^(-x) fade in
     - [x] only fade out after end of sample
     - [x] fade-in during start delay
-    - [ ] move done() out of cued:sample
-    - [ ] check that sample is NOT copying Float32Arrays
+    - [x] move done() out of cued:sample
+    - [x] confirm that sample is NOT copying Float32Arrays
 
 - [x] Fix default 6:8 time
     - [x] compiler: generate clicks

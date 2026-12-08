@@ -243,13 +243,17 @@ export class Metronome2 extends AudioWorkletProcessor {
   #finished() {
     for (let i = 0; i < this.#cued.length; i++) {
       for (let j = 0; j < this.#cued[i].length; j++) {
-        if (!this.#cued[i][j].done()) {
+        if (!this.#done(this.#cued[i][j])) {
           return false
         }
       }
     }
 
     return true
+  }
+
+  #done(cue) {
+    return cue.left.index >= cue.left.buffer.length && cue.right.index >= cue.right.buffer.length
   }
 
   process(_inputs, outputs, parameters) {
@@ -288,9 +292,9 @@ export class Metronome2 extends AudioWorkletProcessor {
 
     // ... prune played cues
     for (let ix = 0; ix < this.#cued.length; ix++) {
-      const prune = this.#cued[ix].some((v) => v.done())
+      const prune = this.#cued[ix].some((v) => this.#done(v))
       if (prune) {
-        this.#cued[ix] = this.#cued[ix].filter((v) => !v.done())
+        this.#cued[ix] = this.#cued[ix].filter((v) => !this.#done(v))
       }
     }
 
@@ -516,13 +520,6 @@ function sample(object) {
     right: {
       buffer: object.right,
       index: 0,
-    },
-
-    done() {
-      const l = this.left.index < this.left.buffer.length
-      const r = this.right.index < this.right.buffer.length
-
-      return !l && !r
     },
   }
 }

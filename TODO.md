@@ -6,7 +6,7 @@
     - [x] 1-e^x fade out
     - [x] 1-e^(-x) fade in
     - [x] only fade out after end of sample
-    - [ ] fade-in during start delay
+    - [x] fade-in during start delay
     - [ ] move done() out of cued:sample
     - [ ] check that sample is NOT copying Float32Arrays
 

@@ -221,6 +221,10 @@ export class Metronome2 extends AudioWorkletProcessor {
     }
   }
 
+  get starting() {
+    return this.#FSM.state === STATE.STARTING
+  }
+
   get playing() {
     return this.#FSM.state === STATE.PLAYING
   }
@@ -252,9 +256,9 @@ export class Metronome2 extends AudioWorkletProcessor {
     const N = outputs?.[0]?.[0]?.length ?? 0
 
     // ... fade-in/fade-out
-    if (this.playing && this.#gain < 1) {
+    if ((this.starting || this.playing) && this.#gain < 1) {
       this.#gain = this.#level.fadeIn()
-    } else if (!this.playing && this.#gain > 0 && this.#finished()) {
+    } else if (!this.starting && !this.playing && this.#gain > 0 && this.#finished()) {
       this.#gain = this.#level.fadeOut()
     }
 
@@ -321,7 +325,7 @@ export class Metronome2 extends AudioWorkletProcessor {
     this.#samples += N > 0 ? N : 0
 
     // ... 250ms pre-start delay
-    if (this.#FSM.state === STATE.STARTING) {
+    if (this.starting) {
       if (t < START_DELAY) {
         return
       }

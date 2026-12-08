@@ -10,7 +10,7 @@
     - [x] move done() out of cued:sample
     - [x] confirm that sample is NOT copying Float32Arrays
 
-- [x] Fix default 6:8 time
+- [ ] Fix default 6:8 time
     - [x] compiler: generate clicks
     - [x] linker: replace measure+ ranges with actual measure ranges
     - [x] linker: remove redundant trailing measure+ ranges
@@ -18,6 +18,7 @@
     - [x] linker: convert final measure+ range without STOP to [...,Inf] (and simplify VM)
     - [x] linker: remove redundant measure ranges
     - [x] _pads - sections_ **thunks** on the final beat
+    - [ ] clicks every eighth if 6:8, dotted quarters set from metronome
 
 - [ ] Set pads from track/script (cf. https://github.com/transcriptaze/yam/issues/64)
     - [x] rework as MVC
@@ -28,10 +29,12 @@
     - [x] pads override examples
     - [x] linker: prune redundant pads
     - [x] serialize/deserialize pads
+    - [x] pads::set pads({timeSignature, pulse, pads})
 
-    - [ ] set pads on select/load
-        - [ ] pads::set pads({timeSignature, pulse, pads})
-        - (?) move defaultPads to track
+    - [ ] changing time signature while playing track does not change pads
+    - [ ] onStop
+        - reverts to default track pads even if the timeSignature has changed
+        - use engine timeSignature (?)
 
     - [ ] compile track
         - [x] track pads

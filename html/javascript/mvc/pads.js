@@ -1,4 +1,3 @@
-import * as datastore from '../datastore/datastore.js'
 import * as constants from '../constants.js'
 import { parseTimeSignature } from '../util.js'
 
@@ -7,15 +6,41 @@ class Pads {
   #timeSignature = { beats: 4, divisions: 4 }
   #pulse = 'quarter'
 
-  initialise({ timeSignature, pulse, track }) {
-    this.timeSignature = timeSignature
-    this.pulse = pulse
-    this.track = track
-  }
+  set({ timeSignature, pulse, pads }) {
+    let layout = false
 
-  reset({ timeSignature, pulse }) {
-    this.timeSignature = timeSignature
-    this.pulse = pulse
+    // ... time signature
+    if (timeSignature) {
+      const { beats, divisions } = parseTimeSignature(`${timeSignature}`)
+      if (!Number.isNaN(beats) && !Number.isNaN(divisions)) {
+        this.#timeSignature = { beats, divisions }
+        layout = true
+      }
+    }
+
+    // ... pulse
+    if (constants.PULSES.includes(pulse)) {
+      this.#pulse = pulse
+      layout = true
+    }
+
+    // ... pads
+    if (pads != null) {
+      if (Array.isArray(pads)) {
+        this.#widget.layout(pads.map((pad, ix) => ({ beat: ix + 1, pad })))
+      } else {
+        this.#widget.layout(Object.entries(pads).map(([beat, pad]) => ({ beat, pad })))
+      }
+
+      return
+    }
+
+    // ... default to using timeSignature + pulse
+    if (layout) {
+      this.#widget.timeSignature = this.#timeSignature
+      this.#widget.pulse = this.#pulse
+      this.#layout(this.#timeSignature, this.#pulse)
+    }
   }
 
   click({ playing, stopped, beat }) {
@@ -24,68 +49,6 @@ class Pads {
     } else {
       this.#widget.click(beat)
     }
-  }
-
-  set timeSignature(v) {
-    const { beats, divisions } = parseTimeSignature(`${v}`)
-
-    if (!Number.isNaN(beats) && !Number.isNaN(divisions)) {
-      this.#timeSignature = { beats, divisions }
-      this.#widget.timeSignature = { beats, divisions }
-
-      this.#layout(this.#timeSignature, this.#pulse)
-    } else {
-      console.error(`invalid time signature pulse ${v}`)
-    }
-  }
-
-  set pulse(v) {
-    if (constants.PULSES.includes(v)) {
-      this.#pulse = v
-      this.#widget.pulse = v
-
-      this.#layout(this.#timeSignature, this.#pulse)
-    } else {
-      console.error(`invalid pulse ${v}`)
-    }
-  }
-
-  set track(v) {
-    const track = datastore.tracks.get(v)
-
-    if (track != null && track.pads != null) {
-      this.pads = track.pads
-    } else if (track != null) {
-      const { beats, divisions } = parseTimeSignature(track.timeSignature)
-
-      if (!Number.isNaN(beats) && !Number.isNaN(divisions)) {
-        this.#timeSignature = { beats, divisions }
-        this.#widget.timeSignature = { beats, divisions }
-      }
-
-      if (constants.PULSES.includes(track.pulse)) {
-        this.#pulse = track.pulse
-        this.#widget.pulse = track.pulse
-      }
-
-      this.#layout(this.#timeSignature, this.#pulse)
-    }
-  }
-
-  set pads(v) {
-    const f = () => {
-      if (v != null && Array.isArray(v)) {
-        return v.map((pad, ix) => ({ beat: ix + 1, pad }))
-      }
-
-      if (v != null) {
-        return Object.entries(v).map(([beat, pad]) => ({ beat, pad }))
-      }
-
-      return []
-    }
-
-    this.#widget.layout(f())
   }
 
   #layout({ beats, divisions }, pulse) {

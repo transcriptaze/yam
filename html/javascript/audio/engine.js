@@ -43,12 +43,13 @@ class Engine {
           }
         })
         .then((metronome) => {
-          metronome.track = this.#track
+          metronome.track = {
+            track: this.#track,
+            timeSignature: this.#timeSignature,
+            pulse: this.#pulse,
+            BPM: this.#BPM,
+          }
 
-          // NTS: expects set::track to also set pulse, BPM, loop and ding
-          metronome.timeSignature = this.#timeSignature
-          metronome.pulse = this.#pulse
-          metronome.BPM = this.#BPM
           metronome.loop = this.#loop
           metronome.ding = this.#ding
 

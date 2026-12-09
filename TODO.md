@@ -3,12 +3,6 @@
 ## In Progress
 
 - [x] Fade out on stop **much** more gently
-    - [x] 1-e^x fade out
-    - [x] 1-e^(-x) fade in
-    - [x] only fade out after end of sample
-    - [x] fade-in during start delay
-    - [x] move done() out of cued:sample
-    - [x] confirm that sample is NOT copying Float32Arrays
 
 - [ ] Fix default 6:8 time
     - [x] compiler: generate clicks
@@ -19,6 +13,7 @@
     - [x] linker: remove redundant measure ranges
     - [x] _pads - sections_ **thunks** on the final beat
     - [ ] clicks every eighth if 6:8, dotted quarters set from metronome
+    - [ ] changing time signature while playing track does not change clicks
 
 - [ ] Set pads from track/script (cf. https://github.com/transcriptaze/yam/issues/64)
     - [x] rework as MVC
@@ -30,8 +25,9 @@
     - [x] linker: prune redundant pads
     - [x] serialize/deserialize pads
     - [x] pads::set pads({timeSignature, pulse, pads})
-
+    - [ ] 6:8 + quarter notes displays 6 pads :-(
     - [ ] changing time signature while playing track does not change pads
+
     - [ ] onStop
         - reverts to default track pads even if the timeSignature has changed
         - use engine timeSignature (?)

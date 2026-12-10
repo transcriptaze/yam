@@ -190,15 +190,8 @@ export class MetronomeV1 extends AudioWorkletNode {
     })
   }
 
-  set track({ track, timeSignature, pulse, BPM }) {
-    const _track = track ?? {
-      UUID: '00000000-0000-0000-0000-000000000000',
-      tempo: BPM ?? 120,
-      timeSignature: timeSignature ?? '4:4',
-      pulse: pulse ?? 'quarter',
-    }
-
-    const script = compiler.compile(_track)
+  set track(track) {
+    const script = compiler.compile(track)
 
     linker.link(script)
 
@@ -208,8 +201,6 @@ export class MetronomeV1 extends AudioWorkletNode {
       message: 'script',
       script: script,
     })
-
-    this.BPM = BPM
   }
 
   get playing() {

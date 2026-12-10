@@ -15,7 +15,8 @@
     - [x] _pads - sections_ **thunks** on the final beat
     - [ ] clicks every eighth if 6:8, dotted quarters set from metronome
          - [x] move initial BPM, time signature,subdivisions to compiler and set #parameters in worklet on load
-         - [ ] move default track to engine/YAM
+         - [x] move default track to engine/YAM
+         - [x] reset back to 90BPM, 6/8, dotted quarters clicks every eighth
          - [ ] compiler/linker - set first section time signature, pulse etc if multiple 
 
     - [ ] changing time signature while playing track does not change clicks
@@ -30,13 +31,12 @@
     - [x] linker: prune redundant pads
     - [x] serialize/deserialize pads
     - [x] pads::set pads({timeSignature, pulse, pads})
-    - [ ] 6:8 + quarter notes displays 6 pads :-(
-    - [ ] changing time signature while playing track does not change pads
     - [ ] get _default_ pads from util/pads()
+    - [ ] 6:8 + quarter notes displays 6 pads (should be 3 pads + diamonds)
+    - [ ] changing time signature while playing track does not change pads
 
     - [ ] onStop
         - reverts to default track pads even if the timeSignature has changed
-        - use engine timeSignature (?)
 
     - [ ] compile track
         - [x] track pads

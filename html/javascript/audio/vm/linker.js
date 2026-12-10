@@ -2,11 +2,14 @@ import { OPCODES } from './constants.js'
 
 const Inf = Number.POSITIVE_INFINITY
 
+// NTS: links the script in-place but returns the script for chaining calls.
 export function link(script) {
   sort(script)
   adjust(script)
   compact(script)
   prune(script)
+
+  return script
 }
 
 // sort ops into measure + beat order

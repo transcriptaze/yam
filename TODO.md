@@ -3,6 +3,7 @@
 ## In Progress
 
 - [x] Fade out on stop **much** more gently
+- [ ] No count-in on switching tracks while playing
 
 - [ ] Fix default 6:8 time
     - [x] compiler: generate clicks
@@ -13,6 +14,10 @@
     - [x] linker: remove redundant measure ranges
     - [x] _pads - sections_ **thunks** on the final beat
     - [ ] clicks every eighth if 6:8, dotted quarters set from metronome
+         - [x] move initial BPM, time signature,subdivisions to compiler and set #parameters in worklet on load
+         - [ ] move default track to engine/YAM
+         - [ ] compiler/linker - set first section time signature, pulse etc if multiple 
+
     - [ ] changing time signature while playing track does not change clicks
 
 - [ ] Set pads from track/script (cf. https://github.com/transcriptaze/yam/issues/64)
@@ -27,6 +32,7 @@
     - [x] pads::set pads({timeSignature, pulse, pads})
     - [ ] 6:8 + quarter notes displays 6 pads :-(
     - [ ] changing time signature while playing track does not change pads
+    - [ ] get _default_ pads from util/pads()
 
     - [ ] onStop
         - reverts to default track pads even if the timeSignature has changed

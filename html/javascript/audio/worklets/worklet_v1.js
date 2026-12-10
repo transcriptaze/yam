@@ -103,6 +103,12 @@ export class Metronome2 extends AudioWorkletProcessor {
 
       case 'script':
         this.#script = event.data.script
+
+        this.#tempo = event.data.script.tempo
+        this.#parameters.beats = event.data.script?.timeSignature?.beats ?? 4
+        this.#parameters.divisions = event.data.script?.timeSignature?.divisions ?? 4
+        this.#parameters.subdivisions = event.data.script?.subdivisions ?? SUBDIVISIONS.QUARTER_NOTES
+
         this.restart()
         break
 

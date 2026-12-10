@@ -209,10 +209,7 @@ export class MetronomeV1 extends AudioWorkletNode {
       script: script,
     })
 
-    // NTS set default BPM, time signature and pulse
-    this.BPM = BPM ?? 120
-    this.timeSignature = timeSignature ?? '4:4'
-    this.pulse = pulse ?? 'quarter'
+    this.BPM = BPM
   }
 
   get playing() {

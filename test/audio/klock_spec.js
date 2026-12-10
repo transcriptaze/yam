@@ -209,6 +209,8 @@ describe('legacy tracks', function () {
     const expected = {
       UUID: '5304dd6e-32ac-4e53-8a3b-7f246cb77820',
       tempo: 160,
+      timeSignature: {beats:4, divisions: 4},
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,      
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -448,6 +450,8 @@ describe('legacy tracks', function () {
     const expected = {
       UUID: 'd76f150d-8461-4fd9-a934-da7bf2699132',
       tempo: 123,
+      timeSignature: {beats:6, divisions: 8},
+      subdivisions: SUBDIVISIONS.DOTTED_QUARTERS,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'diamond', 3:'diamond', 4:'block', 5:'diamond', 6:'diamond' },
@@ -564,6 +568,8 @@ describe('legacy tracks', function () {
     const expected = {
       UUID: 'f9534f96-0893-4d7a-ac2a-bbd774734d1b',
       tempo: 69,
+      timeSignature: {beats:3, divisions: 4},
+      subdivisions: SUBDIVISIONS.EIGHTH_DOUBLETS,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 1.5:'diamond', 2:'block', 2.5:'diamond', 3:'block', 3.5:'diamond' },
@@ -720,6 +726,8 @@ describe('legacy tracks', function () {
     const expected = {
       UUID: '4bdbf20a-744c-43f2-b54c-bd05f785a61c',
       tempo: 96,
+      timeSignature: {beats:4, divisions: 4},
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,      
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -862,6 +870,8 @@ describe('legacy tracks', function () {
     const expected = {
       UUID: '4b6d4905-e18b-4568-b48d-367c79674381',
       tempo: 120,
+      timeSignature: {beats:4, divisions: 4},
+      subdivisions: SUBDIVISIONS.EIGHTH_DOUBLETS,      
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: {1:'block', 1.5:'diamond', 2:'block', 2.5:'diamond', 3:'block', 3.5:'diamond', 4:'block', 4.5:'diamond'},
@@ -960,6 +970,8 @@ describe('legacy tracks', function () {
     const expected = {
       UUID: '16fbecb9-3231-4a77-bfed-1b1b0b961b23',
       tempo: 120,
+      timeSignature: {beats:4, divisions: 4},
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,      
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads:  { 1: 'block', 2: 'block', 3: 'block', 4: 'block' },

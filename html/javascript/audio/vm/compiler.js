@@ -1,5 +1,4 @@
 import { DEFAULT } from '../../constants.js'
-import { parseTimeSignature } from '../../util.js'
 import { OPCODES, SUBDIVISIONS } from './constants.js'
 
 const PULSE = new Map([
@@ -12,6 +11,39 @@ const PULSE = new Map([
   ['dotted-half', SUBDIVISIONS.DOTTED_HALF_NOTES],
 ])
 
+function parseTimeSignature(v) {
+  if (`${v}` === 'common') {
+    return { beats: 4, divisions: 4 }
+  }
+
+  if (`${v}` === 'cut') {
+    return { beats: 2, divisions: 2 }
+  }
+
+  const matches = `${v}`.match(/([0-9]+):([0-9]+)/)
+
+  if (matches != null) {
+    const beats = parseInt(matches[1])
+    const divisions = parseInt(matches[2])
+
+    if (!Number.isNaN(beats) && !Number.isNaN(divisions) && beats >= 1 && beats <= 32 && [1, 2, 4, 8, 16, 32].includes(divisions)) {
+      return {
+        beats: beats,
+        divisions: divisions,
+      }
+    }
+  }
+
+  return {
+    beats: 4,
+    divisions: 4,
+  }
+}
+
+function parsePulse(v) {
+  return PULSE.get(`${v}`) ?? SUBDIVISIONS.QUARTER_NOTES
+}
+
 export function compile(v) {
   const track = transmogrify(v)
 
@@ -19,6 +51,9 @@ export function compile(v) {
   if (track == null) {
     return {
       UUID: DEFAULT.UUID,
+      tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       script: [
@@ -29,9 +64,15 @@ export function compile(v) {
   }
 
   // ... compile track
+
+  const { beats, divisions } = parseTimeSignature(track?.timeSignature ?? '4:4')
+  const pulse = parsePulse(track?.pulse ?? 'quarter')
+
   const script = {
     UUID: UUID(track),
     tempo: track.tempo,
+    timeSignature: { beats, divisions },
+    subdivisions: pulse,
     delay: delay(track),
     loops: loops(track),
     pads: track.pads ?? defaultPads(track.timeSignature, track.pulse || 'quarter'),

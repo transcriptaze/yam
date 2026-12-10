@@ -1,13 +1,16 @@
 import { describe, it } from 'mocha'
 import { expect } from 'chai'
 import * as compiler from '../../html/javascript/audio/vm/compiler.js'
-import { OPCODES } from '../../html/javascript/audio/vm/constants.js'
+import { OPCODES, SUBDIVISIONS } from '../../html/javascript/audio/vm/constants.js'
 
 describe('no track', function () {
   it('1:4, 120BPM, quarter notes', function () {
     // prettier-ignore
     const expected = {
       UUID: '00000000-0000-0000-0000-000000000000',
+      tempo: 120,
+      timeSignature: { beats: 4, divisions: 4},
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       script: [
@@ -35,6 +38,8 @@ describe('basic track', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 2, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block' },
@@ -61,6 +66,8 @@ describe('basic track', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 2, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block' },
@@ -87,6 +94,8 @@ describe('basic track', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 3, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block' },
@@ -113,6 +122,8 @@ describe('basic track', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -139,6 +150,8 @@ describe('basic track', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 5, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block', 5:'block' },
@@ -165,6 +178,8 @@ describe('basic track', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 6, divisions: 8 },
+      subdivisions: SUBDIVISIONS.DOTTED_QUARTERS,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'diamond', 3:'diamond', 4:'block', 5:'diamond', 6:'diamond' },
@@ -208,6 +223,8 @@ describe('basic track', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -254,6 +271,8 @@ describe('track with delay', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -286,6 +305,8 @@ describe('track with delay', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 1250,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -319,6 +340,8 @@ describe('stop', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -351,6 +374,8 @@ describe('stop', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -385,6 +410,8 @@ describe('stop', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -420,6 +447,8 @@ describe('stop', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -453,6 +482,8 @@ describe('dings', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -487,6 +518,8 @@ describe('dings', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -527,6 +560,8 @@ describe('dings', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -570,6 +605,8 @@ describe('dings', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -610,6 +647,8 @@ describe('dings', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -650,6 +689,8 @@ describe('dings', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -687,6 +728,8 @@ describe('dings', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -724,6 +767,8 @@ describe('dings', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -767,6 +812,8 @@ describe('count-in', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -803,6 +850,8 @@ describe('count-in', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -846,6 +895,8 @@ describe('count-in', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -896,6 +947,8 @@ describe('anacrusis', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -933,6 +986,8 @@ describe('anacrusis', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -975,6 +1030,8 @@ describe('anacrusis', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -1016,6 +1073,8 @@ describe('anacrusis', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -1055,6 +1114,8 @@ describe('anacrusis', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -1094,6 +1155,8 @@ describe('anacrusis', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -1133,6 +1196,8 @@ describe('tempo', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -1173,6 +1238,8 @@ describe('time signature', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -1218,6 +1285,8 @@ describe('subdivisions', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -1260,6 +1329,8 @@ describe('clicks', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -1310,6 +1381,8 @@ describe('clicks', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -1350,6 +1423,8 @@ describe('clicks', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -1408,6 +1483,8 @@ describe('clicks', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -1445,6 +1522,8 @@ describe('clicks', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -1487,6 +1566,8 @@ describe('clicks', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -1539,6 +1620,8 @@ describe('clicks', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -1614,6 +1697,8 @@ describe('clicks', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -1680,6 +1765,8 @@ describe('subsections', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -1725,6 +1812,8 @@ describe('subsections', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -1775,6 +1864,8 @@ describe('subsections', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -1821,6 +1912,8 @@ describe('loops', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: 5,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
@@ -1852,6 +1945,8 @@ describe('pads', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block',2:'block',3:'block',4:'block'},
@@ -1878,6 +1973,8 @@ describe('pads', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 3, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block',2:'block',3:'block'},
@@ -1904,6 +2001,8 @@ describe('pads', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 5, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: {1:'block',2:'block',3:'block',4:'block',5:'block'},
@@ -1930,6 +2029,8 @@ describe('pads', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 6, divisions: 8 },
+      subdivisions: SUBDIVISIONS.DOTTED_QUARTERS,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: {1:'block',2:'diamond',3:'diamond',4:'block', 5:'diamond', 6:'diamond'},
@@ -1958,6 +2059,8 @@ describe('pads', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.EIGHTH_DOUBLETS,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: {1:'block',1.5:'diamond',2:'block', 2.5:'diamond', 3:'block', 3.5:'diamond', 4:'block',4.5:'diamond'},
@@ -1985,6 +2088,8 @@ describe('pads', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: { beats: 5, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: ['block','small-block','block', 'small-block', 'diamond'],
@@ -2020,6 +2125,8 @@ describe('pads', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: {beats:4, divisions: 4},
+            subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
@@ -2063,6 +2170,8 @@ describe('pads', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: {beats:4, divisions: 4},
+            subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
@@ -2107,6 +2216,8 @@ describe('pads', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: {beats:4, divisions: 4},
+            subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
@@ -2151,6 +2262,8 @@ describe('pads', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: {beats:4, divisions: 4},
+            subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
@@ -2190,6 +2303,8 @@ describe('pads', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: {beats:4, divisions: 4},
+            subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
@@ -2234,6 +2349,8 @@ describe('pads', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: {beats:4, divisions: 4},
+            subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
@@ -2284,6 +2401,8 @@ describe('pads', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: {beats:4, divisions: 4},
+            subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
@@ -2334,6 +2453,8 @@ describe('pads', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: {beats:4, divisions: 4},
+            subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
@@ -2385,6 +2506,8 @@ describe('pads', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: {beats:4, divisions: 4},
+            subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
@@ -2436,6 +2559,8 @@ describe('pads', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: {beats:4, divisions: 4},
+            subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
@@ -2483,6 +2608,8 @@ describe('pads', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: {beats:4, divisions: 4},
+            subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
@@ -2535,6 +2662,8 @@ describe('pads', function () {
     const expected = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
       tempo: 120,
+      timeSignature: {beats:4, divisions: 4},
+            subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block'},

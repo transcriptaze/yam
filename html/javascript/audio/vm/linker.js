@@ -8,6 +8,7 @@ export function link(script) {
   adjust(script)
   compact(script)
   prune(script)
+  restructure(script)
 
   return script
 }
@@ -281,4 +282,16 @@ function prune(script) {
   }
 
   script.script = [...h(g(f(script.script)))]
+}
+
+// Move measure:'*' ops to defaults section
+//
+// NTS: modifies script in-place and also returns the modified script for chaining.
+function restructure(script) {
+  const defaults = script.script.filter((v) => v.at.measure === '*')
+
+  script.script = script.script.filter((v) => v.at.measure !== '*')
+  script.default = defaults
+
+  return script
 }

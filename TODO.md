@@ -17,6 +17,7 @@
          - [x] move initial BPM, time signature,subdivisions to compiler and set #parameters in worklet on load
          - [x] move default track to engine/YAM
          - [x] reset back to 90BPM, 6/8, dotted quarters clicks every eighth
+         - [x] script.defaults
          - [ ] compiler/linker - set first section time signature, pulse etc if multiple 
 
     - [ ] changing time signature while playing track does not change clicks
@@ -126,6 +127,7 @@
 
 - [ ] signals
     - NB. https://willybrauner.com/journal/signal-the-push-pull-based-algorithm
+    - https://isograph.dev/blog/2026/12/03/building-the-worlds-fastest-signals-library/
     - (?) rework engine onPlaying/onStopped as signals
     - (?) rework widgets.metronome to subscribe to engine
 

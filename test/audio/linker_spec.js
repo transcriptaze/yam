@@ -25,11 +25,15 @@ describe('linker: sort', function () {
         { at: { measure: 1,   beat: '*' }, op: OPCODES.STICKS },
         { at: { measure: 2,   beat: '*' }, op: OPCODES.TOCK },
         { at: { measure: 3,   beat: '*' }, op: OPCODES.TOCK },
-        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
       ],
+      default: [
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ]
     }
 
     linker.link(script)
+
+    console.log(script)
 
     expect(script).to.deep.equal(expected)
   })
@@ -48,7 +52,8 @@ describe('linker: sort', function () {
     // prettier-ignore
     const expected = {
       delay: 0,
-      script: [
+      script: [],
+      default: [
         { at: { measure: '*', beat: 2   }, op: OPCODES.TACK },
         { at: { measure: '*', beat: 2.5 }, op: OPCODES.TOCK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TICK },
@@ -79,6 +84,7 @@ describe('linker: sort', function () {
         { at: { measure: 4, beat: 2.5 }, op: OPCODES.TOCK },
         { at: { measure: 4, beat: '*' }, op: OPCODES.TICK },
       ],
+      default: [],
     }
 
     linker.link(script)
@@ -104,6 +110,8 @@ describe('linker: sort', function () {
       script: [
         { at: { measure: 1,   beat: 4.5 }, op: OPCODES.TOCK },
         { at: { measure: 1,   beat: '*' }, op: OPCODES.STICKS },
+      ],
+      default: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
       ],
@@ -135,6 +143,8 @@ describe('linker: optimize', function () {
       delay: 0,
       script: [
         { at: { measure: 5,   beat: 1   }, op: OPCODES.STOP },
+      ],
+      default: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.STICKS },
         { at: { measure: '*', beat: 4   }, op: OPCODES.TACK   },
         { at: { measure: '*', beat: '*' }, op: OPCODES.SKIP   },
@@ -189,7 +199,8 @@ describe('linker: optimize', function () {
         { at: { measure: [1,5], beat: '*' }, op: OPCODES.SKIP  },
 
         { at: { measure: 6, beat: 1   }, op: OPCODES.STOP },
-
+      ],
+      default: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK  },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK  },
       ],
@@ -271,7 +282,8 @@ describe('linker: optimize', function () {
         { at: { measure: [7,11], beat: '*' }, op: OPCODES.SKIP  },
 
         { at: { measure: 12, beat: 1   }, op: OPCODES.STOP },
-
+      ],
+      default: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK  },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK  },
       ],
@@ -295,6 +307,7 @@ describe('linker: precedence', function () {
         { at: { measure: 5, beat: 1 }, op: OPCODES.STICKS },
         { at: { measure: 5, beat: 1 }, op: OPCODES.SKIP },
       ],
+      default: [],
     }
 
     // prettier-ignore
@@ -303,6 +316,7 @@ describe('linker: precedence', function () {
       script: [
         { at: { measure: 5,   beat: 1 }, op: OPCODES.SKIP },
       ],
+      default: [],
     }
 
     linker.link(script)
@@ -328,6 +342,7 @@ describe('linker: precedence', function () {
       script: [
         { at: { measure: 5,   beat: 1 }, op: OPCODES.STICKS },
       ],
+      default: [],
     }
 
     linker.link(script)
@@ -344,6 +359,7 @@ describe('linker: precedence', function () {
         { at: { measure: 5, beat: 1 }, op: OPCODES.TICK },
         { at: { measure: 5, beat: 1 }, op: OPCODES.TACK },
       ],
+      default: [],
     }
 
     // prettier-ignore
@@ -352,6 +368,7 @@ describe('linker: precedence', function () {
       script: [
         { at: { measure: 5,   beat: 1 }, op: OPCODES.TACK },
       ],
+      default: [],
     }
 
     linker.link(script)
@@ -375,6 +392,7 @@ describe('linker: precedence', function () {
       script: [
         { at: { measure: 5,   beat: 1 }, op: OPCODES.TICK },
       ],
+      default: [],
     }
 
     linker.link(script)
@@ -398,6 +416,7 @@ describe('linker: precedence', function () {
       script: [
         { at: { measure: 5,   beat: 1 }, op: OPCODES.TICK },
       ],
+      default: [],
     }
 
     linker.link(script)
@@ -439,6 +458,7 @@ describe('linker: combined ops', function () {
         { at: { measure: 5, beat: 1 }, op: OPCODES.SKIP },
         { at: { measure: 5, beat: 1 }, op: OPCODES.DING },
       ],
+      default: [],
     }
 
     linker.link(script)
@@ -468,6 +488,8 @@ describe('linker: pads', function () {
         { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'small-block', 3:'block', 4:'diamond' }},
         { at: { measure: 13,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
         { at: { measure: 13,  beat: 1   }, op: OPCODES.STOP },
+      ],
+      default: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
       ],
@@ -500,6 +522,8 @@ describe('linker: pads', function () {
         { at: { measure: 9,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
         // { at: { measure: 13,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
         { at: { measure: 13,  beat: 1   }, op: OPCODES.STOP },
+      ],
+      default: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
       ],
@@ -531,6 +555,8 @@ describe('linker: pads', function () {
         { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'small-block', 3:'block', 4:'diamond' }},
         { at: { measure: 13,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
         { at: { measure: 13,  beat: 1   }, op: OPCODES.STOP },
+      ],
+      default: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
       ],
@@ -562,6 +588,8 @@ describe('linker: pads', function () {
         { at: { measure: 9,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'small-block', 3:'block', 4:'diamond' }},
         { at: { measure: 13,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
         { at: { measure: 13,  beat: 1   }, op: OPCODES.STOP },
+      ],
+      default: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
       ],
@@ -596,6 +624,8 @@ describe('linker: adjust measure+ ranges', function () {
         { at: { measure: [5,8],   beat: '*' }, op: OPCODES.SKIP },
         { at: { measure: [9,Inf], beat: 1   }, op: OPCODES.STICKS },
         { at: { measure: [9,Inf], beat: '*' }, op: OPCODES.TACK },
+      ],
+      default: [
         { at: { measure: '*',     beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*',     beat: '*' }, op: OPCODES.TOCK },
       ],
@@ -630,6 +660,8 @@ describe('linker: adjust measure+ ranges', function () {
         { at: { measure: [9,12],beat: 1   }, op: OPCODES.STICKS },
         { at: { measure: [9,12],beat: '*' }, op: OPCODES.TACK },
         { at: { measure: 13,    beat: 1   }, op: OPCODES.STOP },
+      ],
+      default: [
         { at: { measure: '*',   beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*',   beat: '*' }, op: OPCODES.TOCK },
       ],
@@ -662,6 +694,8 @@ describe('linker: adjust measure+ ranges', function () {
         { at: { measure: [5,8],  beat: 4   }, op: OPCODES.TOCK },
         { at: { measure: [5,8],  beat: '*' }, op: OPCODES.SKIP },
         { at: { measure: 13,     beat: 1   }, op: OPCODES.STOP },
+      ],
+      default: [
         { at: { measure: '*',    beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*',    beat: '*' }, op: OPCODES.TOCK },
       ],
@@ -728,6 +762,8 @@ describe('linker: adjust measure+ ranges', function () {
 
         { at: { measure: 17,  beat: 1   }, op: OPCODES.PADS, pads: { '1':'block', '2':'block', '3':'block', '4':'block' }},
         { at: { measure: 17,  beat: 1   }, op: OPCODES.STOP },
+      ],
+      default: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
       ],
@@ -760,6 +796,8 @@ describe('linker: prune measure ranges', function () {
       loops: Number.POSITIVE_INFINITY,
       script: [
         { at: { measure: 12,  beat: 1   }, op: OPCODES.STOP },
+      ],
+      default: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
       ],

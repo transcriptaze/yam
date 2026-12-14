@@ -19,7 +19,7 @@ export class Metronome2 extends AudioWorkletProcessor {
     script: [],
   }
 
-  #vm = new VM(sampleRate, [])
+  #vm = new VM(sampleRate, {})
   #tempo = null
   #timeSignature = null
   #subdivisions = null
@@ -155,7 +155,7 @@ export class Metronome2 extends AudioWorkletProcessor {
       this.#tempo = null
       this.#timeSignature = null
       this.#subdivisions = null
-      this.#vm = new VM(sampleRate, this.#script.script)
+      this.#vm = new VM(sampleRate, this.#script)
 
       this.port.postMessage({
         message: 'ready',
@@ -220,7 +220,7 @@ export class Metronome2 extends AudioWorkletProcessor {
         this.#tempo = null
         this.#timeSignature = null
         this.#subdivisions = null
-        this.#vm = new VM(sampleRate, this.#script.script)
+        this.#vm = new VM(sampleRate, this.#script)
       }
     } else {
       this.#FSM.state = STATE.PAUSED // prevent autoplay if loops and loop enabled

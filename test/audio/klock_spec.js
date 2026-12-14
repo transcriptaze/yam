@@ -267,6 +267,8 @@ describe('legacy tracks', function () {
 
         // ... rest
         { at: { measure: 169, beat: 1   }, op: OPCODES.STOP },
+      ],
+      default: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
       ],
@@ -482,6 +484,8 @@ describe('legacy tracks', function () {
 
         // ... rest
         { at: { measure: 183, beat: 1   }, op: OPCODES.STOP },
+      ],
+      default: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: 4   }, op: OPCODES.TOCK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.SKIP },
@@ -581,6 +585,8 @@ describe('legacy tracks', function () {
 
         // ... rest
         { at: { measure: 34,  beat: 1   }, op: OPCODES.STOP },
+      ],
+      default: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
       ],
@@ -750,6 +756,8 @@ describe('legacy tracks', function () {
 
         // ... rest
         { at: { measure: 56,  beat: 1   }, op: OPCODES.STOP },
+      ],
+      default: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
       ],
@@ -882,6 +890,8 @@ describe('legacy tracks', function () {
 
         // ... rest
         { at: { measure: 72,  beat: 1   }, op: OPCODES.STOP },
+      ],
+      default: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
       ],
@@ -1001,6 +1011,8 @@ describe('legacy tracks', function () {
         // ... rest
         { at: { measure: 17,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
         { at: { measure: 17,  beat: 1   }, op: OPCODES.STOP },
+      ],
+      default: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
       ],

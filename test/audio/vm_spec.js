@@ -27,7 +27,7 @@ describe('tests VM.tick', function () {
     // ... setup
     const fs = 44100
     const bufferSize = 128
-    const vm = new VM(fs, [])
+    const vm = new VM(fs, {})
 
     // ... run
     let tick = 0
@@ -63,7 +63,7 @@ describe('tests VM.tick', function () {
     // ... setup
     const fs = 48000
     const bufferSize = 128
-    const vm = new VM(fs, [])
+    const vm = new VM(fs, {})
 
     // ... run
     let tick = 0
@@ -99,7 +99,7 @@ describe('tests VM.tick', function () {
     // ... setup
     const fs = 48000
     const bufferSize = 64
-    const vm = new VM(fs, [])
+    const vm = new VM(fs, {})
 
     // ... run
     let tick = 0
@@ -135,7 +135,7 @@ describe('tests VM.tick', function () {
     // ... setup
     const fs = 48000
     const bufferSize = 256
-    const vm = new VM(fs, [])
+    const vm = new VM(fs, {})
 
     // ... run
     let tick = 0
@@ -191,7 +191,7 @@ describe('tests VM.tick', function () {
       { tick: 1034, bpm: 40, time: 3001.1791 },
     ]
 
-    cluck(new VM(FS, []), tests)
+    cluck(new VM(FS, {}), tests)
   })
 
   it('click 120BPM', function () {
@@ -217,7 +217,7 @@ describe('tests VM.tick', function () {
       { tick: 345, bpm: 120, time: 1001.3605 },
     ]
 
-    cluck(new VM(FS, []), tests)
+    cluck(new VM(FS, {}), tests)
   })
 
   it('click 200BPM', function () {
@@ -243,7 +243,7 @@ describe('tests VM.tick', function () {
       { tick: 207, bpm: 200, time: 600.8163 },
     ]
 
-    cluck(new VM(FS, []), tests)
+    cluck(new VM(FS, {}), tests)
   })
 
   it('click 120BPM -> 40BPM, on the beat', function () {
@@ -281,7 +281,7 @@ describe('tests VM.tick', function () {
       { tick: 1206, bpm:  40, time: 3500.4082 },
     ]
 
-    cluck(new VM(FS, []), tests)
+    cluck(new VM(FS, {}), tests)
   })
 
   it('click 120BPM -> 40BPM, on the half-beat', function () {
@@ -319,7 +319,7 @@ describe('tests VM.tick', function () {
       { tick: 1206, bpm:  40, time: 3500.4082 },
     ]
 
-    cluck(new VM(FS, []), tests)
+    cluck(new VM(FS, {}), tests)
   })
 
   it('click 120BPM -> 200BPM, on the beat', function () {
@@ -357,7 +357,7 @@ describe('tests VM.tick', function () {
       { tick: 483, bpm: 200, time: 1401.9048 },
     ]
 
-    cluck(new VM(FS, []), tests)
+    cluck(new VM(FS, {}), tests)
   })
 
   it('click 120BPM -> 200BPM, on the half-beat', function () {
@@ -391,7 +391,7 @@ describe('tests VM.tick', function () {
       { tick: 379, bpm: 200, time: 1100.0454 },
     ]
 
-    cluck(new VM(FS, []), tests)
+    cluck(new VM(FS, {}), tests)
   })
 
   const cluck = (vm, tests) => {
@@ -436,7 +436,7 @@ describe('tests VM.click, quarter notes', function () {
 
     // ... setup
     const timeSignature = { beats: 2, divisions: 4 }
-    const vm = new VM(FS, [])
+    const vm = new VM(FS, {})
 
     // ... run
     for (const test of tests) {
@@ -471,7 +471,7 @@ describe('tests VM.click, quarter notes', function () {
 
     // ... setup
     const timeSignature = { beats: 3, divisions: 4 }
-    const vm = new VM(FS, [])
+    const vm = new VM(FS, {})
 
     // ... run
     for (const test of tests) {
@@ -505,7 +505,7 @@ describe('tests VM.click, quarter notes', function () {
     ]
 
     // ... setup
-    const vm = new VM(FS, [])
+    const vm = new VM(FS, {})
     const timeSignature = { beats: 4, divisions: 4 }
     const subdivisions = SUBDIVISIONS.QUARTER_NOTES
 
@@ -541,7 +541,7 @@ describe('tests VM.click, quarter notes', function () {
     ]
 
     // ... setup
-    const vm = new VM(FS, [])
+    const vm = new VM(FS, {})
 
     // ... run
     for (const test of tests) {
@@ -575,7 +575,7 @@ describe('tests VM.click, quarter notes', function () {
     ]
 
     // ... setup
-    const vm = new VM(FS, [])
+    const vm = new VM(FS, {})
 
     // ... run
     for (const test of tests) {
@@ -609,7 +609,7 @@ describe('tests VM.click, quarter notes', function () {
     ]
 
     // ... setup
-    const vm = new VM(FS, [])
+    const vm = new VM(FS, {})
 
     // ... run
     for (const test of tests) {
@@ -643,7 +643,7 @@ describe('tests VM.click, quarter notes', function () {
     ]
 
     // ... setup
-    const vm = new VM(FS, [])
+    const vm = new VM(FS, {})
 
     // ... run
     for (const test of tests) {
@@ -677,7 +677,7 @@ describe('tests VM.click, quarter notes', function () {
     ]
 
     // ... setup
-    const vm = new VM(FS, [])
+    const vm = new VM(FS, {})
 
     // ... run
     for (const test of tests) {
@@ -712,7 +712,7 @@ describe('tests VM.click, quarter notes', function () {
     ]
 
     // ... setup
-    const vm = new VM(FS, [])
+    const vm = new VM(FS, {})
 
     // ... run
     for (const test of tests) {
@@ -747,7 +747,7 @@ describe('tests VM.click, quarter notes', function () {
     ]
 
     // ... setup
-    const vm = new VM(FS, [])
+    const vm = new VM(FS, {})
 
     // ... run
     for (const test of tests) {
@@ -786,15 +786,17 @@ describe('tests VM.exec', function () {
     const subdivisions = SUBDIVISIONS.QUARTER_NOTES
 
     // prettier-ignore
-    const script = [
-      { at: { measure: 1, beat: 1   }, op: OPCODES.TICK },
-      { at: { measure: 1, beat: 2   }, op: OPCODES.TOCK },
-      { at: { measure: 1, beat: 4   }, op: OPCODES.TACK },
-      { at: { measure: 2, beat: 2   }, op: OPCODES.STICKS },
-      { at: { measure: 2, beat: 4.5 }, op: OPCODES.DING },
-    ]
+    const vm = new VM(FS, {
+      script: [
+        { at: { measure: 1, beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: 1, beat: 2   }, op: OPCODES.TOCK },
+        { at: { measure: 1, beat: 4   }, op: OPCODES.TACK },
+        { at: { measure: 2, beat: 2   }, op: OPCODES.STICKS },
+        { at: { measure: 2, beat: 4.5 }, op: OPCODES.DING },
+      ],
 
-    const vm = new VM(FS, script)
+      default: [],
+    })
 
     // ... run
     for (const test of tests) {
@@ -831,12 +833,14 @@ describe('tests VM.exec', function () {
     const subdivisions = SUBDIVISIONS.QUARTER_NOTES
 
     // prettier-ignore
-    const script = [
-      { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
-      { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
-    ]
+    const vm = new VM(FS, {
+      script: [],
 
-    const vm = new VM(FS, script)
+      default: [
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    })
 
     // ... run
     for (const test of tests) {
@@ -873,12 +877,14 @@ describe('tests VM.exec', function () {
     const subdivisions = SUBDIVISIONS.EIGHTH_DOUBLETS
 
     // prettier-ignore
-    const script = [
-      { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
-      { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
-    ]
+    const vm = new VM(FS, {
+      script: [],
 
-    const vm = new VM(FS, script)
+      default: [
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    })
 
     // ... run
     for (const test of tests) {
@@ -914,12 +920,13 @@ describe('tests VM.exec', function () {
     const timeSignature = { beats: 4, divisions: 4 }
 
     // prettier-ignore
-    const script = [
-      { at: { measure: '*', beat: 1     }, op: OPCODES.TICK },
-      { at: { measure: '*', beat: '*'   }, op: OPCODES.TOCK },
-    ]
-
-    const vm = new VM(FS, script)
+    const vm = new VM(FS, {
+      script: [],
+      default: [
+        { at: { measure: '*', beat: 1     }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*'   }, op: OPCODES.TOCK },
+      ],
+    })
 
     // ... run
     for (const test of tests) {
@@ -956,12 +963,13 @@ describe('tests VM.exec', function () {
     const timeSignature = { beats: 4, divisions: 4 }
 
     // prettier-ignore
-    const script = [
-      { at: { measure: '*', beat: 1     }, op: OPCODES.TICK },
-      { at: { measure: '*', beat: '*'   }, op: OPCODES.TOCK },
-    ]
-
-    const vm = new VM(FS, script)
+    const vm = new VM(FS, {
+      script: [],
+      default: [
+        { at: { measure: '*', beat: 1     }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*'   }, op: OPCODES.TOCK },
+      ],
+    })
 
     // ... run
     for (const test of tests) {
@@ -999,11 +1007,16 @@ describe('tests VM.exec', function () {
     const subdivisions = SUBDIVISIONS.QUARTER_NOTES
 
     // prettier-ignore
-    const script = [
-      { at: { measure: 2,   beat: 1   }, op: OPCODES.STOP },
-      { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
-      { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
-    ]
+    const script = {
+      script: [
+        { at: { measure: 2,   beat: 1   }, op: OPCODES.STOP },
+      ],
+
+      default: [
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    }
 
     const vm = new VM(FS, script)
 
@@ -1046,10 +1059,15 @@ describe('4:4 time', function () {
     ]
 
     // prettier-ignore
-    const vm = new VM(FS, [
-      { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
-      { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
-    ])
+    const vm = new VM(FS, {
+      script: [
+      ],
+
+      default: [
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    })
 
     run(vm, 120, { beats: 4, divisions: 4 }, tests)
   })
@@ -1083,10 +1101,15 @@ describe('4:4 time', function () {
     ]
 
     // prettier-ignore
-    const vm = new VM(FS, [
-      { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
-      { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
-    ])
+    const vm = new VM(FS, {
+      script: [
+      ],
+
+      default: [
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    })
 
     run(vm, 120, { beats: 4, divisions: 4 }, tests)
   })
@@ -1120,11 +1143,16 @@ describe('4:4 time', function () {
     ]
 
     // prettier-ignore
-    const vm = new VM(FS, [
-      { at: { measure: 1,   beat: '*' }, op: OPCODES.STICKS },
-      { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
-      { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
-    ])
+    const vm = new VM(FS, {
+      script: [
+        { at: { measure: 1,   beat: '*' }, op: OPCODES.STICKS },
+      ],
+
+      default: [
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    })
 
     run(vm, 120, { beats: 4, divisions: 4 }, tests)
   })
@@ -1158,10 +1186,14 @@ describe('2:2 time', function () {
     ]
 
     // prettier-ignore
-    const vm = new VM(FS, [
-      { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
-      { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
-    ])
+    const vm = new VM(FS, {
+      script: [],
+
+      default: [
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    })
 
     run(vm, 120, { beats: 2, divisions: 2 }, tests)
   })
@@ -1193,10 +1225,14 @@ describe('2:2 time', function () {
     ]
 
     // prettier-ignore
-    const vm = new VM(FS, [
-      { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
-      { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
-    ])
+    const vm = new VM(FS, {
+      script: [],
+
+      default: [
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    })
 
     run(vm, 120, { beats: 2, divisions: 2 }, tests)
   })
@@ -1237,10 +1273,15 @@ describe('tests VM.click with 6:8 time', function () {
       { tick: 2067, time: 5999.4558, click: 13,   context, expected: { measure: 3, beat: 1,   ops: [{ opcode:OPCODES.PLAY, sample:'tick' }] }},
     ]
 
-    const vm = new VM(FS, [
-      { at: { measure: '*', beat: 1 }, op: OPCODES.TICK },
-      { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
-    ])
+    // prettier-ignore
+    const vm = new VM(FS, {
+      script: [],
+
+      default: [
+       { at: { measure: '*', beat: 1 }, op: OPCODES.TICK },
+       { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    })
 
     run(vm, 120, { beats: 6, divisions: 8 }, tests)
   })
@@ -1274,10 +1315,15 @@ describe('tests VM.click with 6:8 time', function () {
     ]
 
     // prettier-ignore
-    const vm = new VM(FS, [
-      { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
-      { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
-    ])
+    const vm = new VM(FS, {
+      script: [
+      ],
+
+      default: [
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    })
 
     run(vm, 120, { beats: 6, divisions: 8 }, tests)
   })
@@ -1308,10 +1354,15 @@ describe('tests VM.click with 6:8 time', function () {
       { tick: 2067, time: 5999.4558, click: 5,     context, expected: { measure: 3, beat: 1,     ops: [{ opcode:OPCODES.PLAY, sample:'tick' }] }},
     ]
 
-    const vm = new VM(FS, [
-      { at: { measure: '*', beat: 1 }, op: OPCODES.TICK },
-      { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
-    ])
+    // prettier-ignore
+    const vm = new VM(FS, {
+      script: [],
+
+      default: [
+        { at: { measure: '*', beat: 1 }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    })
 
     run(vm, 40, { beats: 6, divisions: 8 }, tests)
   })
@@ -1339,10 +1390,15 @@ describe('tests VM.click with 6:8 time', function () {
       { tick: 2067, time: 5999.4558, click: 13, context, expected: { measure: 3, beat: 1, ops: [{ opcode:OPCODES.PLAY, sample:'tick' }] }},
     ]
 
-    const vm = new VM(FS, [
-      { at: { measure: '*', beat: 1 }, op: OPCODES.TICK },
-      { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
-    ])
+    // prettier-ignore
+    const vm = new VM(FS, {
+      script: [],
+
+      default: [
+        { at: { measure: '*', beat: 1 }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    })
 
     run(vm, 40, { beats: 6, divisions: 8 }, tests)
   })
@@ -1370,14 +1426,19 @@ describe('tests VM.click with 6:8 time', function () {
       { tick: 2067, time: 5999.4558, click: 13, context, expected: { measure: 3, beat: 1, ops: [{ opcode:OPCODES.PLAY, sample:'tick' }] }},
     ]
 
-    const vm = new VM(FS, [
-      { at: { measure: '*', beat: 1 }, op: OPCODES.TICK },
-      { at: { measure: '*', beat: 2 }, op: OPCODES.SKIP },
-      { at: { measure: '*', beat: 3 }, op: OPCODES.SKIP },
-      { at: { measure: '*', beat: 5 }, op: OPCODES.SKIP },
-      { at: { measure: '*', beat: 6 }, op: OPCODES.SKIP },
-      { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
-    ])
+    // prettier-ignore
+    const vm = new VM(FS, {
+      script: [],
+
+      default: [
+        { at: { measure: '*', beat: 1 }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: 2 }, op: OPCODES.SKIP },
+        { at: { measure: '*', beat: 3 }, op: OPCODES.SKIP },
+        { at: { measure: '*', beat: 5 }, op: OPCODES.SKIP },
+        { at: { measure: '*', beat: 6 }, op: OPCODES.SKIP },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    })
 
     run(vm, 40, { beats: 6, divisions: 8 }, tests)
   })
@@ -1414,11 +1475,16 @@ describe('dings', function () {
     ]
 
     // prettier-ignore
-    const vm = new VM(FS, [
-      { at: { measure: 2,   beat: 4   }, op: OPCODES.DING },
-      { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
-      { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
-    ])
+    const vm = new VM(FS, {
+      script: [
+        { at: { measure: 2,   beat: 4   }, op: OPCODES.DING },
+      ],
+
+      default: [
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    })
 
     run(vm, 120, { beats: 4, divisions: 4 }, tests)
   })
@@ -1453,11 +1519,16 @@ describe('dings', function () {
     ]
 
     // prettier-ignore
-    const vm = new VM(FS, [
-      { at: { measure: 2,   beat: 1.5 }, op: OPCODES.DING },
-      { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
-      { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
-    ])
+    const vm = new VM(FS, {
+      script: [
+        { at: { measure: 2,   beat: 1.5 }, op: OPCODES.DING },
+      ],
+
+      default: [
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    })
 
     run(vm, 120, { beats: 4, divisions: 4 }, tests)
   })
@@ -1497,12 +1568,17 @@ describe('dings', function () {
     ]
 
     // prettier-ignore
-    const vm = new VM(FS, [
-      { at: { measure: 1,   beat: 3   }, op: OPCODES.DING },
-      { at: { measure: 2,   beat: 4   }, op: OPCODES.DING },
-      { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
-      { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
-    ])
+    const vm = new VM(FS, {
+      script: [
+        { at: { measure: 1,   beat: 3   }, op: OPCODES.DING },
+        { at: { measure: 2,   beat: 4   }, op: OPCODES.DING },
+      ],
+
+      default: [
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    })
 
     run(vm, 120, { beats: 4, divisions: 4 }, tests)
   })
@@ -1542,12 +1618,17 @@ describe('dings', function () {
     ]
 
     // prettier-ignore
-    const vm = new VM(FS, [
-      { at: { measure: 1,   beat: 2.5 }, op: OPCODES.DING },
-      { at: { measure: 2,   beat: 2.5 }, op: OPCODES.DING },
-      { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
-      { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
-    ])
+    const vm = new VM(FS, {
+      script: [
+        { at: { measure: 1,   beat: 2.5 }, op: OPCODES.DING },
+        { at: { measure: 2,   beat: 2.5 }, op: OPCODES.DING },
+      ],
+
+      default: [
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    })
 
     run(vm, 120, { beats: 4, divisions: 4 }, tests)
   })
@@ -1583,11 +1664,16 @@ describe('tempo/time-signature/subdivisions', function () {
     ]
 
     // prettier-ignore
-    const vm = new VM(FS, [
-      { at: { measure: 2,   beat: 1   }, op: OPCODES.TEMPO, tempo: 80 },
-      { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
-      { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
-    ])
+    const vm = new VM(FS, {
+      script: [
+        { at: { measure: 2,   beat: 1   }, op: OPCODES.TEMPO, tempo: 80 },
+      ],
+
+      default: [
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    })
 
     run(vm, 120, { beats: 4, divisions: 4 }, tests)
   })
@@ -1621,11 +1707,16 @@ describe('tempo/time-signature/subdivisions', function () {
     ]
 
     // prettier-ignore
-    const vm = new VM(FS, [
-      { at: { measure: 2,   beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:3, divisions:4 } },
-      { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
-      { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
-    ])
+    const vm = new VM(FS, {
+      script: [
+        { at: { measure: 2,   beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:3, divisions:4 } },
+      ],
+
+      default: [
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    })
 
     run(vm, 120, { beats: 4, divisions: 4 }, tests)
   })
@@ -1659,11 +1750,16 @@ describe('tempo/time-signature/subdivisions', function () {
     ]
 
     // prettier-ignore
-    const vm = new VM(FS, [
-      { at: { measure: 2,   beat: 1   }, op: OPCODES.SUBDIVISIONS, subdivisions: SUBDIVISIONS.EIGHTH_DOUBLETS },
-      { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
-      { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
-    ])
+    const vm = new VM(FS, {
+      script: [
+        { at: { measure: 2,   beat: 1   }, op: OPCODES.SUBDIVISIONS, subdivisions: SUBDIVISIONS.EIGHTH_DOUBLETS },
+      ],
+
+      default: [
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    })
 
     run(vm, 120, { beats: 4, divisions: 4 }, tests)
   })
@@ -1697,8 +1793,10 @@ describe('clicks', function () {
       { tick: 2411, time: 6997.9138, click: 15, context, expected: { measure: 4, beat: 3, ops: [{ opcode:OPCODES.PLAY, sample:'tock' }] }},
       { tick: 2583, time: 7497.1429, click: 16, context, expected: { measure: 4, beat: 4, ops: [{ opcode:OPCODES.PLAY, sample:'tock' }] }},
     ]
+
     // prettier-ignore
-    const vm = new VM(FS, [
+    const vm = new VM(FS, {
+      script: [
         { at: { measure: 5, beat: 1   }, op: OPCODES.STOP },
 
         { at: { measure: 2, beat: 1   }, op: OPCODES.TICK  },
@@ -1708,10 +1806,13 @@ describe('clicks', function () {
         { at: { measure: 3, beat: 1   }, op: OPCODES.TICK  },
         { at: { measure: 3, beat: 4   }, op: OPCODES.TOCK  },
         { at: { measure: 3, beat: '*' }, op: OPCODES.SKIP  },
+      ],
 
+      default: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK  },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK  },
-    ])
+      ],
+    })
 
     run(vm, 120, { beats: 4, divisions: 4 }, tests)
   })
@@ -1743,8 +1844,10 @@ describe('clicks', function () {
       { tick: 2411, time: 6997.9138, click: 15, context, expected: { measure: 4, beat: 3, ops: [{ opcode:OPCODES.PLAY, sample:'tock'   }] }},
       { tick: 2583, time: 7497.1429, click: 16, context, expected: { measure: 4, beat: 4, ops: [{ opcode:OPCODES.PLAY, sample:'tock'   }] }},
     ]
+
     // prettier-ignore
-    const vm = new VM(FS, [
+    const vm = new VM(FS, {
+      script: [
         { at: { measure: 5, beat: 1   }, op: OPCODES.STOP },
 
         { at: { measure: 2, beat: 1   }, op: OPCODES.STICKS },
@@ -1754,10 +1857,13 @@ describe('clicks', function () {
         { at: { measure: 3, beat: 1   }, op: OPCODES.STICKS },
         { at: { measure: 3, beat: 4   }, op: OPCODES.DING   },
         { at: { measure: 3, beat: '*' }, op: OPCODES.SKIP   },
+      ],
 
+      default: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
-        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
-    ])
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },        
+      ],
+    })
 
     run(vm, 120, { beats: 4, divisions: 4 }, tests)
   })
@@ -1801,17 +1907,22 @@ describe('measure ranges', function () {
       { tick: 3789, time: 10997.5510, click: 23, context, expected: { measure: 6, beat: 3, ops: [{ opcode:OPCODES.PLAY, sample:'tock' }] }},
       { tick: 3962, time: 11499.6825, click: 24, context, expected: { measure: 6, beat: 4, ops: [{ opcode:OPCODES.PLAY, sample:'tock' }] }},
     ]
+
     // prettier-ignore
-    const vm = new VM(FS, [
-        { at: { measure: [2,5], beat: 1   }, op: OPCODES.TICK  },
-        { at: { measure: [2,5], beat: 4   }, op: OPCODES.TOCK  },
-        { at: { measure: [2,5], beat: '*' }, op: OPCODES.SKIP  },
+    const vm = new VM(FS, {
+      script: [
+        { at: { measure: [2, 5], beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: [2, 5], beat: 4   }, op: OPCODES.TOCK },
+        { at: { measure: [2, 5], beat: '*' }, op: OPCODES.SKIP },
 
-        { at: { measure: 7, beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 7, beat: 1 }, op: OPCODES.STOP },
+      ],
 
-        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK  },
-        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK  },
-    ])
+      default: [
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    })
 
     run(vm, 120, { beats: 4, divisions: 4 }, tests)
   })

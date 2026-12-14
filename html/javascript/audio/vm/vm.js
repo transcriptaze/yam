@@ -12,6 +12,7 @@ const PULSE = new Map([
 export class VM {
   #fs = 44100
   #script = []
+  #default = []
 
   #time = {
     tick: 0,
@@ -32,7 +33,8 @@ export class VM {
 
   constructor(fs, script) {
     this.#fs = fs
-    this.#script = script
+    this.#script = script?.script ?? []
+    this.#default = script?.default ?? []
 
     this.#reset()
   }
@@ -266,7 +268,46 @@ export class VM {
       }
     }
 
-    // console.log(ops)
+    for (const op of this.#default) {
+      const q = Math.trunc(at.beat)
+      const r = (() => {
+        let k = at.beat % 1
+
+        k = k.toFixed(3)
+        k = parseFloat(k)
+
+        return k
+      })()
+
+      // .... beat spec e.g. { measure:'*', beat:1}
+      if (op.at.measure === '*' && op.at.beat === at.beat) {
+        this.#exec(op, ops, context)
+      }
+
+      // ... default i.e. { measure:'*', beat:'*'}
+      if (op.at.measure === '*' && op.at.beat === '*') {
+        if (divisions === 2 && subdivisions === SUBDIVISIONS.QUARTER_NOTES && (r === 0.0 || r === 0.5)) {
+          this.#exec(op, ops, context)
+        } else if (subdivisions === SUBDIVISIONS.HALF_NOTES && q % 2 === 0 && r === 0.0) {
+          this.#exec(op, ops, context)
+        } else if (subdivisions === SUBDIVISIONS.QUARTER_NOTES && r === 0.0) {
+          this.#exec(op, ops, context)
+        } else if (subdivisions === SUBDIVISIONS.EIGHTH_DOUBLETS && (r === 0.0 || r === 0.5)) {
+          this.#exec(op, ops, context)
+        } else if (subdivisions === SUBDIVISIONS.EIGHTH_NOTES && r === 0.0) {
+          this.#exec(op, ops, context)
+        } else if (subdivisions === SUBDIVISIONS.DOTTED_QUARTERS && r === 0.0) {
+          this.#exec(op, ops, context)
+        } else if (subdivisions === SUBDIVISIONS.EIGHTH_TRIPLETS && r === 0.0) {
+          this.#exec(op, ops, context)
+        } else if (subdivisions === SUBDIVISIONS.EIGHTH_TRIPLETS && r === 0.333) {
+          this.#exec(op, ops, context)
+        } else if (subdivisions === SUBDIVISIONS.EIGHTH_TRIPLETS && r === 0.667) {
+          this.#exec(op, ops, context)
+        }
+      }
+    }
+
     return ops
   }
 

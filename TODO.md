@@ -20,7 +20,9 @@
          - [x] script.defaults
          - [ ] compiler/linker - set first section time signature, pulse etc if multiple 
 
-    - [ ] changing time signature while playing track does not change clicks
+    - [x] changing time signature while playing track does not change clicks
+    - [ ] weird skipped beats
+    - [ ] vm unit test for measure:'*', beat:'*'
 
 - [ ] Set pads from track/script (cf. https://github.com/transcriptaze/yam/issues/64)
     - [x] rework as MVC

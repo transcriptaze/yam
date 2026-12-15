@@ -239,33 +239,16 @@ export class VM {
         }
       }
 
-      // .... beat spec e.g. { measure:'*', beat:1}
-      if (op.at.measure === '*' && op.at.beat === at.beat) {
-        this.#exec(op, ops, context)
-      }
-
-      // ... default i.e. { measure:'*', beat:'*'}
-      if (op.at.measure === '*' && op.at.beat === '*') {
-        if (divisions === 2 && subdivisions === SUBDIVISIONS.QUARTER_NOTES && (r === 0.0 || r === 0.5)) {
-          this.#exec(op, ops, context)
-        } else if (subdivisions === SUBDIVISIONS.HALF_NOTES && q % 2 === 0 && r === 0.0) {
-          this.#exec(op, ops, context)
-        } else if (subdivisions === SUBDIVISIONS.QUARTER_NOTES && r === 0.0) {
-          this.#exec(op, ops, context)
-        } else if (subdivisions === SUBDIVISIONS.EIGHTH_DOUBLETS && (r === 0.0 || r === 0.5)) {
-          this.#exec(op, ops, context)
-        } else if (subdivisions === SUBDIVISIONS.EIGHTH_NOTES && r === 0.0) {
-          this.#exec(op, ops, context)
-        } else if (subdivisions === SUBDIVISIONS.DOTTED_QUARTERS && r === 0.0) {
-          this.#exec(op, ops, context)
-        } else if (subdivisions === SUBDIVISIONS.EIGHTH_TRIPLETS && r === 0.0) {
-          this.#exec(op, ops, context)
-        } else if (subdivisions === SUBDIVISIONS.EIGHTH_TRIPLETS && r === 0.333) {
-          this.#exec(op, ops, context)
-        } else if (subdivisions === SUBDIVISIONS.EIGHTH_TRIPLETS && r === 0.667) {
-          this.#exec(op, ops, context)
-        }
-      }
+      // NTS: currently always moved to 'default'
+      // // ... beat spec e.g. { measure:'*', beat:1}
+      // if (op.at.measure === '*' && op.at.beat === at.beat) {
+      //     ...
+      // }
+      //
+      // // ... default i.e. { measure:'*', beat:'*'}
+      // if (op.at.measure === '*' && op.at.beat === '*') {
+      //     ...
+      // }
     }
 
     for (const op of this.#default) {
@@ -286,24 +269,46 @@ export class VM {
 
       // ... default i.e. { measure:'*', beat:'*'}
       if (op.at.measure === '*' && op.at.beat === '*') {
-        if (divisions === 2 && subdivisions === SUBDIVISIONS.QUARTER_NOTES && (r === 0.0 || r === 0.5)) {
-          this.#exec(op, ops, context)
-        } else if (subdivisions === SUBDIVISIONS.HALF_NOTES && q % 2 === 0 && r === 0.0) {
-          this.#exec(op, ops, context)
-        } else if (subdivisions === SUBDIVISIONS.QUARTER_NOTES && r === 0.0) {
-          this.#exec(op, ops, context)
-        } else if (subdivisions === SUBDIVISIONS.EIGHTH_DOUBLETS && (r === 0.0 || r === 0.5)) {
-          this.#exec(op, ops, context)
-        } else if (subdivisions === SUBDIVISIONS.EIGHTH_NOTES && r === 0.0) {
-          this.#exec(op, ops, context)
-        } else if (subdivisions === SUBDIVISIONS.DOTTED_QUARTERS && r === 0.0) {
-          this.#exec(op, ops, context)
-        } else if (subdivisions === SUBDIVISIONS.EIGHTH_TRIPLETS && r === 0.0) {
-          this.#exec(op, ops, context)
-        } else if (subdivisions === SUBDIVISIONS.EIGHTH_TRIPLETS && r === 0.333) {
-          this.#exec(op, ops, context)
-        } else if (subdivisions === SUBDIVISIONS.EIGHTH_TRIPLETS && r === 0.667) {
-          this.#exec(op, ops, context)
+        switch (subdivisions) {
+          case SUBDIVISIONS.HALF_NOTES:
+            if (q % 2 === 0 && r === 0.0) {
+              this.#exec(op, ops, context)
+            }
+            break
+
+          case SUBDIVISIONS.QUARTER_NOTES:
+            if (divisions === 2 && (r === 0.0 || r === 0.5)) {
+              this.#exec(op, ops, context)
+            } else if (divisions !== 8 && r === 0.0) {
+              this.#exec(op, ops, context)
+            } else if ([1, 3, 5, 7, 9, 11, 13, 15].includes(q) && r === 0.0) {
+              this.#exec(op, ops, context)
+            }
+            break
+
+          case SUBDIVISIONS.EIGHTH_DOUBLETS:
+            if (r === 0.0 || r === 0.5) {
+              this.#exec(op, ops, context)
+            }
+            break
+
+          case SUBDIVISIONS.EIGHTH_NOTES:
+            if (r === 0.0) {
+              this.#exec(op, ops, context)
+            }
+            break
+
+          case SUBDIVISIONS.DOTTED_QUARTERS:
+            if (divisions === 8 && (q - 1) % 3 === 0 && r === 0.0) {
+              this.#exec(op, ops, context)
+            }
+            break
+
+          case SUBDIVISIONS.EIGHTH_TRIPLETS:
+            if (r === 0.0 || r === 0.333 || r === 0.667) {
+              this.#exec(op, ops, context)
+            }
+            break
         }
       }
     }

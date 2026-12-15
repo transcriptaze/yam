@@ -1367,7 +1367,7 @@ describe('tests VM.click with 6:8 time', function () {
     run(vm, 40, { beats: 6, divisions: 8 }, tests)
   })
 
-  it('6:8 time, dotted quarter @40BPM', function () {
+  it('6:8 time, dotted quarter @40BPM, default', function () {
     const context = {
       subdivisions: SUBDIVISIONS.DOTTED_QUARTERS,
       ding: true,
@@ -1376,17 +1376,17 @@ describe('tests VM.click with 6:8 time', function () {
     // prettier-ignore
     const tests = [
       { tick:    0, time:    0.0000, click: 1,  context, expected: { measure: 1, beat: 1, ops: [{ opcode:OPCODES.PLAY, sample:'tick' }] }},
-      { tick:  172, time:  499.2290, click: 2,  context, expected: { measure: 1, beat: 2, ops: [{ opcode:OPCODES.PLAY, sample:'tock' }] }},
-      { tick:  344, time:  998.4580, click: 3,  context, expected: { measure: 1, beat: 3, ops: [{ opcode:OPCODES.PLAY, sample:'tock' }] }},
+      { tick:  172, time:  499.2290, click: 2,  context, expected: { measure: 1, beat: 2, ops: [] }},
+      { tick:  344, time:  998.4580, click: 3,  context, expected: { measure: 1, beat: 3, ops: [] }},
       { tick:  516, time: 1497.6871, click: 4,  context, expected: { measure: 1, beat: 4, ops: [{ opcode:OPCODES.PLAY, sample:'tock' }] }},
-      { tick:  689, time: 1999.8186, click: 5,  context, expected: { measure: 1, beat: 5, ops: [{ opcode:OPCODES.PLAY, sample:'tock' }] }},
-      { tick:  861, time: 2499.0476, click: 6,  context, expected: { measure: 1, beat: 6, ops: [{ opcode:OPCODES.PLAY, sample:'tock' }] }},
+      { tick:  689, time: 1999.8186, click: 5,  context, expected: { measure: 1, beat: 5, ops: [] }},
+      { tick:  861, time: 2499.0476, click: 6,  context, expected: { measure: 1, beat: 6, ops: [] }},
       { tick: 1033, time: 2998.2766, click: 7,  context, expected: { measure: 2, beat: 1, ops: [{ opcode:OPCODES.PLAY, sample:'tick' }] }},
-      { tick: 1205, time: 3497.5057, click: 8,  context, expected: { measure: 2, beat: 2, ops: [{ opcode:OPCODES.PLAY, sample:'tock' }] }},
-      { tick: 1378, time: 3999.6372, click: 9,  context, expected: { measure: 2, beat: 3, ops: [{ opcode:OPCODES.PLAY, sample:'tock' }] }},
+      { tick: 1205, time: 3497.5057, click: 8,  context, expected: { measure: 2, beat: 2, ops: [] }},
+      { tick: 1378, time: 3999.6372, click: 9,  context, expected: { measure: 2, beat: 3, ops: [] }},
       { tick: 1550, time: 4498.8662, click: 10, context, expected: { measure: 2, beat: 4, ops: [{ opcode:OPCODES.PLAY, sample:'tock' }] }},
-      { tick: 1722, time: 4998.0952, click: 11, context, expected: { measure: 2, beat: 5, ops: [{ opcode:OPCODES.PLAY, sample:'tock' }] }},
-      { tick: 1894, time: 5497.3243, click: 12, context, expected: { measure: 2, beat: 6, ops: [{ opcode:OPCODES.PLAY, sample:'tock' }] }},
+      { tick: 1722, time: 4998.0952, click: 11, context, expected: { measure: 2, beat: 5, ops: [] }},
+      { tick: 1894, time: 5497.3243, click: 12, context, expected: { measure: 2, beat: 6, ops: [] }},
       { tick: 2067, time: 5999.4558, click: 13, context, expected: { measure: 3, beat: 1, ops: [{ opcode:OPCODES.PLAY, sample:'tick' }] }},
     ]
 
@@ -1944,8 +1944,8 @@ function run(vm, bpm, timeSignature, tests) {
 
     tick++
 
-    expect(time * 1000).to.be.approximately(test.time, 0.0001)
-    expect(click).to.equal(test.click)
-    expect({ measure, beat, ops }).to.deep.equal(test.expected)
+    expect(time * 1000).to.be.approximately(test.time, 0.0001, 'time')
+    expect(click).to.equal(test.click, 'click')
+    expect({ measure, beat, ops }).to.deep.equal(test.expected, '{measure, beat, ops}')
   }
 }

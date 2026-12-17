@@ -55,6 +55,9 @@ export class VM {
     const end = this.#time.tʼ
     const time = this.#time.t / 1000
 
+    let startʼ = Math.round(1000 * start) / 1000
+    let endʼ = Math.round(1000 * end) / 1000
+
     // ... whole beats
     {
       const interval = (() => {
@@ -72,7 +75,10 @@ export class VM {
         next += interval
       }
 
-      if (next >= start && next < end) {
+      let nextʼ = Math.round(1000 * next) / 1000
+      if (nextʼ >= startʼ && nextʼ < endʼ) {
+        // console.log('-- whole', { next }, { start }, { end }, this.#click.click + 1)
+
         this.#click.time = next
         this.#click.click += 1
 
@@ -92,7 +98,11 @@ export class VM {
         next += interval
       }
 
-      if (next >= start && next < end) {
+      let nextʼ = Math.round(1000 * next) / 1000
+      if (nextʼ >= startʼ && nextʼ < endʼ) {
+        // console.log('-- half', { next }, { start }, { end }, this.#click.click + 0.5)
+        // console.log('== half', { dt }, { interval })
+
         return {
           time,
           click: this.#click.click + 0.5,
@@ -109,7 +119,9 @@ export class VM {
         next += interval
       }
 
-      if (next >= start && next < end) {
+      let nextʼ = Math.round(1000 * next) / 1000
+      if (nextʼ >= startʼ && nextʼ < endʼ) {
+        // console.log('-- eighth triples(2)', this.#click.click + 0.667)
         return {
           time,
           click: this.#click.click + 0.667,
@@ -125,7 +137,9 @@ export class VM {
         next += interval
       }
 
-      if (next >= start && next < end) {
+      let nextʼ = Math.round(1000 * next) / 1000
+      if (nextʼ >= startʼ && nextʼ < endʼ) {
+        // console.log('-- eighth triples(1)', this.#click.click + 0.333)
         return {
           time,
           click: this.#click.click + 0.333,
@@ -144,20 +158,14 @@ export class VM {
     const klick = (() => {
       let k = ((click - 1) * divisions) / pulse
 
-      k = k.toFixed(3)
-      k = parseFloat(k)
-
-      return k
+      return +k.toFixed(3)
     })()
 
-    const _q = Math.trunc(klick)
+    // const q = Math.trunc(klick)
     const r = (() => {
       let k = klick % 1
 
-      k = k.toFixed(3)
-      k = parseFloat(k)
-
-      return k
+      return +k.toFixed(3)
     })()
 
     let measure = this.#click.measure === 0 ? 1 : this.#click.measure
@@ -177,6 +185,8 @@ export class VM {
 
     this.#click.measure = measure
     this.#click.beat = beat
+
+    // console.log('>>', { click }, { measure }, beat + r)
 
     return {
       measure: measure,
@@ -336,13 +346,11 @@ export class VM {
 
     switch (op.op) {
       case OPCODES.STOP:
-        // console.log('>>>> STOP')
         this.#state.stopped = true
         this.#push(ops, { opcode: OPCODES.STOP })
         break
 
       case OPCODES.TICK:
-        // console.log('>>>> TICK', this.#state.stopped)
         if (!this.#state.stopped) {
           this.#push(ops, { opcode: OPCODES.PLAY, sample: 'tick' })
         }

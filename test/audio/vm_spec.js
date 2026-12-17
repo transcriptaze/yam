@@ -1403,7 +1403,7 @@ describe('tests VM.click with 6:8 time', function () {
     run(vm, 40, { beats: 6, divisions: 8 }, tests)
   })
 
-  it('(debug) 6:8 time, dotted quarter @40BPM, main beats only', function () {
+  it('6:8 time, dotted quarter @40BPM, scripted beats', function () {
     const context = {
       subdivisions: SUBDIVISIONS.DOTTED_QUARTERS,
       ding: true,
@@ -1441,6 +1441,174 @@ describe('tests VM.click with 6:8 time', function () {
     })
 
     run(vm, 40, { beats: 6, divisions: 8 }, tests)
+  })
+
+  // NTS: tick = floor((beat-1)*(4/divisions)*(60000/BPM)/(128*1000/FS))
+  //      time = tick*(128*1000/FS)
+  it.only('6:8 time, quarter notes @40BPM, default', function () {
+    const context = {
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
+    }
+
+    // prettier-ignore
+    const tests = [
+      { tick:    0, time:    0.0000, click: 1,   context, expected: { measure: 1, beat: 1, ops: [{ opcode:OPCODES.PLAY, sample:'tick' }] }},
+      { tick:  258, time:  748.8435, click: 1.5, context, expected: { measure: 1, beat: 2, ops: [] }},
+      { tick:  516, time: 1497.6871, click: 2,   context, expected: { measure: 1, beat: 3, ops: [{ opcode:OPCODES.PLAY, sample:'tock' }] }},
+      { tick:  775, time: 2249.4331, click: 2.5, context, expected: { measure: 1, beat: 4, ops: [] }},
+      { tick: 1033, time: 2998.2766, click: 3,   context, expected: { measure: 1, beat: 5, ops: [{ opcode:OPCODES.PLAY, sample:'tock' }] }},
+      { tick: 1291, time: 3747.1202, click: 3.5, context, expected: { measure: 1, beat: 6, ops: [] }},
+      { tick: 1550, time: 4498.8662, click: 4,   context, expected: { measure: 2, beat: 1, ops: [{ opcode:OPCODES.PLAY, sample:'tick' }] }},
+      { tick: 1808, time: 5247.7098, click: 4.5, context, expected: { measure: 2, beat: 2, ops: [] }},
+      { tick: 2067, time: 5999.4558, click: 5,   context, expected: { measure: 2, beat: 3, ops: [{ opcode:OPCODES.PLAY, sample:'tock' }] }},
+      { tick: 2325, time: 6748.2993, click: 5.5, context, expected: { measure: 2, beat: 4, ops: [] }},
+      { tick: 2583, time: 7497.1429, click: 6,   context, expected: { measure: 2, beat: 5, ops: [{ opcode:OPCODES.PLAY, sample:'tock' }] }},
+      { tick: 2842, time: 8248.8889, click: 6.5, context, expected: { measure: 2, beat: 6, ops: [] }},
+    ]
+
+    // prettier-ignore
+    const vm = new VM(FS, {
+      script: [],
+
+      default: [
+        { at: { measure: '*', beat: 1 }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    })
+
+    run(vm, 40, { beats: 6, divisions: 8 }, tests)
+  })
+
+  it('6:8 time, quarter notes @40BPM (extended/debug)', function () {
+    const fs = 44100
+    const BPM = 40
+    const beats = 6
+    const divisions = 8
+
+    const context = {
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
+    }
+
+    // Math.floor((((measure - 1) * beats + (beat - 1)) * (4 / divisions) * (60000 / BPM)) / ((128 * 1000) / fs))
+    const TICK = ({ measure, beat }) => {
+      const index = BigInt((measure - 1) * beats + (beat - 1))
+      const numerator = index * 4n * 60n * BigInt(fs)
+      const denominator = BigInt(divisions) * BigInt(BPM) * 128n
+
+      return Number(numerator / denominator)
+    }
+
+    const tests = []
+
+    let click = 1
+    for (let measure = 1; measure <= 32; measure++) {
+      for (let beat = 1; beat <= 6; beat++) {
+        const tick = TICK({ measure, beat })
+        const time = (tick * 128 * 1000) / fs
+
+        if (beat === 1) {
+          tests.push({
+            tick,
+            time: +time.toFixed(4),
+            click,
+            context,
+            expected: { measure, beat, ops: [{ opcode: OPCODES.PLAY, sample: 'tick' }] },
+          })
+        } else if (beat === 3 || beat === 5) {
+          tests.push({
+            tick,
+            time: +time.toFixed(4),
+            click,
+            context,
+            expected: { measure, beat, ops: [{ opcode: OPCODES.PLAY, sample: 'tock' }] },
+          })
+        } else {
+          tests.push({ tick, time: +time.toFixed(4), click, context, expected: { measure, beat, ops: [] } })
+        }
+
+        click += 0.5
+      }
+    }
+
+    // prettier-ignore
+    const vm = new VM(fs, {
+      script: [],
+
+      default: [
+        { at: { measure: '*', beat: 1 }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    })
+
+    run(vm, 40, { beats: 6, divisions: 8 }, tests)
+  })
+
+  // Tests floating point edge case
+  // half {next: 1999.9999999999998} {start: 1997.3333333333333} {end: 2000}
+  //
+  // NTS and is no use to man or beast because browser Javascript behaves differently to NodeJS
+  it.only('6:8 time, quarter notes - 48kHz,90BPM (floating point edge cases)', function () {
+    const fs = 48000
+    const BPM = 90
+    const beats = 6
+    const divisions = 8
+
+    const context = {
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
+    }
+
+    // Math.floor((((measure - 1) * beats + (beat - 1)) * (4 / divisions) * (60000 / BPM)) / ((128 * 1000) / fs))
+    const TICK = ({ measure, beat }) => {
+      const index = BigInt((measure - 1) * beats + (beat - 1))
+      const numerator = index * 4n * 60n * BigInt(fs)
+      const denominator = BigInt(divisions) * BigInt(BPM) * 128n
+
+      return Number(numerator / denominator)
+    }
+
+    const tests = []
+
+    let click = 1
+    for (let measure = 1; measure < 4; measure++) {
+      for (let beat = 1; beat <= 6; beat++) {
+        const tick = TICK({ measure, beat })
+        const time = (tick * 128 * 1000) / fs
+
+        if (beat === 1) {
+          tests.push({
+            tick,
+            time: +time.toFixed(4),
+            click,
+            context,
+            expected: { measure, beat, ops: [{ opcode: OPCODES.PLAY, sample: 'tick' }] },
+          })
+        } else if (beat === 3 || beat === 5) {
+          tests.push({
+            tick,
+            time: +time.toFixed(4),
+            click,
+            context,
+            expected: { measure, beat, ops: [{ opcode: OPCODES.PLAY, sample: 'tock' }] },
+          })
+        } else {
+          tests.push({ tick, time: +time.toFixed(4), click, context, expected: { measure, beat, ops: [] } })
+        }
+
+        click += 0.5
+      }
+    }
+
+    // prettier-ignore
+    const vm = new VM(fs, {
+      script: [],
+
+      default: [
+        { at: { measure: '*', beat: 1 }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    })
+
+    run(vm, BPM, { beats: 6, divisions: 8 }, tests)
   })
 })
 
@@ -1934,7 +2102,7 @@ function run(vm, bpm, timeSignature, tests) {
     const subdivisions = test.context.subdivisions
 
     while (tick < test.tick) {
-      vm.tick(bpm, BUFFERSIZE, subdivisions)
+      vm.tick(bpm, BUFFERSIZE, timeSignature, subdivisions)
       tick++
     }
 

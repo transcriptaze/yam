@@ -22,15 +22,7 @@
          - [ ] compiler/linker - set first section time signature, pulse etc if multiple 
 
     - [x] changing time signature while playing track does not change clicks
-    - [ ] 6:8 + quarter notes: weird skipped beats
-```
-       vm.js:175 >> {click: 3} {measure: 1} 5
-       vm.js:175 >> {click: 3.333} {measure: 1} 5.666
-       vm.js:175 >> {click: 3.5} {measure: 1} 6
-       vm.js:175 >> {click: 3.667} {measure: 1} 6.334
-****** vm.js:175 >> {click: 3.5} {measure: 2} 1
-       vm.js:175 >> {click: 4} {measure: 2} 2
-```
+    - [x] 6:8 + quarter notes: weird skipped beats
 
     - [ ] vm unit test for measure:'*', beat:'*'
 

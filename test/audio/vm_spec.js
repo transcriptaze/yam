@@ -1445,7 +1445,7 @@ describe('tests VM.click with 6:8 time', function () {
 
   // NTS: tick = floor((beat-1)*(4/divisions)*(60000/BPM)/(128*1000/FS))
   //      time = tick*(128*1000/FS)
-  it.only('6:8 time, quarter notes @40BPM, default', function () {
+  it('6:8 time, quarter notes @40BPM, default', function () {
     const context = {
       subdivisions: SUBDIVISIONS.QUARTER_NOTES,
     }
@@ -1547,7 +1547,7 @@ describe('tests VM.click with 6:8 time', function () {
   // half {next: 1999.9999999999998} {start: 1997.3333333333333} {end: 2000}
   //
   // NTS and is no use to man or beast because browser Javascript behaves differently to NodeJS
-  it.only('6:8 time, quarter notes - 48kHz,90BPM (floating point edge cases)', function () {
+  it('6:8 time, quarter notes - 48kHz,90BPM (floating point edge cases)', function () {
     const fs = 48000
     const BPM = 90
     const beats = 6

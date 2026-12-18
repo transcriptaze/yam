@@ -71,14 +71,14 @@ export class VM {
       })()
 
       let next = this.#click.time < 0 ? 0.0 : this.#click.time + interval
-      while (next < start) {
+      let nextʼ = Math.round(1000 * next) / 1000
+      while (nextʼ < startʼ) {
         next += interval
+        nextʼ = Math.round(1000 * next) / 1000
       }
 
-      let nextʼ = Math.round(1000 * next) / 1000
       if (nextʼ >= startʼ && nextʼ < endʼ) {
         // console.log('-- whole', { next }, { start }, { end }, this.#click.click + 1)
-
         this.#click.time = next
         this.#click.click += 1
 
@@ -94,15 +94,13 @@ export class VM {
       const interval = 60000 / BPM / 2 // ms
 
       let next = this.#click.time < 0 ? 0.0 : this.#click.time + interval
-      while (next < start) {
+      let nextʼ = Math.round(1000 * next) / 1000
+      while (nextʼ < startʼ) {
         next += interval
+        nextʼ = Math.round(1000 * next) / 1000
       }
 
-      let nextʼ = Math.round(1000 * next) / 1000
       if (nextʼ >= startʼ && nextʼ < endʼ) {
-        // console.log('-- half', { next }, { start }, { end }, this.#click.click + 0.5)
-        // console.log('== half', { dt }, { interval })
-
         return {
           time,
           click: this.#click.click + 0.5,
@@ -115,13 +113,13 @@ export class VM {
       const interval = (2 * 60000) / BPM / 3 // ms
 
       let next = this.#click.time < 0 ? 0.0 : this.#click.time + interval
-      while (next < start) {
+      let nextʼ = Math.round(1000 * next) / 1000
+      while (nextʼ < startʼ) {
         next += interval
+        nextʼ = Math.round(1000 * next) / 1000
       }
 
-      let nextʼ = Math.round(1000 * next) / 1000
       if (nextʼ >= startʼ && nextʼ < endʼ) {
-        // console.log('-- eighth triples(2)', this.#click.click + 0.667)
         return {
           time,
           click: this.#click.click + 0.667,
@@ -133,13 +131,13 @@ export class VM {
       const interval = 60000 / BPM / 3 // ms
 
       let next = this.#click.time < 0 ? 0.0 : this.#click.time + interval
-      while (next < start) {
+      let nextʼ = Math.round(1000 * next) / 1000
+      while (nextʼ < startʼ) {
         next += interval
+        nextʼ = Math.round(1000 * next) / 1000
       }
 
-      let nextʼ = Math.round(1000 * next) / 1000
       if (nextʼ >= startʼ && nextʼ < endʼ) {
-        // console.log('-- eighth triples(1)', this.#click.click + 0.333)
         return {
           time,
           click: this.#click.click + 0.333,

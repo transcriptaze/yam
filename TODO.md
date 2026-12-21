@@ -4,7 +4,10 @@
 
 - [x] Fade out on stop **much** more gently
 - [ ] No count-in on switching tracks while playing
-- [ ] VM: use fixed bufferSize (cf. renderSizeHint)
+- [x] VM: use fixed bufferSize (cf. renderSizeHint)
+    - https://chrome-platform-showcase.com/v151/webaudio-configurable-render-quantum/audio-worklet-quantum
+    - https://chrome-platform-showcase.com/v145/webaudio-configurable-render-quantum/render-size-explorer
+    - https://dev.classmethod.jp/en/articles/chrome-153-webaudio-render-size-hint-latency
 
 - [ ] Fix default 6:8 time
     - [x] compiler: generate clicks
@@ -23,7 +26,6 @@
 
     - [x] changing time signature while playing track does not change clicks
     - [x] 6:8 + quarter notes: weird skipped beats
-
     - [ ] vm unit test for measure:'*', beat:'*'
 
 - [ ] Set pads from track/script (cf. https://github.com/transcriptaze/yam/issues/64)
@@ -57,6 +59,7 @@
             - click(0)
 
 - [ ] Rework clock as VM (cf. https://github.com/transcriptaze/yam/issues/46)
+    - [ ] offline worklet
     - [ ] node/worklet
         - [ ] revert to raw track i.e not datastore track
         - [ ] rework FSM

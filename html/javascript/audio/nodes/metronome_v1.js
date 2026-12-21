@@ -24,6 +24,9 @@ export class MetronomeV1 extends AudioWorkletNode {
       numberOfInputs: 0,
       numberOfOutputs: 1,
       outputChannelCount: [2],
+      processorOptions: {
+        blockSize: ctx.renderQuantumSize ?? 128,
+      },
     })
 
     this.subscribers = subscribers
@@ -32,8 +35,6 @@ export class MetronomeV1 extends AudioWorkletNode {
     // ... initialise worklet
     this.port.postMessage({
       message: 'initialise',
-
-      blockSize: ctx.renderQuantumSize || 128,
 
       tick: sample(tick),
       tock: sample(tock),

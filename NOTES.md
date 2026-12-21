@@ -6,6 +6,12 @@
     - https://github.com/WebAudio/web-audio-api/issues/1503
     - https://github.com/emscripten-core/emscripten/pull/22681
 3. [Profiling real-time audio workloads in Firefox](https://blog.paul.cx/post/profiling-firefox-real-time-media-workloads)
+4. renderSizeHint/renderQuantumSize
+    - https://chrome-platform-showcase.com/v151/webaudio-configurable-render-quantum/audio-worklet-quantum
+    - https://chrome-platform-showcase.com/v145/webaudio-configurable-render-quantum/render-size-explorer
+    - https://dev.classmethod.jp/en/articles/chrome-153-webaudio-render-size-hint-latency
+
+
 
 ## git
 1. https://24ways.org/2013/keeping-parts-of-your-codebase-private-on-github/

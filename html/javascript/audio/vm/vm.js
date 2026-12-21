@@ -11,6 +11,7 @@ const PULSE = new Map([
 
 export class VM {
   #fs = 44100
+  #blockSize = 128
   #script = []
   #default = []
 
@@ -31,8 +32,9 @@ export class VM {
     beat: 0,
   }
 
-  constructor(fs, script) {
+  constructor(fs, blockSize, script) {
     this.#fs = fs
+    this.#blockSize = blockSize
     this.#script = script?.script ?? []
     this.#default = script?.default ?? []
 
@@ -43,8 +45,8 @@ export class VM {
     this.#reset()
   }
 
-  tick(BPM, bufferSize, timeSignature = {}, subdivisions = SUBDIVISIONS.QUARTER_NOTES) {
-    const dt = (1000 * bufferSize) / this.#fs
+  tick(BPM, timeSignature = {}, subdivisions = SUBDIVISIONS.QUARTER_NOTES) {
+    const dt = (1000 * this.#blockSize) / this.#fs
     const { divisions = 4 } = timeSignature
 
     this.#time.tick++

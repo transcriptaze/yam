@@ -27,17 +27,17 @@ describe('tests VM.tick', function () {
     // ... setup
     const fs = 44100
     const bufferSize = 128
-    const vm = new VM(fs, {})
+    const vm = new VM(fs, bufferSize, {})
 
     // ... run
     let tick = 0
     for (const test of tests) {
       while (tick < test.tick) {
-        vm.tick(BPM, bufferSize)
+        vm.tick(BPM)
         tick++
       }
 
-      const { time } = vm.tick(BPM, bufferSize)
+      const { time } = vm.tick(BPM)
       tick++
 
       expect(time * 1000).to.be.approximately(test.time, 0.0001)
@@ -63,17 +63,17 @@ describe('tests VM.tick', function () {
     // ... setup
     const fs = 48000
     const bufferSize = 128
-    const vm = new VM(fs, {})
+    const vm = new VM(fs, bufferSize, {})
 
     // ... run
     let tick = 0
     for (const test of tests) {
       while (tick < test.tick) {
-        vm.tick(BPM, bufferSize)
+        vm.tick(BPM)
         tick++
       }
 
-      const { time } = vm.tick(BPM, bufferSize)
+      const { time } = vm.tick(BPM)
       tick++
 
       expect(time * 1000).to.be.approximately(test.time, 0.0001)
@@ -99,17 +99,17 @@ describe('tests VM.tick', function () {
     // ... setup
     const fs = 48000
     const bufferSize = 64
-    const vm = new VM(fs, {})
+    const vm = new VM(fs, bufferSize, {})
 
     // ... run
     let tick = 0
     for (const test of tests) {
       while (tick < test.tick) {
-        vm.tick(BPM, bufferSize)
+        vm.tick(BPM)
         tick++
       }
 
-      const { time } = vm.tick(BPM, bufferSize)
+      const { time } = vm.tick(BPM)
       tick++
 
       expect(time * 1000).to.be.approximately(test.time, 0.0001)
@@ -135,17 +135,17 @@ describe('tests VM.tick', function () {
     // ... setup
     const fs = 48000
     const bufferSize = 256
-    const vm = new VM(fs, {})
+    const vm = new VM(fs, bufferSize, {})
 
     // ... run
     let tick = 0
     for (const test of tests) {
       while (tick < test.tick) {
-        vm.tick(BPM, bufferSize)
+        vm.tick(BPM)
         tick++
       }
 
-      const { time } = vm.tick(BPM, bufferSize)
+      const { time } = vm.tick(BPM)
       tick++
 
       expect(time * 1000).to.be.approximately(test.time, 0.0001)
@@ -191,7 +191,7 @@ describe('tests VM.tick', function () {
       { tick: 1034, bpm: 40, time: 3001.1791 },
     ]
 
-    cluck(new VM(FS, {}), tests)
+    cluck(new VM(FS, BUFFERSIZE, {}), tests)
   })
 
   it('click 120BPM', function () {
@@ -217,7 +217,7 @@ describe('tests VM.tick', function () {
       { tick: 345, bpm: 120, time: 1001.3605 },
     ]
 
-    cluck(new VM(FS, {}), tests)
+    cluck(new VM(FS, BUFFERSIZE, {}), tests)
   })
 
   it('click 200BPM', function () {
@@ -243,7 +243,7 @@ describe('tests VM.tick', function () {
       { tick: 207, bpm: 200, time: 600.8163 },
     ]
 
-    cluck(new VM(FS, {}), tests)
+    cluck(new VM(FS, BUFFERSIZE, {}), tests)
   })
 
   it('click 120BPM -> 40BPM, on the beat', function () {
@@ -281,7 +281,7 @@ describe('tests VM.tick', function () {
       { tick: 1206, bpm:  40, time: 3500.4082 },
     ]
 
-    cluck(new VM(FS, {}), tests)
+    cluck(new VM(FS, BUFFERSIZE, {}), tests)
   })
 
   it('click 120BPM -> 40BPM, on the half-beat', function () {
@@ -319,7 +319,7 @@ describe('tests VM.tick', function () {
       { tick: 1206, bpm:  40, time: 3500.4082 },
     ]
 
-    cluck(new VM(FS, {}), tests)
+    cluck(new VM(FS, BUFFERSIZE, {}), tests)
   })
 
   it('click 120BPM -> 200BPM, on the beat', function () {
@@ -357,7 +357,7 @@ describe('tests VM.tick', function () {
       { tick: 483, bpm: 200, time: 1401.9048 },
     ]
 
-    cluck(new VM(FS, {}), tests)
+    cluck(new VM(FS, BUFFERSIZE, {}), tests)
   })
 
   it('click 120BPM -> 200BPM, on the half-beat', function () {
@@ -391,18 +391,18 @@ describe('tests VM.tick', function () {
       { tick: 379, bpm: 200, time: 1100.0454 },
     ]
 
-    cluck(new VM(FS, {}), tests)
+    cluck(new VM(FS, BUFFERSIZE, {}), tests)
   })
 
   const cluck = (vm, tests) => {
     let tick = 0
     for (const test of tests) {
       while (tick < test.tick) {
-        vm.tick(test.bpm, BUFFERSIZE)
+        vm.tick(test.bpm)
         tick++
       }
 
-      const { time, click } = vm.tick(test.bpm, BUFFERSIZE)
+      const { time, click } = vm.tick(test.bpm)
       tick++
 
       expect(time * 1000).to.be.approximately(test.time, 0.0001)
@@ -436,7 +436,7 @@ describe('tests VM.click, quarter notes', function () {
 
     // ... setup
     const timeSignature = { beats: 2, divisions: 4 }
-    const vm = new VM(FS, {})
+    const vm = new VM(FS, BUFFERSIZE, {})
 
     // ... run
     for (const test of tests) {
@@ -471,7 +471,7 @@ describe('tests VM.click, quarter notes', function () {
 
     // ... setup
     const timeSignature = { beats: 3, divisions: 4 }
-    const vm = new VM(FS, {})
+    const vm = new VM(FS, BUFFERSIZE, {})
 
     // ... run
     for (const test of tests) {
@@ -505,7 +505,7 @@ describe('tests VM.click, quarter notes', function () {
     ]
 
     // ... setup
-    const vm = new VM(FS, {})
+    const vm = new VM(FS, BUFFERSIZE, {})
     const timeSignature = { beats: 4, divisions: 4 }
     const subdivisions = SUBDIVISIONS.QUARTER_NOTES
 
@@ -541,7 +541,7 @@ describe('tests VM.click, quarter notes', function () {
     ]
 
     // ... setup
-    const vm = new VM(FS, {})
+    const vm = new VM(FS, BUFFERSIZE, {})
 
     // ... run
     for (const test of tests) {
@@ -575,7 +575,7 @@ describe('tests VM.click, quarter notes', function () {
     ]
 
     // ... setup
-    const vm = new VM(FS, {})
+    const vm = new VM(FS, BUFFERSIZE, {})
 
     // ... run
     for (const test of tests) {
@@ -609,7 +609,7 @@ describe('tests VM.click, quarter notes', function () {
     ]
 
     // ... setup
-    const vm = new VM(FS, {})
+    const vm = new VM(FS, BUFFERSIZE, {})
 
     // ... run
     for (const test of tests) {
@@ -643,7 +643,7 @@ describe('tests VM.click, quarter notes', function () {
     ]
 
     // ... setup
-    const vm = new VM(FS, {})
+    const vm = new VM(FS, BUFFERSIZE, {})
 
     // ... run
     for (const test of tests) {
@@ -677,7 +677,7 @@ describe('tests VM.click, quarter notes', function () {
     ]
 
     // ... setup
-    const vm = new VM(FS, {})
+    const vm = new VM(FS, BUFFERSIZE, {})
 
     // ... run
     for (const test of tests) {
@@ -712,7 +712,7 @@ describe('tests VM.click, quarter notes', function () {
     ]
 
     // ... setup
-    const vm = new VM(FS, {})
+    const vm = new VM(FS, BUFFERSIZE, {})
 
     // ... run
     for (const test of tests) {
@@ -747,7 +747,7 @@ describe('tests VM.click, quarter notes', function () {
     ]
 
     // ... setup
-    const vm = new VM(FS, {})
+    const vm = new VM(FS, BUFFERSIZE, {})
 
     // ... run
     for (const test of tests) {
@@ -786,7 +786,7 @@ describe('tests VM.exec', function () {
     const subdivisions = SUBDIVISIONS.QUARTER_NOTES
 
     // prettier-ignore
-    const vm = new VM(FS, {
+    const vm = new VM(FS, BUFFERSIZE, {
       script: [
         { at: { measure: 1, beat: 1   }, op: OPCODES.TICK },
         { at: { measure: 1, beat: 2   }, op: OPCODES.TOCK },
@@ -833,7 +833,7 @@ describe('tests VM.exec', function () {
     const subdivisions = SUBDIVISIONS.QUARTER_NOTES
 
     // prettier-ignore
-    const vm = new VM(FS, {
+    const vm = new VM(FS, BUFFERSIZE, {
       script: [],
 
       default: [
@@ -877,7 +877,7 @@ describe('tests VM.exec', function () {
     const subdivisions = SUBDIVISIONS.EIGHTH_DOUBLETS
 
     // prettier-ignore
-    const vm = new VM(FS, {
+    const vm = new VM(FS, BUFFERSIZE, {
       script: [],
 
       default: [
@@ -920,7 +920,7 @@ describe('tests VM.exec', function () {
     const timeSignature = { beats: 4, divisions: 4 }
 
     // prettier-ignore
-    const vm = new VM(FS, {
+    const vm = new VM(FS, BUFFERSIZE, {
       script: [],
       default: [
         { at: { measure: '*', beat: 1     }, op: OPCODES.TICK },
@@ -963,7 +963,7 @@ describe('tests VM.exec', function () {
     const timeSignature = { beats: 4, divisions: 4 }
 
     // prettier-ignore
-    const vm = new VM(FS, {
+    const vm = new VM(FS, BUFFERSIZE, {
       script: [],
       default: [
         { at: { measure: '*', beat: 1     }, op: OPCODES.TICK },
@@ -1018,7 +1018,7 @@ describe('tests VM.exec', function () {
       ],
     }
 
-    const vm = new VM(FS, script)
+    const vm = new VM(FS, BUFFERSIZE, script)
 
     // ... run
     for (const test of tests) {
@@ -1059,7 +1059,7 @@ describe('4:4 time', function () {
     ]
 
     // prettier-ignore
-    const vm = new VM(FS, {
+    const vm = new VM(FS, BUFFERSIZE, {
       script: [
       ],
 
@@ -1101,7 +1101,7 @@ describe('4:4 time', function () {
     ]
 
     // prettier-ignore
-    const vm = new VM(FS, {
+    const vm = new VM(FS, BUFFERSIZE, {
       script: [
       ],
 
@@ -1143,7 +1143,7 @@ describe('4:4 time', function () {
     ]
 
     // prettier-ignore
-    const vm = new VM(FS, {
+    const vm = new VM(FS, BUFFERSIZE, {
       script: [
         { at: { measure: 1,   beat: '*' }, op: OPCODES.STICKS },
       ],
@@ -1186,7 +1186,7 @@ describe('2:2 time', function () {
     ]
 
     // prettier-ignore
-    const vm = new VM(FS, {
+    const vm = new VM(FS, BUFFERSIZE, {
       script: [],
 
       default: [
@@ -1225,7 +1225,7 @@ describe('2:2 time', function () {
     ]
 
     // prettier-ignore
-    const vm = new VM(FS, {
+    const vm = new VM(FS, BUFFERSIZE, {
       script: [],
 
       default: [
@@ -1274,7 +1274,7 @@ describe('tests VM.click with 6:8 time', function () {
     ]
 
     // prettier-ignore
-    const vm = new VM(FS, {
+    const vm = new VM(FS, BUFFERSIZE, {
       script: [],
 
       default: [
@@ -1315,7 +1315,7 @@ describe('tests VM.click with 6:8 time', function () {
     ]
 
     // prettier-ignore
-    const vm = new VM(FS, {
+    const vm = new VM(FS, BUFFERSIZE, {
       script: [
       ],
 
@@ -1355,7 +1355,7 @@ describe('tests VM.click with 6:8 time', function () {
     ]
 
     // prettier-ignore
-    const vm = new VM(FS, {
+    const vm = new VM(FS, BUFFERSIZE, {
       script: [],
 
       default: [
@@ -1391,7 +1391,7 @@ describe('tests VM.click with 6:8 time', function () {
     ]
 
     // prettier-ignore
-    const vm = new VM(FS, {
+    const vm = new VM(FS, BUFFERSIZE, {
       script: [],
 
       default: [
@@ -1427,7 +1427,7 @@ describe('tests VM.click with 6:8 time', function () {
     ]
 
     // prettier-ignore
-    const vm = new VM(FS, {
+    const vm = new VM(FS, BUFFERSIZE, {
       script: [],
 
       default: [
@@ -1467,7 +1467,7 @@ describe('tests VM.click with 6:8 time', function () {
     ]
 
     // prettier-ignore
-    const vm = new VM(FS, {
+    const vm = new VM(FS, BUFFERSIZE, {
       script: [],
 
       default: [
@@ -1531,7 +1531,7 @@ describe('tests VM.click with 6:8 time', function () {
     }
 
     // prettier-ignore
-    const vm = new VM(fs, {
+    const vm = new VM(fs, BUFFERSIZE, {
       script: [],
 
       default: [
@@ -1599,7 +1599,7 @@ describe('tests VM.click with 6:8 time', function () {
     }
 
     // prettier-ignore
-    const vm = new VM(fs, {
+    const vm = new VM(fs, BUFFERSIZE, {
       script: [],
 
       default: [
@@ -1643,7 +1643,7 @@ describe('dings', function () {
     ]
 
     // prettier-ignore
-    const vm = new VM(FS, {
+    const vm = new VM(FS, BUFFERSIZE, {
       script: [
         { at: { measure: 2,   beat: 4   }, op: OPCODES.DING },
       ],
@@ -1687,7 +1687,7 @@ describe('dings', function () {
     ]
 
     // prettier-ignore
-    const vm = new VM(FS, {
+    const vm = new VM(FS, BUFFERSIZE, {
       script: [
         { at: { measure: 2,   beat: 1.5 }, op: OPCODES.DING },
       ],
@@ -1736,7 +1736,7 @@ describe('dings', function () {
     ]
 
     // prettier-ignore
-    const vm = new VM(FS, {
+    const vm = new VM(FS, BUFFERSIZE, {
       script: [
         { at: { measure: 1,   beat: 3   }, op: OPCODES.DING },
         { at: { measure: 2,   beat: 4   }, op: OPCODES.DING },
@@ -1786,7 +1786,7 @@ describe('dings', function () {
     ]
 
     // prettier-ignore
-    const vm = new VM(FS, {
+    const vm = new VM(FS, BUFFERSIZE, {
       script: [
         { at: { measure: 1,   beat: 2.5 }, op: OPCODES.DING },
         { at: { measure: 2,   beat: 2.5 }, op: OPCODES.DING },
@@ -1832,7 +1832,7 @@ describe('tempo/time-signature/subdivisions', function () {
     ]
 
     // prettier-ignore
-    const vm = new VM(FS, {
+    const vm = new VM(FS, BUFFERSIZE, {
       script: [
         { at: { measure: 2,   beat: 1   }, op: OPCODES.TEMPO, tempo: 80 },
       ],
@@ -1875,7 +1875,7 @@ describe('tempo/time-signature/subdivisions', function () {
     ]
 
     // prettier-ignore
-    const vm = new VM(FS, {
+    const vm = new VM(FS, BUFFERSIZE, {
       script: [
         { at: { measure: 2,   beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:3, divisions:4 } },
       ],
@@ -1918,7 +1918,7 @@ describe('tempo/time-signature/subdivisions', function () {
     ]
 
     // prettier-ignore
-    const vm = new VM(FS, {
+    const vm = new VM(FS, BUFFERSIZE, {
       script: [
         { at: { measure: 2,   beat: 1   }, op: OPCODES.SUBDIVISIONS, subdivisions: SUBDIVISIONS.EIGHTH_DOUBLETS },
       ],
@@ -1963,7 +1963,7 @@ describe('clicks', function () {
     ]
 
     // prettier-ignore
-    const vm = new VM(FS, {
+    const vm = new VM(FS, BUFFERSIZE, {
       script: [
         { at: { measure: 5, beat: 1   }, op: OPCODES.STOP },
 
@@ -2014,7 +2014,7 @@ describe('clicks', function () {
     ]
 
     // prettier-ignore
-    const vm = new VM(FS, {
+    const vm = new VM(FS, BUFFERSIZE, {
       script: [
         { at: { measure: 5, beat: 1   }, op: OPCODES.STOP },
 
@@ -2077,7 +2077,7 @@ describe('measure ranges', function () {
     ]
 
     // prettier-ignore
-    const vm = new VM(FS, {
+    const vm = new VM(FS, BUFFERSIZE, {
       script: [
         { at: { measure: [2, 5], beat: 1   }, op: OPCODES.TICK },
         { at: { measure: [2, 5], beat: 4   }, op: OPCODES.TOCK },
@@ -2102,11 +2102,11 @@ function run(vm, bpm, timeSignature, tests) {
     const subdivisions = test.context.subdivisions
 
     while (tick < test.tick) {
-      vm.tick(bpm, BUFFERSIZE, timeSignature, subdivisions)
+      vm.tick(bpm, timeSignature, subdivisions)
       tick++
     }
 
-    const { time, click } = vm.tick(bpm, BUFFERSIZE, timeSignature, subdivisions)
+    const { time, click } = vm.tick(bpm, timeSignature, subdivisions)
     const { measure, beat } = vm.click(click, timeSignature, subdivisions)
     const ops = vm.exec({ measure, beat }, timeSignature, test.context)
 

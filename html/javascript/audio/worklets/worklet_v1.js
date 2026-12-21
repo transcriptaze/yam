@@ -10,6 +10,7 @@ let DEBUG = false
 
 export class Metronome2 extends AudioWorkletProcessor {
   #time = 0
+  #blockSize = 128
   #FSM = new FSM.FSM()
 
   #script = {
@@ -19,7 +20,7 @@ export class Metronome2 extends AudioWorkletProcessor {
     script: [],
   }
 
-  #vm = new VM(sampleRate, {})
+  #vm = new VM(sampleRate, 128, {})
   #tempo = null
   #timeSignature = null
   #subdivisions = null
@@ -46,6 +47,8 @@ export class Metronome2 extends AudioWorkletProcessor {
     if (options.numberOfOutputs > 0) {
       this.#cued = Array.from({ length: options.numberOfOutputs }, () => [])
     }
+
+    this.#blockSize = options?.processorOptions?.blockSize || 128
 
     this.port.onmessage = (event) => this.#onMessage(event)
   }
@@ -120,7 +123,7 @@ export class Metronome2 extends AudioWorkletProcessor {
 
   initialise(event) {
     // ... get block size
-    this.#level = new level.Level(sampleRate, event.data.blockSize || 128)
+    this.#level = new level.Level(sampleRate, this.#blockSize)
 
     // ... store samples
     const tick = event.data.tick
@@ -155,7 +158,7 @@ export class Metronome2 extends AudioWorkletProcessor {
       this.#tempo = null
       this.#timeSignature = null
       this.#subdivisions = null
-      this.#vm = new VM(sampleRate, this.#script)
+      this.#vm = new VM(sampleRate, this.#blockSize, this.#script)
 
       this.port.postMessage({
         message: 'ready',
@@ -220,7 +223,7 @@ export class Metronome2 extends AudioWorkletProcessor {
         this.#tempo = null
         this.#timeSignature = null
         this.#subdivisions = null
-        this.#vm = new VM(sampleRate, this.#script)
+        this.#vm = new VM(sampleRate, this.#blockSize, this.#script)
       }
     } else {
       this.#FSM.state = STATE.PAUSED // prevent autoplay if loops and loop enabled
@@ -263,8 +266,6 @@ export class Metronome2 extends AudioWorkletProcessor {
   }
 
   process(_inputs, outputs, parameters) {
-    const N = outputs?.[0]?.[0]?.length ?? 0
-
     // ... fade-in/fade-out
     if ((this.starting || this.playing) && this.#gain < 1) {
       this.#gain = this.#level.fadeIn()
@@ -273,7 +274,7 @@ export class Metronome2 extends AudioWorkletProcessor {
     }
 
     // ... internal clock
-    const dt = (N * 1000) / sampleRate
+    const dt = (this.#blockSize * 1000) / sampleRate
     const start = this.#time
     const end = start + dt
 
@@ -357,7 +358,7 @@ export class Metronome2 extends AudioWorkletProcessor {
 
     // ... play
     if (this.playing) {
-      const { _time, click } = this.#vm.tick(BPM, N, { beats, divisions }, subdivisions)
+      const { _time, click } = this.#vm.tick(BPM, { beats, divisions }, subdivisions)
 
       if (click != null) {
         const context = {

@@ -54,6 +54,8 @@ class Pads {
   #layout({ beats, divisions }, pulse) {
     if (divisions === 4 && pulse === 'eighth-doublet') {
       this.#eighthDoublets(beats)
+    } else if (divisions === 8 && pulse === 'quarter') {
+      this.#doubledEighths(beats)
     } else if ([3, 6, 9, 12].includes(beats) && divisions === 8 && pulse === 'dotted-quarter') {
       this.#dottedQuarter(beats)
     } else if (beats === 5 && divisions === 4 && pulse === 'quarter') {
@@ -76,6 +78,17 @@ class Pads {
     for (let i = 0; i < beats; i++) {
       pads.push({ pad: 'block', beat: `${i + 1}` })
       pads.push({ pad: 'diamond', beat: `${i + 1}.5` })
+    }
+
+    this.#widget.layout(pads)
+  }
+
+  #doubledEighths(beats) {
+    const pads = []
+
+    for (let i = 0; i < beats; i += 2) {
+      pads.push({ pad: 'block', beat: `${i + 1}` })
+      pads.push({ pad: 'diamond', beat: `${i + 2}` })
     }
 
     this.#widget.layout(pads)

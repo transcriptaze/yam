@@ -725,6 +725,13 @@ function defaultPads(timeSignature, pulse) {
     return Object.fromEntries(pads)
   }
 
+  // ... doubled eighths
+  if (divisions === 8 && pulse === 'quarter') {
+    const pads = [...Array(beats).keys()].map((v) => (v % 2 === 0 ? [[v + 1, 'block']] : [[v + 1, 'diamond']])).flat()
+
+    return Object.fromEntries(pads)
+  }
+
   // ... default to all blocks
   const pads = [...Array(beats).keys()].map((v) => {
     return [v + 1, 'block']

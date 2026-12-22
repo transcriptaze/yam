@@ -2047,6 +2047,34 @@ describe('pads', function () {
     expect(script).to.deep.equal(expected)
   })
 
+  it('track - default pads, 6:8, quarter', function () {
+    const track = {
+      UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
+      tempo: 120,
+      timeSignature: '6:8',
+      pulse: 'quarter',
+    }
+
+    // prettier-ignore
+    const expected = {
+      UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
+      tempo: 120,
+      timeSignature: { beats: 6, divisions: 8 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
+      delay: 0,
+      loops: Number.POSITIVE_INFINITY,
+      pads: {1:'block',2:'diamond',3:'block',4:'diamond', 5:'block', 6:'diamond'},
+      script: [
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    }
+
+    const script = compiler.compile(track)
+
+    expect(script).to.deep.equal(expected)
+  })
+
   it('track - default pads, 4:4, eighth doublets', function () {
     const track = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',

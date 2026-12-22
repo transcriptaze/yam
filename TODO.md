@@ -3,13 +3,11 @@
 ## In Progress
 
 - [x] Fade out on stop **much** more gently
-- [ ] No count-in on switching tracks while playing
-- [x] VM: use fixed bufferSize (cf. renderSizeHint)
-    - https://chrome-platform-showcase.com/v151/webaudio-configurable-render-quantum/audio-worklet-quantum
-    - https://chrome-platform-showcase.com/v145/webaudio-configurable-render-quantum/render-size-explorer
-    - https://dev.classmethod.jp/en/articles/chrome-153-webaudio-render-size-hint-latency
+- [x] VM: use fixed bufferSize (cf. renderSizeHint/renderQuantumSize)
+- [ ] Shuffle tracks on wake lock + shuffle time
+- [ ] -or- extend shuffle time
 
-- [ ] Fix default 6:8 time
+- [x] Fix default 6:8 time
     - [x] compiler: generate clicks
     - [x] linker: replace measure+ ranges with actual measure ranges
     - [x] linker: remove redundant trailing measure+ ranges
@@ -17,16 +15,9 @@
     - [x] linker: convert final measure+ range without STOP to [...,Inf] (and simplify VM)
     - [x] linker: remove redundant measure ranges
     - [x] _pads - sections_ **thunks** on the final beat
-    - [ ] clicks every eighth if 6:8, dotted quarters set from metronome
-         - [x] move initial BPM, time signature,subdivisions to compiler and set #parameters in worklet on load
-         - [x] move default track to engine/YAM
-         - [x] reset back to 90BPM, 6/8, dotted quarters clicks every eighth
-         - [x] script.defaults
-         - [ ] compiler/linker - set first section time signature, pulse etc if multiple 
-
+    - [x] clicks every eighth if 6:8, dotted quarters set from metronome
     - [x] changing time signature while playing track does not change clicks
     - [x] 6:8 + quarter notes: weird skipped beats
-    - [ ] vm unit test for measure:'*', beat:'*'
 
 - [ ] Set pads from track/script (cf. https://github.com/transcriptaze/yam/issues/64)
     - [x] rework as MVC
@@ -38,9 +29,9 @@
     - [x] linker: prune redundant pads
     - [x] serialize/deserialize pads
     - [x] pads::set pads({timeSignature, pulse, pads})
-    - [ ] get _default_ pads from util/pads()
-    - [ ] 6:8 + quarter notes displays 6 pads (should be 3 pads + diamonds)
-    - [ ] changing time signature while playing track does not change pads
+    - [x] 6:8 + quarter notes displays 6 pads (should be 3 pads + diamonds)
+    - [x] changing time signature while playing track does not change pads
+    - (?) commonalise _default_ pads
 
     - [ ] onStop
         - reverts to default track pads even if the timeSignature has changed
@@ -48,20 +39,14 @@
     - [ ] compile track
         - [x] track pads
         - [x] section pads
-        - [ ] subsection pads
-            - [ ] 'pop' previous pads
-        - [ ] // FIXME 4:4, dotted-quarter ???
-        - (?) script.onStart
-            - { measure: 0, beat: 1 }
-        - (?) script.onStop 
-            - { measure: Inf, beat: 1 }
-            - reset pads
-            - click(0)
+        - [ ] subsection pads: 'pop' previous pads
+
 
 - [ ] Rework clock as VM (cf. https://github.com/transcriptaze/yam/issues/46)
     - [ ] offline worklet
+
     - [ ] node/worklet
-        - [ ] revert to raw track i.e not datastore track
+        - [ ] revert to using raw track i.e not datastore track
         - [ ] rework FSM
             - restart: STOPPING doesn't seem to ever transition to STOPPED
         - [ ] remove old worklet

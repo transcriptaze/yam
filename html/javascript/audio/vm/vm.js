@@ -161,6 +161,7 @@ export class VM {
       return +k.toFixed(3)
     })()
 
+    // NTS: FOR FUTURE REFERENCE
     // const q = Math.trunc(klick)
     const r = (() => {
       let k = klick % 1
@@ -185,8 +186,6 @@ export class VM {
 
     this.#click.measure = measure
     this.#click.beat = beat
-
-    // console.log('>>', { click }, { measure }, beat + r)
 
     return {
       measure: measure,

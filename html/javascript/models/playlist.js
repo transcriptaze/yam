@@ -341,7 +341,7 @@ export class Playlist extends EventTarget {
     const random = this.#random.find((t) => t.UUID === item)
 
     if (random) {
-      const interval = Math.max(0, settings.randomise ?? 15)
+      const interval = Math.max(0, settings.randomise ?? 30)
       const dt = Math.max(0, Math.floor(Date.now() - (this.#randomised ?? 0)) / 60000)
 
       if (interval > 0 && dt > interval) {

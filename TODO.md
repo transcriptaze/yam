@@ -4,8 +4,9 @@
 
 - [x] Fade out on stop **much** more gently
 - [x] VM: use fixed bufferSize (cf. renderSizeHint/renderQuantumSize)
-- [x] Extend shuffle time
-- [ ] Shuffle tracks on wake lock + shuffle time
+- [x] Extend default shuffle time
+- [x] Shuffle tracks on visibility change + interval
+- [ ] Playlist shuffle option
 
 - [x] Fix default 6:8 time
     - [x] compiler: generate clicks

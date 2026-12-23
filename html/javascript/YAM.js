@@ -13,6 +13,7 @@ import { DEFAULT, EVENTS, INF } from './constants.js'
 const LOGTAG = 'YAM'
 let DEBUG = false
 let ERROR = null
+let lastSeen = Date.now()
 
 const widgets = {
   info: document.querySelector('yam-info'),
@@ -351,6 +352,19 @@ export function record() {
   }
 
   engine.record(button.classList.contains('armed'))
+}
+
+export function onVisibility(state) {
+  if (state === 'visible') {
+    const interval = Math.max(0, settings.randomise ?? 30)
+    const dt = Math.max(0, Math.floor(Date.now() - (lastSeen ?? 0)) / 60000)
+
+    if (interval > 0 && dt > interval) {
+      models.playlists.reshuffle()
+    }
+  }
+
+  lastSeen = Date.now()
 }
 
 export async function requestWakeLock() {

@@ -957,7 +957,8 @@
              requestWakeLock, 
              toggleWakeLock,
              toggleTheme,
-             toggleDebug } from './javascript/YAM.js'
+             toggleDebug,
+             onVisibility } from './javascript/YAM.js'
 
     const toolbar = {
       reset: document.querySelector('toolbar #reset'),
@@ -1017,6 +1018,10 @@
       } else {
          document.body.classList.remove('fullscreen')
       }
+    })
+
+    document.addEventListener('visibilitychange', (event) => {
+      onVisibility(document.visibilityState)
     })
 
     // Android Chrome: set viewport height in CSS variable because the viewport height for a

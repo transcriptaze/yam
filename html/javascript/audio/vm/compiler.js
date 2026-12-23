@@ -1,5 +1,4 @@
 import { DEFAULT } from '../../constants.js'
-import { parseTimeSignature } from '../../util.js'
 import { OPCODES, SUBDIVISIONS } from './constants.js'
 
 const PULSE = new Map([
@@ -12,6 +11,39 @@ const PULSE = new Map([
   ['dotted-half', SUBDIVISIONS.DOTTED_HALF_NOTES],
 ])
 
+function parseTimeSignature(v) {
+  if (`${v}` === 'common') {
+    return { beats: 4, divisions: 4 }
+  }
+
+  if (`${v}` === 'cut') {
+    return { beats: 2, divisions: 2 }
+  }
+
+  const matches = `${v}`.match(/([0-9]+):([0-9]+)/)
+
+  if (matches != null) {
+    const beats = parseInt(matches[1])
+    const divisions = parseInt(matches[2])
+
+    if (!Number.isNaN(beats) && !Number.isNaN(divisions) && beats >= 1 && beats <= 32 && [1, 2, 4, 8, 16, 32].includes(divisions)) {
+      return {
+        beats: beats,
+        divisions: divisions,
+      }
+    }
+  }
+
+  return {
+    beats: 4,
+    divisions: 4,
+  }
+}
+
+function parsePulse(v) {
+  return PULSE.get(`${v}`) ?? SUBDIVISIONS.QUARTER_NOTES
+}
+
 export function compile(v) {
   const track = transmogrify(v)
 
@@ -19,6 +51,9 @@ export function compile(v) {
   if (track == null) {
     return {
       UUID: DEFAULT.UUID,
+      tempo: 120,
+      timeSignature: { beats: 4, divisions: 4 },
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
       script: [
@@ -29,11 +64,18 @@ export function compile(v) {
   }
 
   // ... compile track
+
+  const { beats, divisions } = parseTimeSignature(track?.timeSignature ?? '4:4')
+  const pulse = parsePulse(track?.pulse ?? 'quarter')
+
   const script = {
     UUID: UUID(track),
     tempo: track.tempo,
+    timeSignature: { beats, divisions },
+    subdivisions: pulse,
     delay: delay(track),
     loops: loops(track),
+    pads: track.pads ?? defaultPads(track.timeSignature, track.pulse || 'quarter'),
     script: [],
   }
 
@@ -43,6 +85,7 @@ export function compile(v) {
   // ... stop
   stop(track).forEach((v) => {
     script.script.push({ at: { measure: v.measure, beat: v.beat }, op: OPCODES.STOP })
+    script.script.push({ at: { measure: v.measure, beat: v.beat }, op: OPCODES.PADS, pads: script.pads })
   })
 
   // ... dings
@@ -73,6 +116,11 @@ export function compile(v) {
   // ... subdivisions
   subdivisions(track).forEach(({ measure, beat, subdivisions }) => {
     script.script.push({ at: { measure, beat }, op: OPCODES.SUBDIVISIONS, subdivisions: subdivisions })
+  })
+
+  // ... pads
+  pads(track).forEach(({ measure, beat, pads }) => {
+    script.script.push({ at: { measure, beat }, op: OPCODES.PADS, pads: pads })
   })
 
   // ... clicks
@@ -427,6 +475,50 @@ function subdivisions(track) {
   return list
 }
 
+function pads(track) {
+  const sections = track?.sections ?? []
+  const list = []
+
+  let timeSignature = track.timeSignature ?? '4:4'
+  let pulse = track.pulse ?? 'quarter'
+  let bar = 1
+
+  for (const section of sections) {
+    if (section.pads) {
+      list.push({ measure: bar, beat: 1, pads: section.pads })
+    } else {
+      let regenerate = false
+
+      if (section.timeSignature && section.timeSignature != timeSignature) {
+        const { beats, divisions } = parseTimeSignature(section.timeSignature)
+
+        if (!isNaN(beats) && !isNaN(divisions)) {
+          timeSignature = section.timeSignature
+          regenerate = true
+        }
+      }
+
+      if (section.pulse && section.pulse != pulse) {
+        if (PULSE.has(section.pulse)) {
+          pulse = section.pulse
+          regenerate = true
+        }
+      }
+
+      if (regenerate) {
+        list.push({ measure: bar, beat: 1, pads: defaultPads(timeSignature, pulse) })
+      }
+    }
+
+    bar += section.measures ?? Number.POSITIVE_INFINITY
+    if (bar === Number.POSITIVE_INFINITY) {
+      break
+    }
+  }
+
+  return list
+}
+
 function clicks(track) {
   const list = []
 
@@ -458,6 +550,9 @@ function clicks(track) {
   const sections = track?.sections ?? []
 
   let measure = 1
+  let timeSignature = track?.timeSignature ?? '4:4'
+  let pulse = track?.pulse ?? SUBDIVISIONS.QUARTER_NOTES
+
   for (const section of sections) {
     if (['count-in', 'anacrusis'].includes(section.role)) {
       measure += section.measures ?? 1
@@ -517,6 +612,21 @@ function clicks(track) {
 
         list.push({ measure: '*', beat: '*', click: OPCODES.SKIP })
       }
+    } else if (
+      (section.timeSignature != null && section.timeSignature !== timeSignature) ||
+      (section.pulse != null && section.pulse != pulse)
+    ) {
+      timeSignature = section.timeSignature ?? timeSignature
+      pulse = section.pulse ?? pulse
+
+      if (timeSignature === '6:8' && pulse === 'dotted-quarter') {
+        list.push({ measure: `${measure}+`, beat: 1, click: OPCODES.TICK })
+        list.push({ measure: `${measure}+`, beat: 4, click: OPCODES.TOCK })
+        list.push({ measure: `${measure}+`, beat: '*', click: OPCODES.SKIP })
+      } else {
+        list.push({ measure: `${measure}+`, beat: 1, click: OPCODES.TICK })
+        list.push({ measure: `${measure}+`, beat: '*', click: OPCODES.TOCK })
+      }
     }
 
     measure += measures
@@ -542,6 +652,7 @@ function transmogrify(track) {
       pulse: section.pulse,
       clicks: section.clicks,
       dings: section.dings,
+      pads: section.pads,
       delay: section.delay,
     }
   }
@@ -560,6 +671,7 @@ function transmogrify(track) {
             pulse: subsection.pulse,
             clicks: subsection.clicks ?? section.clicks,
             dings: subsection.dings ?? section.dings,
+            pads: subsection.pads, // NTS: changes for subsection only
             delay: subsection.delay,
           }
         }
@@ -578,6 +690,52 @@ function transmogrify(track) {
     clicks: track.clicks,
     loops: track.loops,
     dings: track.dings,
+    pads: track.pads,
     sections: [...unroll(track)].flatMap((v) => f(v)),
   }
+}
+
+function defaultPads(timeSignature, pulse) {
+  const { beats, divisions } = parseTimeSignature(timeSignature)
+
+  // ... 6/8, dotted quarters
+  if ([3, 6, 9, 12].includes(beats) && divisions === 8 && pulse === 'dotted-quarter') {
+    const pads = [...Array(beats).keys()].map((v) => {
+      if ([1, 4].includes(v + 1)) {
+        return [v + 1, 'block']
+      } else {
+        return [v + 1, 'diamond']
+      }
+    })
+
+    return Object.fromEntries(pads)
+  }
+
+  // ... eighth doublets
+  if (divisions === 4 && pulse === 'eighth-doublet') {
+    const pads = [...Array(beats).keys()]
+      .map((v) => {
+        return [
+          [v + 1, 'block'],
+          [v + 1.5, 'diamond'],
+        ]
+      })
+      .flat()
+
+    return Object.fromEntries(pads)
+  }
+
+  // ... doubled eighths
+  if (divisions === 8 && pulse === 'quarter') {
+    const pads = [...Array(beats).keys()].map((v) => (v % 2 === 0 ? [[v + 1, 'block']] : [[v + 1, 'diamond']])).flat()
+
+    return Object.fromEntries(pads)
+  }
+
+  // ... default to all blocks
+  const pads = [...Array(beats).keys()].map((v) => {
+    return [v + 1, 'block']
+  })
+
+  return Object.fromEntries(pads)
 }

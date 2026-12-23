@@ -209,8 +209,11 @@ describe('legacy tracks', function () {
     const expected = {
       UUID: '5304dd6e-32ac-4e53-8a3b-7f246cb77820',
       tempo: 160,
+      timeSignature: {beats:4, divisions: 4},
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,      
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         // ... count-in
         { at: { measure: 1,   beat: 1 }, op: OPCODES.STICKS },
@@ -225,6 +228,7 @@ describe('legacy tracks', function () {
 
         // ... fermata
         { at: { measure: 75,  beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: {beats:5, divisions:4} },
+        { at: { measure: 75,  beat: 1   }, op: OPCODES.PADS,           pads: { 1:'block', 2:'block', 3:'block', 4:'block', 5:'block' }},
         { at: { measure: 75,  beat: 1   }, op: OPCODES.STICKS },
         { at: { measure: 75,  beat: 2   }, op: OPCODES.STICKS },
         { at: { measure: 75,  beat: 3   }, op: OPCODES.STICKS },
@@ -233,10 +237,12 @@ describe('legacy tracks', function () {
         { at: { measure: 75,  beat: '*' }, op: OPCODES.SKIP   },
 
         { at: { measure: 76,  beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: {beats:4, divisions:4} },
+        { at: { measure: 76,  beat: 1   }, op: OPCODES.PADS,           pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
 
         // ... outro
         { at: { measure: 166,  beat: 1   }, op: OPCODES.TEMPO, tempo: 80 },
         { at: { measure: 166,  beat: 1   }, op: OPCODES.SUBDIVISIONS, subdivisions: SUBDIVISIONS.EIGHTH_DOUBLETS },
+        { at: { measure: 166,  beat: 1   }, op: OPCODES.PADS,         pads: { 1:'block', 1.5:'diamond', 2:'block', 2.5:'diamond', 3:'block', 3.5:'diamond', 4:'block', 4.5:'diamond' }},
         { at: { measure: 166,  beat: 1   }, op: OPCODES.TICK },
         { at: { measure: 166,  beat: 2   }, op: OPCODES.STICKS },
         { at: { measure: 166,  beat: 3   }, op: OPCODES.STICKS },
@@ -246,6 +252,7 @@ describe('legacy tracks', function () {
 
         { at: { measure: 167,  beat: 1   }, op: OPCODES.TEMPO, tempo: 160 },
         { at: { measure: 167,  beat: 1   }, op: OPCODES.SUBDIVISIONS, subdivisions: SUBDIVISIONS.QUARTER_NOTES },
+        { at: { measure: 167,  beat: 1   }, op: OPCODES.PADS,         pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
         { at: { measure: 167,  beat: 1   }, op: OPCODES.STICKS },
         { at: { measure: 167,  beat: 2   }, op: OPCODES.STICKS },
         { at: { measure: 167,  beat: 3   }, op: OPCODES.STICKS },
@@ -260,6 +267,8 @@ describe('legacy tracks', function () {
 
         // ... rest
         { at: { measure: 169, beat: 1   }, op: OPCODES.STOP },
+      ],
+      default: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
       ],
@@ -443,8 +452,11 @@ describe('legacy tracks', function () {
     const expected = {
       UUID: 'd76f150d-8461-4fd9-a934-da7bf2699132',
       tempo: 123,
+      timeSignature: {beats:6, divisions: 8},
+      subdivisions: SUBDIVISIONS.DOTTED_QUARTERS,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
+      pads: { 1:'block', 2:'diamond', 3:'diamond', 4:'block', 5:'diamond', 6:'diamond' },
       script: [
         // ... count-in
         { at: { measure: 1, beat: 1   }, op: OPCODES.STICKS },
@@ -463,13 +475,17 @@ describe('legacy tracks', function () {
 
         // ... dramatic pause
         { at: { measure: 171, beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:3, divisions: 8 } },
+        { at: { measure: 171, beat: 1   }, op: OPCODES.PADS,           pads: { 1:'block', 2:'diamond', 3:'diamond' } },
         { at: { measure: 171, beat: 1   }, op: OPCODES.STICKS },
         { at: { measure: 171, beat: '*' }, op: OPCODES.SKIP },
 
         { at: { measure: 172, beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:6, divisions: 8 } },
+        { at: { measure: 172, beat: 1   }, op: OPCODES.PADS,           pads:          { 1:'block', 2:'diamond', 3:'diamond', 4:'block', 5:'diamond', 6:'diamond' }},
 
         // ... rest
         { at: { measure: 183, beat: 1   }, op: OPCODES.STOP },
+      ],
+      default: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: 4   }, op: OPCODES.TOCK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.SKIP },
@@ -556,8 +572,11 @@ describe('legacy tracks', function () {
     const expected = {
       UUID: 'f9534f96-0893-4d7a-ac2a-bbd774734d1b',
       tempo: 69,
+      timeSignature: {beats:3, divisions: 4},
+      subdivisions: SUBDIVISIONS.EIGHTH_DOUBLETS,
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
+      pads: { 1:'block', 1.5:'diamond', 2:'block', 2.5:'diamond', 3:'block', 3.5:'diamond' },
       script: [
         // ... pickup
         { at: { measure: 1, beat: 3   }, op: OPCODES.TOCK },
@@ -566,6 +585,8 @@ describe('legacy tracks', function () {
 
         // ... rest
         { at: { measure: 34,  beat: 1   }, op: OPCODES.STOP },
+      ],
+      default: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
       ],
@@ -711,8 +732,11 @@ describe('legacy tracks', function () {
     const expected = {
       UUID: '4bdbf20a-744c-43f2-b54c-bd05f785a61c',
       tempo: 96,
+      timeSignature: {beats:4, divisions: 4},
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,      
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
+      pads: { 1:'block', 2:'block', 3:'block', 4:'block' },
       script: [
         // ... count-in
         { at: { measure: 1, beat: 1   }, op: OPCODES.STICKS },
@@ -732,6 +756,8 @@ describe('legacy tracks', function () {
 
         // ... rest
         { at: { measure: 56,  beat: 1   }, op: OPCODES.STOP },
+      ],
+      default: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
       ],
@@ -852,8 +878,11 @@ describe('legacy tracks', function () {
     const expected = {
       UUID: '4b6d4905-e18b-4568-b48d-367c79674381',
       tempo: 120,
+      timeSignature: {beats:4, divisions: 4},
+      subdivisions: SUBDIVISIONS.EIGHTH_DOUBLETS,      
       delay: 0,
       loops: Number.POSITIVE_INFINITY,
+      pads: {1:'block', 1.5:'diamond', 2:'block', 2.5:'diamond', 3:'block', 3.5:'diamond', 4:'block', 4.5:'diamond'},
       script: [
         // ... pickup
         { at: { measure: 1, beat: 4.5   }, op: OPCODES.TOCK },
@@ -861,6 +890,129 @@ describe('legacy tracks', function () {
 
         // ... rest
         { at: { measure: 72,  beat: 1   }, op: OPCODES.STOP },
+      ],
+      default: [
+        { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
+      ],
+    }
+
+    const script = compiler.compile(track)
+
+    linker.link(script)
+
+    expect(script).to.deep.equal(expected)
+  })
+
+  it('pads - sections', function () {
+    const track = {
+      UUID: '16fbecb9-3231-4a77-bfed-1b1b0b961b23',
+      version: 0,
+      title: 'pads - sections',
+      tempo: 120,
+      timeSignature: '4:4',
+      pulse: 'quarter',
+      sections: [
+        {
+          name: '3/4 time',
+          role: 'other',
+          measures: 4,
+          timeSignature: '3:4',
+          subsections: [
+            {
+              measures: 4,
+              timeSignature: '3:4',
+            },
+          ],
+        },
+        {
+          name: '4/4',
+          role: 'other',
+          measures: 4,
+          pulse: 'eighth-doublet',
+          timeSignature: '4:4',
+          subsections: [
+            {
+              measures: 4,
+              timeSignature: '4:4',
+              pulse: 'eighth-doublet',
+            },
+          ],
+        },
+        {
+          name: '5/4',
+          role: 'other',
+          measures: 4,
+          pulse: 'quarter',
+          timeSignature: '5:4',
+          subsections: [
+            {
+              measures: 4,
+              timeSignature: '5:4',
+              pulse: 'quarter',
+            },
+          ],
+        },
+        {
+          name: '6/8, dotted-quarters',
+          role: 'other',
+          measures: 4,
+          pulse: 'dotted-quarter',
+          timeSignature: '6:8',
+          subsections: [
+            {
+              measures: 4,
+              timeSignature: '6:8',
+              pulse: 'dotted-quarter',
+            },
+          ],
+        },
+      ],
+      tags: [],
+      metronome: {
+        BPM: 120,
+        loop: false,
+        ding: false,
+      },
+    }
+
+    // prettier-ignore
+    const expected = {
+      UUID: '16fbecb9-3231-4a77-bfed-1b1b0b961b23',
+      tempo: 120,
+      timeSignature: {beats:4, divisions: 4},
+      subdivisions: SUBDIVISIONS.QUARTER_NOTES,      
+      delay: 0,
+      loops: Number.POSITIVE_INFINITY,
+      pads:  { 1: 'block', 2: 'block', 3: 'block', 4: 'block' },
+      script: [
+        // 3:4
+        { at: { measure: 1,     beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:3, divisions:4 }},
+        { at: { measure: 1,     beat: 1   }, op: OPCODES.PADS,           pads: { 1:'block', 2:'block', 3:'block' }},
+
+        // 4:4
+        { at: { measure: 5,     beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:4, divisions:4 }},
+        { at: { measure: 5,     beat: 1   }, op: OPCODES.SUBDIVISIONS,   subdivisions:  'eighth-doublet' },
+        { at: { measure: 5,     beat: 1   }, op: OPCODES.PADS,           pads: { 1:'block', 2:'block', 3:'block', 4:'block', 1.5:'diamond', 2.5:'diamond', 3.5:'diamond', 4.5:'diamond' }},
+
+        // 5:4
+        { at: { measure: 9,      beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:5, divisions:4 }},
+        { at: { measure: 9,      beat: 1   }, op: OPCODES.SUBDIVISIONS,   subdivisions:  'quarter' },
+        { at: { measure: 9,      beat: 1   }, op: OPCODES.PADS,           pads: { 1: 'block', 2: 'block', 3: 'block', 4:'block', 5:'block' }},
+
+        // 6:8
+        { at: { measure: 13,      beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:6, divisions:8 }},
+        { at: { measure: 13,      beat: 1   }, op: OPCODES.SUBDIVISIONS,   subdivisions:  'dotted-quarter' },
+        { at: { measure: 13,      beat: 1   }, op: OPCODES.PADS,           pads: { 1:'block', 2:'diamond', 3:'diamond', 4:'block', 5:'diamond', 6:'diamond' }},
+        { at: { measure: [13,16], beat: 1   }, op: OPCODES.TICK },
+        { at: { measure: [13,16], beat: 4   }, op: OPCODES.TOCK },
+        { at: { measure: [13,16], beat: '*' }, op: OPCODES.SKIP },
+
+        // ... rest
+        { at: { measure: 17,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
+        { at: { measure: 17,  beat: 1   }, op: OPCODES.STOP },
+      ],
+      default: [
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
       ],

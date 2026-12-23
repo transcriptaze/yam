@@ -1,6 +1,7 @@
 import { engine } from './audio/engine.js'
 import { Offline } from './audio/offline.js'
 import * as models from './models/models.js'
+import { pads } from './mvc/mvc.js'
 import * as datastore from './datastore/datastore.js'
 import * as fs from './fs.js'
 import { state } from './state.js'
@@ -12,9 +13,9 @@ import { DEFAULT, EVENTS, INF } from './constants.js'
 const LOGTAG = 'YAM'
 let DEBUG = false
 let ERROR = null
+let lastSeen = Date.now()
 
 const widgets = {
-  pads: document.querySelector('yam-pads'),
   info: document.querySelector('yam-info'),
   timeSignature: document.querySelector('div.metrics yam-time-signature'),
   mm: document.querySelector('div.metrics yam-mm'),
@@ -53,9 +54,11 @@ export function initialise() {
 
   state.initialise(settings)
 
-  widgets.pads.timeSignature = state.timeSignature
-  widgets.pads.pulse = state.pulse
-  widgets.pads.track = null
+  pads.set({
+    timeSignature: state.timeSignature,
+    pulse: state.pulse,
+    pads: null,
+  })
 
   widgets.timeSignature.timeSignature = state.timeSignature
   widgets.timeSignature.track = null
@@ -121,6 +124,7 @@ export function initialise() {
   engine.addEventListener(EVENTS.STOPPED, (event) => onStopped(event), false)
   engine.addEventListener(EVENTS.CLICK, (event) => onClick(event.detail), false)
   engine.addEventListener(EVENTS.RECORDING, (event) => onRecording(event.detail), false)
+  engine.addEventListener(EVENTS.PADS, (event) => onPads(event.detail), false)
 
   widgets.metronome.enabled = true
 
@@ -145,8 +149,12 @@ export function reset() {
   const track = models.tracks.track(selected)
 
   const f = () => {
-    widgets.pads.pulse = state.pulse
-    widgets.pads.timeSignature = state.timeSignature
+    pads.set({
+      timeSignature: state.timeSignature,
+      pulse: state.pulse,
+      pads: null,
+    })
+
     widgets.info.title = state.title
     widgets.timeSignature.timeSignature = state.timeSignature
     widgets.mm.pulse = state.pulse
@@ -249,9 +257,12 @@ export function load() {
 
       widgets.playlists.initialise(models.playlists.playlists, models.tracks.tracks)
 
-      widgets.pads.timeSignature = state.timeSignature
-      widgets.pads.pulse = state.pulse
-      widgets.pads.track = null
+      // FIXME pads
+      pads.initialise({
+        timeSignature: state.timeSignature,
+        pulse: state.pulse,
+        track: null,
+      })
 
       widgets.info.title = state.title
       widgets.info.track = null
@@ -341,6 +352,19 @@ export function record() {
   }
 
   engine.record(button.classList.contains('armed'))
+}
+
+export function onVisibility(state) {
+  if (state === 'visible') {
+    const interval = Math.max(0, settings.randomise ?? 30)
+    const dt = Math.max(0, Math.floor(Date.now() - (lastSeen ?? 0)) / 60000)
+
+    if (interval > 0 && dt > interval) {
+      models.playlists.reshuffle()
+    }
+  }
+
+  lastSeen = Date.now()
 }
 
 export async function requestWakeLock() {
@@ -482,7 +506,8 @@ function onStopped() {
 }
 
 function onClick(state) {
-  widgets.pads.redraw(state)
+  pads.click(state)
+
   widgets.info.redraw(state)
   widgets.timeSignature.redraw(state)
   widgets.mm.redraw(state)
@@ -547,6 +572,16 @@ function onRecording(e) {
   }
 }
 
+function onPads(e) {
+  if (e.track === state.track) {
+    pads.set({
+      timeSignature: state.timeSignature,
+      pulse: state.pulse,
+      pads: e.pads,
+    })
+  }
+}
+
 function onKeyDown(event) {
   if (event.key === ' ') {
     const f = (el) => (el?.shadowRoot?.activeElement ? f(el.shadowRoot.activeElement) : el)
@@ -565,7 +600,13 @@ function onTimeSignature() {
   const timeSignature = widgets.timeSignature.timeSignature
 
   state.timeSignature = timeSignature
-  widgets.pads.timeSignature = timeSignature
+
+  pads.set({
+    timeSignature: state.timeSignature,
+    pulse: state.pulse,
+    pads: null,
+  })
+
   widgets.mm.timeSignature = timeSignature
   engine.timeSignature = timeSignature
 
@@ -582,7 +623,12 @@ function onMM() {
 
   state.MM = { BPM, pulse }
 
-  widgets.pads.pulse = pulse
+  pads.set({
+    timeSignature: state.timeSignature,
+    pulse: state.pulse,
+    pads: null,
+  })
+
   widgets.knob.BPM = BPM
   widgets.wheel.BPM = BPM
 
@@ -723,7 +769,13 @@ function onPlaylistSelected(event) {
     track: playlist?.selected,
   }
 
-  widgets.pads.track = track
+  // pads.track = track
+  pads.set({
+    timeSignature: state.timeSignature,
+    pulse: state.pulse,
+    pads: track?.pads,
+  })
+
   widgets.info.track = track
   widgets.timeSignature.track = track
   widgets.mm.track = track
@@ -785,7 +837,12 @@ function onPlaylistTrackDeleted(e) {
       track: null,
     }
 
-    widgets.pads.track = null
+    pads.set({
+      timeSignature: state.timeSignature,
+      pulse: state.pulse,
+      pads: null,
+    })
+
     widgets.info.track = null
     widgets.timeSignature.track = null
     widgets.mm.track = null
@@ -880,7 +937,13 @@ function onSave() {
       track: playlist?.selected,
     }
 
-    widgets.pads.track = track
+    // pads.track = track
+    pads.set({
+      timeSignature: state.timeSignature,
+      pulse: state.pulse,
+      pads: track?.pads,
+    })
+
     widgets.info.track = track
     widgets.timeSignature.track = track
     widgets.mm.track = track
@@ -942,7 +1005,13 @@ function onEdited(_event) {
         state.commit()
 
         // ... update widgets
-        widgets.pads.track = track
+        // pads.track = track
+        pads.set({
+          timeSignature: state.timeSignature,
+          pulse: state.pulse,
+          pads: track?.pads,
+        })
+
         widgets.info.track = track
         widgets.timeSignature.track = track
         widgets.mm.track = track

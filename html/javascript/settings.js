@@ -15,7 +15,7 @@ class Settings {
   #theme = 'default'
   #soundset = 'soundset'
   #volume = 1.0
-  #randomise = 15 // minutes
+  #randomise = 30 // minutes
 
   #clickTrack = {
     preamble: PREAMBLE,

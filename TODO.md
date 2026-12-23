@@ -2,29 +2,40 @@
 
 ## In Progress
 
-- [x] sparklines (cf. https://github.com/transcriptaze/yam/issues/57)
-    - [x] widget
-    - [x] update on played
-    - [x] dark mode text
-    - [x] scale barlines geometrically
-    - [x] horizontal gridlines
-    - [x] lighter text
-    - [x] landscape
-    - [x] text is weird on Android
+- [x] Fade out on stop **much** more gently
+- [x] VM: use fixed bufferSize (cf. renderSizeHint/renderQuantumSize)
+- [x] Fix default 6:8 time
+- [x] Extend default shuffle time
+- [x] Shuffle tracks on visibility change + interval
+- [ ] Playlist shuffle option
+- [ ] Pulse changes on _pads - default, 3/4_ get reset
+
+- [ ] Set pads from track/script (cf. https://github.com/transcriptaze/yam/issues/64)
+    - [x] stop: reverts to default track pads even if the timeSignature/pulse has changed
+    - (?) commonalise _default_ pads
+
+    - [ ] compile track
+        - [x] track pads
+        - [x] section pads
+        - [ ] subsection pads: 'pop' previous pads
 
 
 - [ ] Rework clock as VM (cf. https://github.com/transcriptaze/yam/issues/46)
+    - [ ] offline worklet
+
     - [ ] node/worklet
-        - [x] use subarray copy for sample
+        - [ ] revert to using raw track i.e not datastore track
         - [ ] rework FSM
             - restart: STOPPING doesn't seem to ever transition to STOPPED
         - [ ] remove old worklet
 
+        - [ ] rethink operator precedence
+           - really fragile - depends on precedence to make sure e.g. STOP works
+           - an overlapping measure range can precede a STOP (e.g. see **thunks** on last beat)
+           - VM::ops list gets double TICKS if a measure and/or measure range and the defaults coincide
+
         - [ ] 4:4
-            - [x] eighths
-            - [x] eighth doublets
             - [ ] eighth triplets
-            - [x] quarter notes
             - [ ] dotted quarters
             - [ ] half notes
             - [ ] dotted half notes
@@ -33,21 +44,15 @@
         - [ ] 2:2
             - [ ] eighths
             - [ ] eighth doublets
-            - [x] quarter notes
             - [ ] dotted quarters
-            - [x] half notes
             - [ ] dotted half notes
 
-        - [x] 6:8
-            - [x] dotted quarters
-            - [x] fix pads for dotted quarters
-            - [x] rethink to not use fractional beats
+        - [ ] 6:8
             - [ ] eighths
             - [ ] eighth doublets
             - [ ] eighth triplets
 
         - [ ] 5:4
-            - [x] quarter notes
             - [ ] eighths
             - [ ] eighth doublets
             - [ ] dotted quarters
@@ -59,7 +64,6 @@
         - [ ] optimise VM::exec
 
         - (?) exec: inject actions
-        - [ ] rethink precedence
         - [ ] linker: combine multiple actions into one
         - [ ] node+worklet per run a la YAD
         - [ ] replace flip with ring buffer + animation timer
@@ -77,6 +81,9 @@
 - https://evergarden.moe/
 - https://www.youtube.com/watch?v=6BcpkEL--fU&list=WL&index=13
 - https://alfy.blog/2026/10/27/a-select-should-tell-you-something.html
+- https://www.joshwcomeau.com/css/bevel-corners/
+- https://langium.org/showcase/
+- https://meowni.ca/posts/metronomes/
 
 - [ ] sixteenths
 - [ ] triplets
@@ -90,6 +97,7 @@
 
 - [ ] signals
     - NB. https://willybrauner.com/journal/signal-the-push-pull-based-algorithm
+    - https://isograph.dev/blog/2026/12/03/building-the-worlds-fastest-signals-library/
     - (?) rework engine onPlaying/onStopped as signals
     - (?) rework widgets.metronome to subscribe to engine
 

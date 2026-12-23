@@ -4,38 +4,15 @@
 
 - [x] Fade out on stop **much** more gently
 - [x] VM: use fixed bufferSize (cf. renderSizeHint/renderQuantumSize)
+- [x] Fix default 6:8 time
 - [x] Extend default shuffle time
 - [x] Shuffle tracks on visibility change + interval
 - [ ] Playlist shuffle option
-
-- [x] Fix default 6:8 time
-    - [x] compiler: generate clicks
-    - [x] linker: replace measure+ ranges with actual measure ranges
-    - [x] linker: remove redundant trailing measure+ ranges
-    - [x] linker: convert final measure+ range to [...,<last measure>]
-    - [x] linker: convert final measure+ range without STOP to [...,Inf] (and simplify VM)
-    - [x] linker: remove redundant measure ranges
-    - [x] _pads - sections_ **thunks** on the final beat
-    - [x] clicks every eighth if 6:8, dotted quarters set from metronome
-    - [x] changing time signature while playing track does not change clicks
-    - [x] 6:8 + quarter notes: weird skipped beats
+- [ ] Pulse changes on _pads - default, 3/4_ get reset
 
 - [ ] Set pads from track/script (cf. https://github.com/transcriptaze/yam/issues/64)
-    - [x] rework as MVC
-    - [x] fix flicker on 'start'
-    - [x] VM.exec
-    - [x] reset pads on opcode.STOP
-    - [x] reset pads on 'stop'
-    - [x] pads override examples
-    - [x] linker: prune redundant pads
-    - [x] serialize/deserialize pads
-    - [x] pads::set pads({timeSignature, pulse, pads})
-    - [x] 6:8 + quarter notes displays 6 pads (should be 3 pads + diamonds)
-    - [x] changing time signature while playing track does not change pads
+    - [x] stop: reverts to default track pads even if the timeSignature/pulse has changed
     - (?) commonalise _default_ pads
-
-    - [ ] onStop
-        - reverts to default track pads even if the timeSignature has changed
 
     - [ ] compile track
         - [x] track pads

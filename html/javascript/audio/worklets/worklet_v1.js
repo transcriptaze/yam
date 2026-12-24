@@ -485,13 +485,16 @@ export class Metronome2 extends AudioWorkletProcessor {
   }
 
   flip({ state, bar, beat, loops }) {
+    const subdivisions = this.#subdivisions ?? this.#parameters.subdivisions ?? SUBDIVISIONS.QUARTER_NOTES
+
     this.port.postMessage({
       message: 'flipped',
       track: this.#script?.UUID ?? '',
-      state: state,
-      bar: bar,
-      beat: beat,
-      loops: loops,
+      state,
+      bar,
+      beat,
+      subdivisions,
+      loops,
     })
   }
 }

@@ -7,8 +7,8 @@
 - [x] Fix default 6:8 time
 - [x] Extend default shuffle time
 - [x] Shuffle tracks on visibility change + interval
+- [x] Pulse changes on _pads - default, 3/4_ get reset
 - [ ] Playlist shuffle option
-- [ ] Pulse changes on _pads - default, 3/4_ get reset
 
 - [ ] Set pads from track/script (cf. https://github.com/transcriptaze/yam/issues/64)
     - [x] stop: reverts to default track pads even if the timeSignature/pulse has changed
@@ -33,6 +33,9 @@
            - really fragile - depends on precedence to make sure e.g. STOP works
            - an overlapping measure range can precede a STOP (e.g. see **thunks** on last beat)
            - VM::ops list gets double TICKS if a measure and/or measure range and the defaults coincide
+
+        - [ ] 5:4
+            - [ ] dotted quarters
 
         - [ ] 4:4
             - [ ] eighth triplets

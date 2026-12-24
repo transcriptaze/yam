@@ -95,6 +95,7 @@ export class MetronomeV1 extends AudioWorkletNode {
               stopped: this.stopped,
               bar: this.bar,
               beat: this.beat,
+              subdivisions: event.data.subdivisions,
               loops: this.loops,
             },
           }),

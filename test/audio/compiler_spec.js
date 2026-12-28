@@ -2559,6 +2559,7 @@ describe('pads', function () {
     expect(script).to.deep.equal(expected)
   })
 
+  // FIXME subsection pads should override only that subsection
   it('subsection - pads override', function () {
     const track = {
       UUID: 'ad60619f-a1dc-4df9-85d8-c6750fdc32b7',
@@ -2573,12 +2574,18 @@ describe('pads', function () {
           subsections: [
             {
               measures: 4,
+            },
+            {
+              measures: 4,
               pads: { 1: 'block', 2: 'small-block', 3: 'block', 4: 'diamond' },
             },
             {
               measures: 4,
             },
           ],
+        },
+        {
+          measures: 4,
         },
       ],
     }
@@ -2593,10 +2600,10 @@ describe('pads', function () {
       loops: Number.POSITIVE_INFINITY,
       pads: { 1:'block', 2:'block', 3:'block', 4:'block'},
       script: [
-        { at: { measure: 13,  beat: 1   }, op: OPCODES.STOP },
-        { at: { measure: 13,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
-        { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'small-block', 3:'block', 4:'diamond' }},
-//      { at: { measure: 9,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}}, // FIXME hierarchy of pads
+        { at: { measure: 21,  beat: 1   }, op: OPCODES.STOP },
+        { at: { measure: 21,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
+        { at: { measure: 9,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'small-block', 3:'block', 4:'diamond' }},
+        { at: { measure: 13,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block' }},
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
       ],
@@ -2646,11 +2653,12 @@ describe('pads', function () {
         { at: { measure: 13,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
 
         { at: { measure: 5,    beat: 1   }, op: OPCODES.TIME_SIGNATURE, timeSignature: { beats:5, divisions:4 }},
+        { at: { measure: 5,    beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block', 5:'block' }},
         { at: { measure: 5,    beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'small-block', 3:'block', 4:'small-block', 5:'diamond' }},
+        { at: { measure: 9,    beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block', 5:'block'}},
         { at: { measure: '5+', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '5+', beat: '*' }, op: OPCODES.TOCK },
 
-//      { at: { measure: 9,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}}, // FIXME hierarchy of pads
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
       ],
@@ -2699,13 +2707,13 @@ describe('pads', function () {
         { at: { measure: 13,  beat: 1   }, op: OPCODES.STOP },
         { at: { measure: 13,  beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.SUBDIVISIONS, subdivisions: 'eighth-doublet' },
+        { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 1.5:'diamond', 2:'block', 2.5:'diamond', 3:'block', 3.5:'diamond', 4:'block', 4.5:'diamond' }},
         { at: { measure: 5,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'small-block', 3:'block', 4:'diamond' }},
+        { at: { measure: 9,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 1.5:'diamond', 2:'block', 2.5:'diamond', 3:'block', 3.5:'diamond', 4:'block', 4.5:'diamond' }},
 
-        // FIXME redundant
         { at: { measure: '5+', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '5+', beat: '*' }, op: OPCODES.TOCK },
 
-//      { at: { measure: 9,   beat: 1   }, op: OPCODES.PADS, pads: { 1:'block', 2:'block', 3:'block', 4:'block'}}, // FIXME hierarchy of pads
         { at: { measure: '*', beat: 1   }, op: OPCODES.TICK },
         { at: { measure: '*', beat: '*' }, op: OPCODES.TOCK },
       ],

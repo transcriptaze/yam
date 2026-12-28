@@ -20,6 +20,7 @@
       "index": 1,
       "title": "klock",
       "tracks": [
+        "093772e4-c041-4230-b547-ff352dfe440f",
         "6eac8ad7-d251-4031-ad62-13d52cf479b3",
         "60d16e10-3ee5-409a-ad63-1665ae8054fc",
         "9cd51404-c39b-4518-8a30-1f569fafd2f0",
@@ -56,7 +57,8 @@
         "16fbecb9-3231-4a77-bfed-1b1b0b961b23",
         "85542d89-fc80-43a0-91cf-d56810b887c8",
         "d9d17918-7861-4d74-9c17-12097e71da88",
-        "cbe8a0ba-9dc4-4046-9b7f-d966a582bd72"
+        "cbe8a0ba-9dc4-4046-9b7f-d966a582bd72",
+        "b6e4b87b-4b92-46e2-9f25-6226fad2d10c"
       ],
       "random": [],
       "muted": []
@@ -199,18 +201,11 @@
         "85542d89-fc80-43a0-91cf-d56810b887c8",
         "d9d17918-7861-4d74-9c17-12097e71da88",
         "cbe8a0ba-9dc4-4046-9b7f-d966a582bd72",
-        "318195dc-7a13-4068-a16a-0927a40e121a"
+        "318195dc-7a13-4068-a16a-0927a40e121a",
+        "093772e4-c041-4230-b547-ff352dfe440f",
+        "b6e4b87b-4b92-46e2-9f25-6226fad2d10c",
+        "e798a899-5e9f-4354-9b10-dd641c7f4060"
       ],
-      "random": [],
-      "muted": []
-    },
-    {
-      "UUID": "6dd9dff7-7204-4d65-a6ef-4607d1064355",
-      "version": 0,
-      "index": 9007199254740991,
-      "deleted": 1795131958643,
-      "title": "Playlist #9",
-      "tracks": [],
       "random": [],
       "muted": []
     }
@@ -243,6 +238,32 @@
             {
               "measures": 4,
               "pulse": "dotted-quarter"
+            }
+          ]
+        }
+      ],
+      "tags": [],
+      "metronome": {
+        "BPM": 90,
+        "loop": false,
+        "ding": false
+      }
+    },
+    {
+      "UUID": "093772e4-c041-4230-b547-ff352dfe440f",
+      "version": 0,
+      "title": "klock - debug",
+      "tempo": 90,
+      "timeSignature": "6:8",
+      "pulse": "quarter",
+      "sections": [
+        {
+          "name": "debug",
+          "role": "other",
+          "measures": 3,
+          "subsections": [
+            {
+              "measures": 3
             }
           ]
         }
@@ -1293,7 +1314,6 @@
       "tempo": 120,
       "timeSignature": "5:4",
       "pulse": "quarter",
-      "pads": [ "diamond", "small-block", "small-block", "block", "block"],
       "sections": [
         {
           "name": "Verse 1",
@@ -1306,7 +1326,14 @@
         "BPM": 120,
         "loop": false,
         "ding": false
-      }
+      },
+      "pads": [
+        "diamond",
+        "small-block",
+        "small-block",
+        "block",
+        "block"
+      ]
     },
     {
       "UUID": "883f42ff-9d06-4aff-b0ea-254fff9bf23a",
@@ -1601,6 +1628,21 @@
       }
     },
     {
+      "UUID": "b6e4b87b-4b92-46e2-9f25-6226fad2d10c",
+      "version": 0,
+      "title": "pads - doubled eighths",
+      "tempo": 120,
+      "timeSignature": "6:8",
+      "pulse": "quarter",
+      "sections": [],
+      "tags": [],
+      "metronome": {
+        "BPM": 90,
+        "loop": false,
+        "ding": false
+      }
+    },
+    {
       "UUID": "b8acedd3-58bc-4084-8beb-37c93f4c0e3b",
       "version": 0,
       "title": "(debug - no loop)",
@@ -1852,14 +1894,7 @@
           "role": "verse",
           "subsections": [
             {
-              "measures": 4,
-              "pads": {
-                "1": "block",
-                "2": "small-block",
-                "3": "diamond",
-                "4": "block",
-                "1.5": "diamond"
-              }
+              "measures": 4
             },
             {
               "measures": 4,
@@ -1871,6 +1906,9 @@
                 "1.5": "block",
                 "2.5": "diamond"
               }
+            },
+            {
+              "measures": 4
             }
           ]
         },
@@ -2570,6 +2608,22 @@
         "loop": false,
         "ding": false
       }
+    },
+    {
+      "UUID": "e798a899-5e9f-4354-9b10-dd641c7f4060",
+      "version": 0,
+      "title": "⁓ Second Hand Universe ⁓",
+      "tempo": 120,
+      "timeSignature": "4:4",
+      "pulse": "quarter",
+      "sections": [],
+      "tags": [],
+      "metronome": {
+        "BPM": 120,
+        "loop": false,
+        "ding": false
+      },
+      "new": true
     }
   ]
 }

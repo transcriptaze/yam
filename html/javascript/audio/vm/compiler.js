@@ -481,10 +481,12 @@ function pads(track) {
 
   let timeSignature = track.timeSignature ?? '4:4'
   let pulse = track.pulse ?? 'quarter'
+  let pads = defaultPads(timeSignature, pulse)
   let bar = 1
 
   for (const section of sections) {
     if (section.pads) {
+      pads = sections.pads
       list.push({ measure: bar, beat: 1, pads: section.pads })
     } else {
       let regenerate = false
@@ -506,7 +508,28 @@ function pads(track) {
       }
 
       if (regenerate) {
+        pads = defaultPads(timeSignature, pulse)
         list.push({ measure: bar, beat: 1, pads: defaultPads(timeSignature, pulse) })
+      }
+    }
+
+    if (section.subsections && section.subsections.length > 0) {
+      let _bar = bar
+      let revert = false
+      for (const subsection of section.subsections) {
+        if (subsection.pads) {
+          list.push({ measure: _bar, beat: 1, pads: subsection.pads })
+          revert = true
+        } else if (revert) {
+          list.push({ measure: _bar, beat: 1, pads: pads })
+          revert = false
+        }
+
+        _bar += subsection.measures ?? Number.POSITIVE_INFINITY
+      }
+
+      if (revert) {
+        list.push({ measure: _bar, beat: 1, pads: pads })
       }
     }
 
@@ -654,25 +677,48 @@ function transmogrify(track) {
       dings: section.dings,
       pads: section.pads,
       delay: section.delay,
+      subsections: section.subsections,
     }
   }
 
+  // NTS: unrolls subsections as sections which needs to change so that
+  //      subsections become transient changes for time signature, pulse, pads.
+  //      etc. For the moment, only pads is implemented.
   function* unroll() {
     const sections = track?.sections ?? []
 
     for (const section of sections) {
       if (section.subsections != null) {
         for (const subsection of section.subsections) {
-          yield {
-            role: subsection.role ?? section.role,
-            measures: subsection.measures,
-            timeSignature: subsection.timeSignature,
-            tempo: subsection.tempo,
-            pulse: subsection.pulse,
-            clicks: subsection.clicks ?? section.clicks,
-            dings: subsection.dings ?? section.dings,
-            pads: subsection.pads, // NTS: changes for subsection only
-            delay: subsection.delay,
+          if (subsection.pads) {
+            yield {
+              role: subsection.role ?? section.role,
+              measures: subsection.measures,
+              timeSignature: subsection.timeSignature,
+              tempo: subsection.tempo,
+              pulse: subsection.pulse,
+              clicks: subsection.clicks ?? section.clicks,
+              dings: subsection.dings ?? section.dings,
+              delay: subsection.delay,
+              subsections: [
+                {
+                  measures: subsection.measures,
+                  pads: subsection.pads,
+                },
+              ],
+            }
+          } else {
+            yield {
+              role: subsection.role ?? section.role,
+              measures: subsection.measures,
+              timeSignature: subsection.timeSignature,
+              tempo: subsection.tempo,
+              pulse: subsection.pulse,
+              clicks: subsection.clicks ?? section.clicks,
+              dings: subsection.dings ?? section.dings,
+              delay: subsection.delay,
+              subsections: [],
+            }
           }
         }
       } else {

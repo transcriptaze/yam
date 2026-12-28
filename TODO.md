@@ -9,6 +9,8 @@
 - [x] Shuffle tracks on visibility change + interval
 - [x] Pulse changes on _pads - default, 3/4_ get reset
 - [ ] Playlist shuffle option
+- [ ] Seems to be draining battery faster than before
+    - [ ] optimise VM::tick
 
 - [ ] Set pads from track/script (cf. https://github.com/transcriptaze/yam/issues/64)
     - [x] stop: reverts to default track pads even if the timeSignature/pulse has changed
@@ -17,7 +19,8 @@
     - [ ] compile track
         - [x] track pads
         - [x] section pads
-        - [ ] subsection pads: 'pop' previous pads
+        - [x] subsection pads
+        - [ ] linker: discard pads overridden with same measure + beat
 
 
 - [ ] Rework clock as VM (cf. https://github.com/transcriptaze/yam/issues/46)

@@ -10,7 +10,7 @@
 - [x] Pulse changes on _pads - default, 3/4_ get reset
 - [ ] Playlist shuffle option
 - [ ] Seems to be draining battery faster than before
-    - [ ] optimise VM::tick
+    - [x] ~~optimise VM::tick~~
 
 - [ ] Set pads from track/script (cf. https://github.com/transcriptaze/yam/issues/64)
     - [x] stop: reverts to default track pads even if the timeSignature/pulse has changed

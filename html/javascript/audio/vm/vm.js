@@ -79,6 +79,11 @@ export class VM {
         nextʼ = Math.round(1000 * next) / 1000
       }
 
+      // NTS: loop count is never more than 1 or 2 and is mostly 0 so keeping the loop
+      // const next = this.#click.time < 0 ? 0.0 : this.#click.time + interval
+      // const k = Math.max(0, Math.ceil((startʼ - 0.0005 - next) / interval))
+      // const nextʼ = Math.round(1000 * (next + k * interval)) / 1000
+
       if (nextʼ >= startʼ && nextʼ < endʼ) {
         // console.log('-- whole', { next }, { start }, { end }, this.#click.click + 1)
         this.#click.time = next

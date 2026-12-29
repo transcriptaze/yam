@@ -4,6 +4,9 @@
 
 ### Updated
 1. Fixed 6/8 section default clicks.
+2. Reworked worklet to fade-in/out **much** more gently.
+3. Reworked logic to reshuffle tracks on visibility change + interval.
+4. Reworked track, section and subsections pads for script/worklet.
 
 
 ## [0.3.4](https://github.com/transcriptaze/yam/releases/tag/v0.3.4) - 2026-09-03

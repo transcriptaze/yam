@@ -24,7 +24,7 @@
         - [x] subsection pads
         - [x] linker: discard pads overridden with same measure + beat
 
-    - (?) commonalise _default_ pads
+    - [x] commonalise _default_ pads
     - (?) fold pads message into flip
 
 - [ ] Rework clock as VM (cf. https://github.com/transcriptaze/yam/issues/46)

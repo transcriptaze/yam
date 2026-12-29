@@ -257,11 +257,10 @@ export function load() {
 
       widgets.playlists.initialise(models.playlists.playlists, models.tracks.tracks)
 
-      // FIXME pads
-      pads.initialise({
+      pads.set({
         timeSignature: state.timeSignature,
         pulse: state.pulse,
-        track: null,
+        pads: null,
       })
 
       widgets.info.title = state.title
@@ -937,7 +936,6 @@ function onSave() {
       track: playlist?.selected,
     }
 
-    // pads.track = track
     pads.set({
       timeSignature: state.timeSignature,
       pulse: state.pulse,
@@ -1005,7 +1003,6 @@ function onEdited(_event) {
         state.commit()
 
         // ... update widgets
-        // pads.track = track
         pads.set({
           timeSignature: state.timeSignature,
           pulse: state.pulse,

@@ -2,7 +2,7 @@ import { OPCODES } from './constants.js'
 
 const Inf = Number.POSITIVE_INFINITY
 
-// NTS: links the script in-place but returns the script for chaining calls.
+// NTS: links the script in-place but also returns the script for chaining calls.
 export function link(script) {
   sort(script)
   adjust(script)
@@ -196,6 +196,21 @@ function compact(script) {
 
 // remove redundant ops, pads, measure ranges, etc
 function prune(script) {
+  // .. remove overriden pads
+  function* e(ops) {
+    const list = [...ops]
+    const pads = list.filter((op) => op.op === OPCODES.PADS)
+    const skip = pads.slice(0, -1).filter((p, i) => p.at.measure === pads[i + 1].at.measure && p.at.beat === pads[i + 1].at.beat)
+
+    for (const op of list) {
+      if (op.op === OPCODES.PADS && skip.includes(op)) {
+        continue
+      }
+
+      yield op
+    }
+  }
+
   // .. redundant ops
   function* f(ops) {
     const play = [OPCODES.TICK, OPCODES.TOCK, OPCODES.TACK, OPCODES.STICKS, OPCODES.SKIP]
@@ -212,7 +227,7 @@ function prune(script) {
     }
   }
 
-  // .. redundant PADS
+  // .. redundant pads
   function* g(ops) {
     let pads = script.pads
 
@@ -281,7 +296,7 @@ function prune(script) {
     }
   }
 
-  script.script = [...h(g(f(script.script)))]
+  script.script = [...h(g(f(e(script.script))))]
 }
 
 // Move measure:'*' ops to defaults section

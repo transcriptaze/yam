@@ -58,6 +58,7 @@
         "85542d89-fc80-43a0-91cf-d56810b887c8",
         "d9d17918-7861-4d74-9c17-12097e71da88",
         "cbe8a0ba-9dc4-4046-9b7f-d966a582bd72",
+        "125b6c1b-4ca4-4b44-9b3a-85f7b7978cd3",
         "b6e4b87b-4b92-46e2-9f25-6226fad2d10c"
       ],
       "random": [],
@@ -204,7 +205,8 @@
         "318195dc-7a13-4068-a16a-0927a40e121a",
         "093772e4-c041-4230-b547-ff352dfe440f",
         "b6e4b87b-4b92-46e2-9f25-6226fad2d10c",
-        "e798a899-5e9f-4354-9b10-dd641c7f4060"
+        "e798a899-5e9f-4354-9b10-dd641c7f4060",
+        "125b6c1b-4ca4-4b44-9b3a-85f7b7978cd3"
       ],
       "random": [],
       "muted": []
@@ -2406,6 +2408,22 @@
       }
     },
     {
+      "UUID": "e798a899-5e9f-4354-9b10-dd641c7f4060",
+      "version": 0,
+      "title": "⁓ Second Hand Universe ⁓",
+      "tempo": 120,
+      "timeSignature": "4:4",
+      "pulse": "quarter",
+      "sections": [],
+      "tags": [],
+      "metronome": {
+        "BPM": 120,
+        "loop": false,
+        "ding": false
+      },
+      "new": true
+    },
+    {
       "UUID": "e7ff88da-a9ad-4c2c-a5f7-0459eab10f02",
       "version": 0,
       "title": "Jukskei (bridge)",
@@ -2610,20 +2628,35 @@
       }
     },
     {
-      "UUID": "e798a899-5e9f-4354-9b10-dd641c7f4060",
+      "UUID": "125b6c1b-4ca4-4b44-9b3a-85f7b7978cd3",
       "version": 0,
-      "title": "⁓ Second Hand Universe ⁓",
+      "title": "pads - subsection pads (2)",
       "tempo": 120,
       "timeSignature": "4:4",
       "pulse": "quarter",
-      "sections": [],
+      "sections": [
+        {
+          "measures": 4
+        },
+        {
+          "subsections": [
+            {
+              "measures": 4,
+              "pulse": "eighth-doublet",
+              "pads": { "1": "block", "2": "small-block", "3": "block", "4": "diamond" }
+            },
+            {
+              "measures": 4
+            }
+          ]
+        }
+      ], 
       "tags": [],
       "metronome": {
         "BPM": 120,
         "loop": false,
         "ding": false
-      },
-      "new": true
+      }
     }
   ]
 }

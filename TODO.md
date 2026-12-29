@@ -2,26 +2,30 @@
 
 ## In Progress
 
+- [ ] Seems to be draining battery faster than before
+    - [x] ~~optimise VM::tick~~
+
+| Date       | Temp. | Theme | Start Time | End Time | Start Battery | End Battery |
+|------------|-------|-------|------------|----------|---------------|-------------|
+| 2026-12-28 | 9°C   | light | 17:19      | 19:06    | 63%           | 49%         |
+
+
 - [x] Fade out on stop **much** more gently
 - [x] VM: use fixed bufferSize (cf. renderSizeHint/renderQuantumSize)
 - [x] Fix default 6:8 time
 - [x] Extend default shuffle time
 - [x] Shuffle tracks on visibility change + interval
 - [x] Pulse changes on _pads - default, 3/4_ get reset
-- [ ] Playlist shuffle option
-- [ ] Seems to be draining battery faster than before
-    - [x] ~~optimise VM::tick~~
 
 - [ ] Set pads from track/script (cf. https://github.com/transcriptaze/yam/issues/64)
-    - [x] stop: reverts to default track pads even if the timeSignature/pulse has changed
-    - (?) commonalise _default_ pads
-
-    - [ ] compile track
+    - [x] compile track
         - [x] track pads
         - [x] section pads
         - [x] subsection pads
-        - [ ] linker: discard pads overridden with same measure + beat
+        - [x] linker: discard pads overridden with same measure + beat
 
+    - [x] commonalise _default_ pads
+    - (?) fold pads message into flip
 
 - [ ] Rework clock as VM (cf. https://github.com/transcriptaze/yam/issues/46)
     - [ ] offline worklet

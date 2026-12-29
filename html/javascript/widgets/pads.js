@@ -1,11 +1,4 @@
 export class Pads extends HTMLElement {
-  #timeSignature = {
-    beats: 4,
-    divisions: 4,
-  }
-
-  #pulse = 'quarter'
-
   #last = {
     beat: Math.NaN,
   }
@@ -24,20 +17,6 @@ export class Pads extends HTMLElement {
 
     shadow.appendChild(stylesheet)
     shadow.appendChild(clone)
-  }
-
-  set timeSignature({ beats, divisions }) {
-    if (beats !== this.#timeSignature.beats || divisions !== this.#timeSignature.divisions) {
-      this.#timeSignature = { beats, divisions }
-    }
-  }
-
-  set pulse(v) {
-    const pulse = `${v}`
-
-    if (this.#pulse !== pulse) {
-      this.#pulse = pulse
-    }
   }
 
   layout(v) {

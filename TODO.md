@@ -5,9 +5,11 @@
 - [ ] Seems to be draining battery faster than before
     - [x] ~~optimise VM::tick~~
 
-| Date       | Temp. | Theme | Start Time | End Time | Start Battery | End Battery |
-|------------|-------|-------|------------|----------|---------------|-------------|
-| 2026-12-28 | 9°C   | light | 17:19      | 19:06    | 63%           | 49%         |
+| Date       | Temp. | Theme | Start Time | End Time | Start Battery | End Battery | Notes                  |
+|------------|-------|-------|------------|----------|---------------|-------------|------------------------|
+| 2026-12-28 | 9°C   | light | 17:19      | 19:06    | 63%           | 49%         | 1h47m, 14%, normal use |
+| 2026-12-29 | 9°C   | dark  | 18:07      | 19:55    | 33%           | 16%         | 1h48m, 17%, normal use |
+| 2026-12-30 | 7°C   | light | 11:06      |          | 89%           |             | no worklet |
 
 
 - [x] Fade out on stop **much** more gently
@@ -17,15 +19,10 @@
 - [x] Shuffle tracks on visibility change + interval
 - [x] Pulse changes on _pads - default, 3/4_ get reset
 
-- [ ] Set pads from track/script (cf. https://github.com/transcriptaze/yam/issues/64)
+- [x] Set pads from track/script (cf. https://github.com/transcriptaze/yam/issues/64)
     - [x] compile track
-        - [x] track pads
-        - [x] section pads
-        - [x] subsection pads
-        - [x] linker: discard pads overridden with same measure + beat
-
     - [x] commonalise _default_ pads
-    - (?) fold pads message into flip
+    - [x] ~~fold pads message into flip~~
 
 - [ ] Rework clock as VM (cf. https://github.com/transcriptaze/yam/issues/46)
     - [ ] offline worklet

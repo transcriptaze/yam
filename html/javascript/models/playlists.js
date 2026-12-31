@@ -158,6 +158,10 @@ class Playlists extends EventTarget {
     this.save()
   }
 
+  reshuffle() {
+    this.#playlists.forEach((v) => v.reshuffle())
+  }
+
   #forward = (event) => {
     this.dispatchEvent(new CustomEvent(event.type, { detail: event.detail }))
   }

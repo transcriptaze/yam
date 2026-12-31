@@ -11,7 +11,9 @@ const PULSE = new Map([
 
 export class VM {
   #fs = 44100
+  #blockSize = 128
   #script = []
+  #default = []
 
   #time = {
     tick: 0,
@@ -30,9 +32,11 @@ export class VM {
     beat: 0,
   }
 
-  constructor(fs, script) {
+  constructor(fs, blockSize, script) {
     this.#fs = fs
-    this.#script = script
+    this.#blockSize = blockSize
+    this.#script = script?.script ?? []
+    this.#default = script?.default ?? []
 
     this.#reset()
   }
@@ -41,8 +45,8 @@ export class VM {
     this.#reset()
   }
 
-  tick(BPM, bufferSize, timeSignature = {}, subdivisions = SUBDIVISIONS.QUARTER_NOTES) {
-    const dt = (1000 * bufferSize) / this.#fs
+  tick(BPM, timeSignature = {}, subdivisions = SUBDIVISIONS.QUARTER_NOTES) {
+    const dt = (1000 * this.#blockSize) / this.#fs
     const { divisions = 4 } = timeSignature
 
     this.#time.tick++
@@ -52,6 +56,9 @@ export class VM {
     const start = this.#time.t
     const end = this.#time.tʼ
     const time = this.#time.t / 1000
+
+    let startʼ = Math.round(1000 * start) / 1000
+    let endʼ = Math.round(1000 * end) / 1000
 
     // ... whole beats
     {
@@ -66,11 +73,19 @@ export class VM {
       })()
 
       let next = this.#click.time < 0 ? 0.0 : this.#click.time + interval
-      while (next < start) {
+      let nextʼ = Math.round(1000 * next) / 1000
+      while (nextʼ < startʼ) {
         next += interval
+        nextʼ = Math.round(1000 * next) / 1000
       }
 
-      if (next >= start && next < end) {
+      // NTS: loop count is never more than 1 or 2 and is mostly 0 so keeping the loop
+      // const next = this.#click.time < 0 ? 0.0 : this.#click.time + interval
+      // const k = Math.max(0, Math.ceil((startʼ - 0.0005 - next) / interval))
+      // const nextʼ = Math.round(1000 * (next + k * interval)) / 1000
+
+      if (nextʼ >= startʼ && nextʼ < endʼ) {
+        // console.log('-- whole', { next }, { start }, { end }, this.#click.click + 1)
         this.#click.time = next
         this.#click.click += 1
 
@@ -86,11 +101,13 @@ export class VM {
       const interval = 60000 / BPM / 2 // ms
 
       let next = this.#click.time < 0 ? 0.0 : this.#click.time + interval
-      while (next < start) {
+      let nextʼ = Math.round(1000 * next) / 1000
+      while (nextʼ < startʼ) {
         next += interval
+        nextʼ = Math.round(1000 * next) / 1000
       }
 
-      if (next >= start && next < end) {
+      if (nextʼ >= startʼ && nextʼ < endʼ) {
         return {
           time,
           click: this.#click.click + 0.5,
@@ -103,11 +120,13 @@ export class VM {
       const interval = (2 * 60000) / BPM / 3 // ms
 
       let next = this.#click.time < 0 ? 0.0 : this.#click.time + interval
-      while (next < start) {
+      let nextʼ = Math.round(1000 * next) / 1000
+      while (nextʼ < startʼ) {
         next += interval
+        nextʼ = Math.round(1000 * next) / 1000
       }
 
-      if (next >= start && next < end) {
+      if (nextʼ >= startʼ && nextʼ < endʼ) {
         return {
           time,
           click: this.#click.click + 0.667,
@@ -119,11 +138,13 @@ export class VM {
       const interval = 60000 / BPM / 3 // ms
 
       let next = this.#click.time < 0 ? 0.0 : this.#click.time + interval
-      while (next < start) {
+      let nextʼ = Math.round(1000 * next) / 1000
+      while (nextʼ < startʼ) {
         next += interval
+        nextʼ = Math.round(1000 * next) / 1000
       }
 
-      if (next >= start && next < end) {
+      if (nextʼ >= startʼ && nextʼ < endʼ) {
         return {
           time,
           click: this.#click.click + 0.333,
@@ -142,20 +163,15 @@ export class VM {
     const klick = (() => {
       let k = ((click - 1) * divisions) / pulse
 
-      k = k.toFixed(3)
-      k = parseFloat(k)
-
-      return k
+      return +k.toFixed(3)
     })()
 
-    const _q = Math.trunc(klick)
+    // NTS: FOR FUTURE REFERENCE
+    // const q = Math.trunc(klick)
     const r = (() => {
       let k = klick % 1
 
-      k = k.toFixed(3)
-      k = parseFloat(k)
-
-      return k
+      return +k.toFixed(3)
     })()
 
     let measure = this.#click.measure === 0 ? 1 : this.#click.measure
@@ -168,9 +184,6 @@ export class VM {
     if (beat > beats) {
       measure += 1
       beat = 1
-      // } else if (subdivisions === SUBDIVISIONS.DOTTED_QUARTERS && beat > beats / 3) {
-      //   measure += 1
-      //   beat = 1
     } else if (subdivisions === SUBDIVISIONS.EIGHTH_TRIPLETS && beat > beats / 3) {
       measure += 1
       beat = 1
@@ -212,7 +225,7 @@ export class VM {
         return k
       })()
 
-      // ... measure+beat spec i.e. { measure:1, beat:2}
+      // ... measure+beat spec e.g. { measure:1, beat:2}
       if (includes(op, at.measure) && op.at.beat === at.beat) {
         this.#exec(op, ops, context)
       }
@@ -240,6 +253,29 @@ export class VM {
         }
       }
 
+      // NTS: currently always moved to 'default'
+      // // ... beat spec e.g. { measure:'*', beat:1}
+      // if (op.at.measure === '*' && op.at.beat === at.beat) {
+      //     ...
+      // }
+      //
+      // // ... default i.e. { measure:'*', beat:'*'}
+      // if (op.at.measure === '*' && op.at.beat === '*') {
+      //     ...
+      // }
+    }
+
+    for (const op of this.#default) {
+      const q = Math.trunc(at.beat)
+      const r = (() => {
+        let k = at.beat % 1
+
+        k = k.toFixed(3)
+        k = parseFloat(k)
+
+        return k
+      })()
+
       // .... beat spec e.g. { measure:'*', beat:1}
       if (op.at.measure === '*' && op.at.beat === at.beat) {
         this.#exec(op, ops, context)
@@ -247,24 +283,46 @@ export class VM {
 
       // ... default i.e. { measure:'*', beat:'*'}
       if (op.at.measure === '*' && op.at.beat === '*') {
-        if (divisions === 2 && subdivisions === SUBDIVISIONS.QUARTER_NOTES && (r === 0.0 || r === 0.5)) {
-          this.#exec(op, ops, context)
-        } else if (subdivisions === SUBDIVISIONS.HALF_NOTES && q % 2 === 0 && r === 0.0) {
-          this.#exec(op, ops, context)
-        } else if (subdivisions === SUBDIVISIONS.QUARTER_NOTES && r === 0.0) {
-          this.#exec(op, ops, context)
-        } else if (subdivisions === SUBDIVISIONS.EIGHTH_DOUBLETS && (r === 0.0 || r === 0.5)) {
-          this.#exec(op, ops, context)
-        } else if (subdivisions === SUBDIVISIONS.EIGHTH_NOTES && r === 0.0) {
-          this.#exec(op, ops, context)
-        } else if (subdivisions === SUBDIVISIONS.DOTTED_QUARTERS && r === 0.0) {
-          this.#exec(op, ops, context)
-        } else if (subdivisions === SUBDIVISIONS.EIGHTH_TRIPLETS && r === 0.0) {
-          this.#exec(op, ops, context)
-        } else if (subdivisions === SUBDIVISIONS.EIGHTH_TRIPLETS && r === 0.333) {
-          this.#exec(op, ops, context)
-        } else if (subdivisions === SUBDIVISIONS.EIGHTH_TRIPLETS && r === 0.667) {
-          this.#exec(op, ops, context)
+        switch (subdivisions) {
+          case SUBDIVISIONS.HALF_NOTES:
+            if (q % 2 === 0 && r === 0.0) {
+              this.#exec(op, ops, context)
+            }
+            break
+
+          case SUBDIVISIONS.QUARTER_NOTES:
+            if (divisions === 2 && (r === 0.0 || r === 0.5)) {
+              this.#exec(op, ops, context)
+            } else if (divisions !== 8 && r === 0.0) {
+              this.#exec(op, ops, context)
+            } else if ([1, 3, 5, 7, 9, 11, 13, 15].includes(q) && r === 0.0) {
+              this.#exec(op, ops, context)
+            }
+            break
+
+          case SUBDIVISIONS.EIGHTH_DOUBLETS:
+            if (r === 0.0 || r === 0.5) {
+              this.#exec(op, ops, context)
+            }
+            break
+
+          case SUBDIVISIONS.EIGHTH_NOTES:
+            if (r === 0.0) {
+              this.#exec(op, ops, context)
+            }
+            break
+
+          case SUBDIVISIONS.DOTTED_QUARTERS:
+            if (divisions === 8 && (q - 1) % 3 === 0 && r === 0.0) {
+              this.#exec(op, ops, context)
+            }
+            break
+
+          case SUBDIVISIONS.EIGHTH_TRIPLETS:
+            if (r === 0.0 || r === 0.333 || r === 0.667) {
+              this.#exec(op, ops, context)
+            }
+            break
         }
       }
     }
@@ -350,6 +408,10 @@ export class VM {
         if (!this.#state.stopped) {
           this.#push(ops, { opcode: OPCODES.SUBDIVISIONS, subdivisions: op.subdivisions })
         }
+        break
+
+      case OPCODES.PADS:
+        this.#push(ops, { opcode: OPCODES.PADS, pads: op.pads })
         break
     }
 

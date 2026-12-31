@@ -61,6 +61,51 @@ export function durationToMS(v) {
   return 0
 }
 
+export function defaultPads(timeSignature, pulse) {
+  const { beats, divisions } = parseTimeSignature(timeSignature)
+
+  // ... 6/8, dotted quarters
+  if ([3, 6, 9, 12].includes(beats) && divisions === 8 && pulse === 'dotted-quarter') {
+    const pads = [...Array(beats).keys()].map((v) => {
+      if ([1, 4].includes(v + 1)) {
+        return [v + 1, 'block']
+      } else {
+        return [v + 1, 'diamond']
+      }
+    })
+
+    return Object.fromEntries(pads)
+  }
+
+  // ... eighth doublets
+  if (divisions === 4 && pulse === 'eighth-doublet') {
+    const pads = [...Array(beats).keys()]
+      .map((v) => {
+        return [
+          [v + 1, 'block'],
+          [v + 1.5, 'diamond'],
+        ]
+      })
+      .flat()
+
+    return Object.fromEntries(pads)
+  }
+
+  // ... doubled eighths
+  if (divisions === 8 && pulse === 'quarter') {
+    const pads = [...Array(beats).keys()].map((v) => (v % 2 === 0 ? [[v + 1, 'block']] : [[v + 1, 'diamond']])).flat()
+
+    return Object.fromEntries(pads)
+  }
+
+  // ... default to all blocks
+  const pads = [...Array(beats).keys()].map((v) => {
+    return [v + 1, 'block']
+  })
+
+  return Object.fromEntries(pads)
+}
+
 export function clamp(v, min, max) {
   return Math.min(Math.max(v, min), max)
 }

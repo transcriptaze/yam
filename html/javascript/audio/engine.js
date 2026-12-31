@@ -43,11 +43,13 @@ class Engine {
           }
         })
         .then((metronome) => {
-          metronome.track = this.#track
+          metronome.track = this.#track ?? {
+            UUID: '00000000-0000-0000-0000-000000000000',
+            tempo: this.#BPM,
+            timeSignature: this.#timeSignature,
+            pulse: this.#pulse,
+          }
 
-          // NTS: expects set::track to also set pulse, BPM, loop and ding
-          metronome.timeSignature = this.#timeSignature
-          metronome.pulse = this.#pulse
           metronome.BPM = this.#BPM
           metronome.loop = this.#loop
           metronome.ding = this.#ding
@@ -216,7 +218,12 @@ class Engine {
     }
 
     if (this.initialised) {
-      this.#metronome.track = track
+      this.#metronome.track = track ?? {
+        UUID: '00000000-0000-0000-0000-000000000000',
+        tempo: this.#BPM,
+        timeSignature: this.#timeSignature,
+        pulse: this.#pulse,
+      }
     }
   }
 

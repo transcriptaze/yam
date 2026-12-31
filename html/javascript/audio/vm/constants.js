@@ -11,6 +11,7 @@ export const OPCODES = {
   TEMPO: 'tempo',
   TIME_SIGNATURE: 'time-signature',
   SUBDIVISIONS: 'subdivisions',
+  PADS: 'pads',
 }
 
 export const SUBDIVISIONS = {

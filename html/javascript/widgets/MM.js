@@ -224,7 +224,7 @@ export class MM extends HTMLElement {
     this.shadowRoot.querySelector('div.MM')?.classList.remove('tapped')
   }
 
-  redraw({ playing, stopped, bar }) {
+  redraw({ playing, stopped, bar, subdivisions }) {
     const track = this.#track
 
     if (track != null && bar != this.#bar) {
@@ -245,6 +245,8 @@ export class MM extends HTMLElement {
           this.#redraw(subsection.pulse, bpm(subsection.tempo))
         } else if (section != null) {
           this.#redraw(section.pulse, bpm(section.tempo))
+        } else if (subdivisions != null) {
+          this.#redraw(subdivisions, this.BPM)
         } else {
           this.#redraw(track.pulse, this.BPM)
         }

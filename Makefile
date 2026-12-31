@@ -1,6 +1,6 @@
 BUILD := $(shell git rev-parse --short HEAD)
 UNAME := $(shell uname)
-VERSION ?= v0.3.3
+VERSION ?= v0.3.5
 
 ifeq ($(UNAME),Darwin)
    SED := sed -i ''
@@ -92,8 +92,10 @@ cloudflare: cloudflare-build
 	npx wrangler pages deploy --project-name yam dist/cloudflare
 
 debug:
-	find test -name "**.js" -exec npx prettier --write {} +
-	npm run vm
+	find html/javascript/audio/vm -name "*.js" -exec npx prettier --write {} +
+	find test                    -name "**.js" -exec npx prettier --write {} +
+	npm run debug
+# 	npm run vm
 
 sass: 
 	npx sass --watch sass:html/css --no-source-map  --style=expanded

@@ -9,6 +9,7 @@ const INF = Number.POSITIVE_INFINITY
 
 export class MetronomeV1 extends AudioWorkletNode {
   #loops = INF
+  #pads = null
 
   #cache = {
     track: '',
@@ -24,6 +25,9 @@ export class MetronomeV1 extends AudioWorkletNode {
       numberOfInputs: 0,
       numberOfOutputs: 1,
       outputChannelCount: [2],
+      processorOptions: {
+        blockSize: ctx.renderQuantumSize ?? 128,
+      },
     })
 
     this.subscribers = subscribers
@@ -91,10 +95,23 @@ export class MetronomeV1 extends AudioWorkletNode {
               stopped: this.stopped,
               bar: this.bar,
               beat: this.beat,
+              subdivisions: event.data.subdivisions,
               loops: this.loops,
             },
           }),
         )
+        break
+
+      case 'pads':
+        {
+          const track = event.data.track
+
+          if (event.data.pads != null) {
+            this.subscribers.dispatchEvent(new CustomEvent(EVENTS.PADS, { detail: { track, pads: event.data.pads } }))
+          } else if (this.#pads != null) {
+            this.subscribers.dispatchEvent(new CustomEvent(EVENTS.PADS, { detail: { track, pads: this.#pads } }))
+          }
+        }
         break
 
       case 'done':
@@ -148,6 +165,8 @@ export class MetronomeV1 extends AudioWorkletNode {
     const { beats, divisions } = parseTimeSignature(timeSignature)
 
     if (!Number.isNaN(beats) && !Number.isNaN(divisions)) {
+      this.#pads = null // NTS: avoid resetting pads to default
+
       this.port.postMessage({
         message: 'time-signature',
         beats: beats,
@@ -157,6 +176,8 @@ export class MetronomeV1 extends AudioWorkletNode {
   }
 
   set pulse(subdivisions) {
+    this.#pads = null // NTS: avoid resetting pads to default
+
     this.port.postMessage({
       message: 'subdivisions',
       subdivisions: subdivisions,
@@ -182,6 +203,7 @@ export class MetronomeV1 extends AudioWorkletNode {
 
     linker.link(script)
 
+    this.#pads = script.pads
     this.#loops = script?.loops ?? INF
 
     this.port.postMessage({

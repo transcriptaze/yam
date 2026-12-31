@@ -10,6 +10,7 @@ let DEBUG = false
 
 export class Metronome2 extends AudioWorkletProcessor {
   #time = 0
+  #blockSize = 128
   #FSM = new FSM.FSM()
 
   #script = {
@@ -19,7 +20,7 @@ export class Metronome2 extends AudioWorkletProcessor {
     script: [],
   }
 
-  #vm = new VM(sampleRate, [])
+  #vm = new VM(sampleRate, 128, {})
   #tempo = null
   #timeSignature = null
   #subdivisions = null
@@ -36,7 +37,8 @@ export class Metronome2 extends AudioWorkletProcessor {
     ding: false,
   }
 
-  #level = new level.Level(sampleRate)
+  #level = new level.Level(sampleRate, 128)
+  #gain = 0
   #clicks = new Map()
 
   constructor(options) {
@@ -45,6 +47,8 @@ export class Metronome2 extends AudioWorkletProcessor {
     if (options.numberOfOutputs > 0) {
       this.#cued = Array.from({ length: options.numberOfOutputs }, () => [])
     }
+
+    this.#blockSize = options?.processorOptions?.blockSize || 128
 
     this.port.onmessage = (event) => this.#onMessage(event)
   }
@@ -102,6 +106,12 @@ export class Metronome2 extends AudioWorkletProcessor {
 
       case 'script':
         this.#script = event.data.script
+
+        this.#tempo = event.data.script.tempo
+        this.#parameters.beats = event.data.script?.timeSignature?.beats ?? 4
+        this.#parameters.divisions = event.data.script?.timeSignature?.divisions ?? 4
+        this.#parameters.subdivisions = event.data.script?.subdivisions ?? SUBDIVISIONS.QUARTER_NOTES
+
         this.restart()
         break
 
@@ -112,6 +122,10 @@ export class Metronome2 extends AudioWorkletProcessor {
   }
 
   initialise(event) {
+    // ... get block size
+    this.#level = new level.Level(sampleRate, this.#blockSize)
+
+    // ... store samples
     const tick = event.data.tick
     const tock = event.data.tock
     const tack = event.data.tack
@@ -144,7 +158,7 @@ export class Metronome2 extends AudioWorkletProcessor {
       this.#tempo = null
       this.#timeSignature = null
       this.#subdivisions = null
-      this.#vm = new VM(sampleRate, this.#script.script)
+      this.#vm = new VM(sampleRate, this.#blockSize, this.#script)
 
       this.port.postMessage({
         message: 'ready',
@@ -175,6 +189,12 @@ export class Metronome2 extends AudioWorkletProcessor {
         track: this.#script?.UUID ?? '',
       })
 
+      this.port.postMessage({
+        message: 'pads',
+        track: this.#script?.UUID ?? '',
+        pads: null,
+      })
+
       this.flip({ state: STATE.STOPPED, bar: 0, beat: 0, loops: this.#loops })
     }
   }
@@ -203,11 +223,15 @@ export class Metronome2 extends AudioWorkletProcessor {
         this.#tempo = null
         this.#timeSignature = null
         this.#subdivisions = null
-        this.#vm = new VM(sampleRate, this.#script.script)
+        this.#vm = new VM(sampleRate, this.#blockSize, this.#script)
       }
     } else {
       this.#FSM.state = STATE.PAUSED // prevent autoplay if loops and loop enabled
     }
+  }
+
+  get starting() {
+    return this.#FSM.state === STATE.STARTING
   }
 
   get playing() {
@@ -225,12 +249,32 @@ export class Metronome2 extends AudioWorkletProcessor {
     return this.#tempo ?? BPM
   }
 
+  #finished() {
+    for (let i = 0; i < this.#cued.length; i++) {
+      for (let j = 0; j < this.#cued[i].length; j++) {
+        if (!this.#done(this.#cued[i][j])) {
+          return false
+        }
+      }
+    }
+
+    return true
+  }
+
+  #done(cue) {
+    return cue.left.index >= cue.left.buffer.length && cue.right.index >= cue.right.buffer.length
+  }
+
   process(_inputs, outputs, parameters) {
-    const N = outputs?.[0]?.[0]?.length ?? 0
-    const gain = this.playing ? this.#level.fadeIn() : this.#level.fadeOut()
+    // ... fade-in/fade-out
+    if ((this.starting || this.playing) && this.#gain < 1) {
+      this.#gain = this.#level.fadeIn()
+    } else if (!this.starting && !this.playing && this.#gain > 0 && this.#finished()) {
+      this.#gain = this.#level.fadeOut()
+    }
 
     // ... internal clock
-    const dt = (N * 1000) / sampleRate
+    const dt = (this.#blockSize * 1000) / sampleRate
     const start = this.#time
     const end = start + dt
 
@@ -243,11 +287,11 @@ export class Metronome2 extends AudioWorkletProcessor {
 
         for (const v of cued) {
           if (out.length > 0) {
-            render(out[0], v.left, gain)
+            render(out[0], v.left, this.#gain)
           }
 
           if (out.length > 1) {
-            render(out[1], v.right, gain)
+            render(out[1], v.right, this.#gain)
           }
         }
       }
@@ -255,9 +299,9 @@ export class Metronome2 extends AudioWorkletProcessor {
 
     // ... prune played cues
     for (let ix = 0; ix < this.#cued.length; ix++) {
-      const prune = this.#cued[ix].some((v) => v.done())
+      const prune = this.#cued[ix].some((v) => this.#done(v))
       if (prune) {
-        this.#cued[ix] = this.#cued[ix].filter((v) => !v.done())
+        this.#cued[ix] = this.#cued[ix].filter((v) => !this.#done(v))
       }
     }
 
@@ -292,7 +336,7 @@ export class Metronome2 extends AudioWorkletProcessor {
     this.#samples += N > 0 ? N : 0
 
     // ... 250ms pre-start delay
-    if (this.#FSM.state === STATE.STARTING) {
+    if (this.starting) {
       if (t < START_DELAY) {
         return
       }
@@ -314,7 +358,7 @@ export class Metronome2 extends AudioWorkletProcessor {
 
     // ... play
     if (this.playing) {
-      const { _time, click } = this.#vm.tick(BPM, N, { beats, divisions }, subdivisions)
+      const { _time, click } = this.#vm.tick(BPM, { beats, divisions }, subdivisions)
 
       if (click != null) {
         const context = {
@@ -405,6 +449,14 @@ export class Metronome2 extends AudioWorkletProcessor {
       this.#subdivisions = opcode.subdivisions
     }
 
+    const pads = (pads) => {
+      this.port.postMessage({
+        message: 'pads',
+        track: this.#script?.UUID ?? '',
+        pads: pads,
+      })
+    }
+
     switch (opcode.opcode) {
       case OPCODES.STOP:
         stop()
@@ -425,17 +477,24 @@ export class Metronome2 extends AudioWorkletProcessor {
       case OPCODES.SUBDIVISIONS:
         subdivisions()
         break
+
+      case OPCODES.PADS:
+        pads(opcode.pads)
+        break
     }
   }
 
   flip({ state, bar, beat, loops }) {
+    const subdivisions = this.#subdivisions ?? this.#parameters.subdivisions ?? SUBDIVISIONS.QUARTER_NOTES
+
     this.port.postMessage({
       message: 'flipped',
       track: this.#script?.UUID ?? '',
-      state: state,
-      bar: bar,
-      beat: beat,
-      loops: loops,
+      state,
+      bar,
+      beat,
+      subdivisions,
+      loops,
     })
   }
 }
@@ -471,13 +530,6 @@ function sample(object) {
     right: {
       buffer: object.right,
       index: 0,
-    },
-
-    done() {
-      const l = this.left.buffer.length > this.left.index
-      const r = this.right.buffer.length > this.right.index
-
-      return !l && !r
     },
   }
 }
